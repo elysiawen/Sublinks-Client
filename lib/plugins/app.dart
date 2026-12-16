@@ -94,6 +94,19 @@ class App extends AppIconSource {
     }
   }
 
+  /// Same label the original Android client reports to SubLinks.
+  Future<String?> getSubLinksDeviceInfo() async {
+    try {
+      return await methodChannel.invokeMethod<String>('getSubLinksDeviceInfo');
+    } catch (error) {
+      commonPrint.log(
+        'Failed to read the SubLinks device info: ${compactError(error)}',
+        logLevel: LogLevel.warning,
+      );
+      return null;
+    }
+  }
+
   Future<bool?> moveTaskToBack() async {
     return methodChannel.invokeMethod<bool>('moveTaskToBack');
   }

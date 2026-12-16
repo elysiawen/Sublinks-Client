@@ -18,16 +18,27 @@ class SubLinksAction {
 
   SubLinksAuth get _auth => ref.read(subLinksAuthProvider.notifier);
 
+  Future<String> _deviceInfo() async {
+    if (Platform.isAndroid) {
+      final deviceInfo = await app?.getSubLinksDeviceInfo();
+      if (deviceInfo != null && deviceInfo.trim().isNotEmpty) {
+        return deviceInfo.trim();
+      }
+    }
+    return SubLinksDevice.hostname;
+  }
+
   Future<SubLinksLoginResult> login({
     required String username,
     required String password,
     String? twoFactorCode,
   }) async {
-    final device = await SubLinksDevice.load();
+    final deviceInfo = await _deviceInfo();
+    final device = await SubLinksDevice.load(deviceInfo);
     final result = await api.login(
       username: username.trim(),
       password: password,
-      deviceInfo: SubLinksDevice.hostname,
+      deviceInfo: deviceInfo,
       clientId: device.clientId,
       twoFactorCode: twoFactorCode,
     );
@@ -38,9 +49,10 @@ class SubLinksAction {
   }
 
   Future<SubLinksDeviceAuthorization> authorizeDevice() async {
-    final device = await SubLinksDevice.load();
+    final deviceInfo = await _deviceInfo();
+    final device = await SubLinksDevice.load(deviceInfo);
     return api.authorizeDevice(
-      deviceInfo: SubLinksDevice.hostname,
+      deviceInfo: deviceInfo,
       clientId: device.clientId,
     );
   }
@@ -253,7 +265,7 @@ class SubLinksAction {
     );
   }
 
-  /// Runs [run] with the session's token, renewing it once on a 401 and
+  /// Runs [run] with the session's token, renewing it once on a 401/403 and
   /// signing out when the refresh token is no good either.
   Future<T> _authorized<T>(Future<T> Function(String token) run) async {
     final account = ref.read(subLinksAuthProvider);
@@ -273,7 +285,14 @@ class SubLinksAction {
         await signOut(local: true);
         rethrow;
       }
-      return run(renewed);
+      try {
+        return await run(renewed);
+      } on SubLinksException catch (retryError) {
+        if (retryError.isUnauthorized) {
+          await signOut(local: true);
+        }
+        rethrow;
+      }
     }
   }
 

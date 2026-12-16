@@ -19,7 +19,9 @@ final class SubLinksException implements Exception {
 
   const SubLinksException(this.message, {this.statusCode});
 
-  bool get isUnauthorized => statusCode == HttpStatus.unauthorized;
+  bool get isUnauthorized =>
+      statusCode == HttpStatus.unauthorized ||
+      statusCode == HttpStatus.forbidden;
 
   @override
   String toString() => message;
@@ -421,13 +423,17 @@ class SubLinksApi {
 
   /// A null result means the refresh token is no longer good.
   Future<String?> refresh(String refreshToken) async {
-    final result = await _send(
-      'POST',
-      '/api/client/auth/refresh',
-      body: {'refreshToken': refreshToken},
-    );
-    if (result.status != HttpStatus.ok) return null;
-    return _tokenOf(_asMap(result.data));
+    try {
+      final result = await _send(
+        'POST',
+        '/api/client/auth/refresh',
+        body: {'refreshToken': refreshToken},
+      );
+      if (result.status < 200 || result.status >= 300) return null;
+      return _tokenOf(_asMap(result.data));
+    } on SubLinksException {
+      return null;
+    }
   }
 
   Future<Map<String, Object?>?> fetchUser(String token) async {
@@ -557,12 +563,12 @@ class SubLinksDevice {
   }
 
   /// Stable per device, like the desktop client's hostname hash.
-  static Future<SubLinksDevice> load() async {
+  static Future<SubLinksDevice> load(String deviceInfo) async {
     final cached = await preferences.getSubLinksClientId();
     if (cached != null && cached.isNotEmpty) {
       return SubLinksDevice(cached);
     }
-    final clientId = 'sl-${_hash(hostname)}';
+    final clientId = 'sl-${_hash(deviceInfo)}';
     await preferences.saveSubLinksClientId(clientId);
     return SubLinksDevice(clientId);
   }

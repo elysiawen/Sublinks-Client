@@ -190,31 +190,37 @@ class Bootstrap {
       // The screens hold their loading state until this, failed start or not.
       _container.read(initProvider.notifier).value = true;
     }
-    if (_container.read(subLinksAuthProvider).signedIn &&
-        _container.read(appSettingProvider).subLinksAutoSync) {
-      unawaited(
-        _container.read(subLinksActionProvider).sync().catchError((
-          Object error,
-          StackTrace stackTrace,
-        ) {
-          commonPrint.log(
-            'startup subscriptions sync failed: ${compactError(error)}',
-            logLevel: LogLevel.warning,
-          );
-          dialogs.showBanner(
-            currentAppLocalizations.subLinksSyncFailed(
-              userFacingErrorMessage(error, currentAppLocalizations),
-            ),
-            level: BannerLevel.error,
-          );
-        }),
-      );
+    if (_container.read(subLinksAuthProvider).signedIn) {
+      unawaited(_checkSessionAtStartup());
     }
     if (!_bootDecision.isDegraded) {
       unawaited(_container.read(resourcesActionProvider.notifier).autoUpdate());
     }
     await bootGuard.markRunning();
     unawaited(_container.read(locationPermissionsProvider.notifier).refresh());
+  }
+
+  Future<void> _checkSessionAtStartup() async {
+    final action = _container.read(subLinksActionProvider);
+    await action.refreshUser();
+    if (!_container.read(subLinksAuthProvider).signedIn ||
+        !_container.read(appSettingProvider).subLinksAutoSync) {
+      return;
+    }
+    try {
+      await action.sync();
+    } catch (error) {
+      commonPrint.log(
+        'startup subscriptions sync failed: ${compactError(error)}',
+        logLevel: LogLevel.warning,
+      );
+      dialogs.showBanner(
+        currentAppLocalizations.subLinksSyncFailed(
+          userFacingErrorMessage(error, currentAppLocalizations),
+        ),
+        level: BannerLevel.error,
+      );
+    }
   }
 
   Future<void> _showCrashRecoveryTip() async {

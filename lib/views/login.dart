@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/core/error_message.dart';
+import 'package:fl_clash/pages/pages.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
@@ -10,6 +11,31 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 enum _LoginMode { browser, password }
+
+/// No session, no app: subscriptions come from the account alone.
+class SubLinksAppGate extends ConsumerWidget {
+  const SubLinksAppGate({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final restored = ref.watch(
+      subLinksAuthProvider.select((state) => state.restored),
+    );
+    if (!restored) {
+      return Surface(
+        color: SurfaceLevel.page.colorOf(context.colorScheme),
+        child: const SizedBox.expand(),
+      );
+    }
+    final signedIn = ref.watch(
+      subLinksAuthProvider.select((state) => state.signedIn),
+    );
+    final provisioning = ref.watch(
+      subLinksProvisionProvider.select((state) => state.active),
+    );
+    return signedIn && !provisioning ? const HomePage() : const LoginView();
+  }
+}
 
 /// The only way into the app: without a SubLinks session there are no
 /// subscriptions, and every subscription comes from one.

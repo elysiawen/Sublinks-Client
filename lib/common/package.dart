@@ -3,10 +3,8 @@ import 'dart:io';
 import 'package:package_info_plus/package_info_plus.dart';
 
 extension PackageInfoExtension on PackageInfo {
-  String get ua =>
-      ['SubLinks Client/v$version', 'Platform/$_platformName'].join(' ');
+  String get ua => 'SubLinks Client/$version ($_platformName)';
 
-  /// The server reads the OS out of the User-Agent by these names.
   String get _platformName => switch (Platform.operatingSystem) {
     'windows' => 'Windows',
     'android' => 'Android',

@@ -7,6 +7,7 @@ import 'package:fl_clash/manager/app_manager.dart';
 import 'package:fl_clash/models/common.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
+import 'package:fl_clash/views/update_notice_bar.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/rendering.dart';
@@ -124,7 +125,7 @@ class _HomeShell extends ConsumerWidget {
               ],
             ),
           ),
-          const _UpdateNoticeBar(),
+          const UpdateNoticeBar(),
           AnimatedVisibility.bottomNavigation(
             visible: showBar && !floating,
             child: _NavigationPadding(
@@ -147,56 +148,6 @@ class _HomeShell extends ConsumerWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-/// A downloaded update waits to be installed, and this says so until it is.
-class _UpdateNoticeBar extends ConsumerWidget {
-  const _UpdateNoticeBar();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final state = ref.watch(appUpdateStateProvider);
-    if (state is! UpdateReady) {
-      return const SizedBox.shrink();
-    }
-    final appLocalizations = context.appLocalizations;
-    return Padding(
-      padding: EdgeInsets.fromLTRB(
-        context.listInsets.margin,
-        0,
-        context.listInsets.margin,
-        8,
-      ),
-      child: Card(
-        radius: AppCorner.xl,
-        onPressed: () {
-          unawaited(ref.read(updateActionProvider.notifier).install());
-        },
-        child: Padding(
-          padding: const EdgeInsetsDirectional.fromSTEB(16, 12, 16, 12),
-          child: Row(
-            spacing: 12,
-            children: [
-              GlyphIcon(
-                AppGlyphs.cloudDownload,
-                size: 20,
-                color: context.colorScheme.primary,
-              ),
-              Expanded(
-                child: Text(
-                  appLocalizations.updateBarTip(state.tag),
-                  style: AppTextStyle.subheadline.of(context),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-              ),
-              const GlyphIcon(AppGlyphs.chevronForward, size: 18),
-            ],
-          ),
-        ),
       ),
     );
   }

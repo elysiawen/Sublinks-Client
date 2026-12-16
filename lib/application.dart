@@ -18,7 +18,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rust_api/rust_api.dart' show NetworkState;
 
-import 'pages/pages.dart';
 import 'views/login.dart';
 
 Widget buildManagerStack({
@@ -171,7 +170,7 @@ class ApplicationState extends ConsumerState<Application> {
                 child: prismApp,
               );
       },
-      child: const _AppGate(),
+      child: const SubLinksAppGate(),
     );
   }
 
@@ -180,30 +179,5 @@ class ApplicationState extends ConsumerState<Application> {
     linkManager.destroy();
     _autoUpdateProfilesTaskTimer?.cancel();
     super.dispose();
-  }
-}
-
-/// No session, no app: subscriptions come from the account alone.
-class _AppGate extends ConsumerWidget {
-  const _AppGate();
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final restored = ref.watch(
-      subLinksAuthProvider.select((state) => state.restored),
-    );
-    if (!restored) {
-      return Surface(
-        color: SurfaceLevel.page.colorOf(context.colorScheme),
-        child: const SizedBox.expand(),
-      );
-    }
-    final signedIn = ref.watch(
-      subLinksAuthProvider.select((state) => state.signedIn),
-    );
-    final provisioning = ref.watch(
-      subLinksProvisionProvider.select((state) => state.active),
-    );
-    return signedIn && !provisioning ? const HomePage() : const LoginView();
   }
 }

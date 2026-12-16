@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0 (2026-12-16)
+
+**Features**
+
+- Customize FlClash as SubLinks Client (b0537a5)
+
 ## v0.9.6 (2026-12-15)
 
 **Breaking Changes**

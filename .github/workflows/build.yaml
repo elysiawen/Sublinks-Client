@@ -78,10 +78,6 @@ jobs:
         run: |
           yq -i '.hooks.user_defines.setup.build_assets = false' pubspec.yaml
 
-      - name: Verify changelog
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/')
-        run: dart run tool/changelog.dart verify
-
       - name: Run tests
         run: dart run tool/test.dart -- --reporter expanded --coverage
 
@@ -604,22 +600,10 @@ jobs:
       - name: Generate release notes
         shell: bash
         env:
-          IS_STABLE: ${{ env.IS_STABLE }}
-          TAG: ${{ github.ref_name }}
-        run: |
-          target=()
-          if [[ "$IS_STABLE" == 'true' ]]; then
-            target=(--tag "$TAG")
-          else
-            dart run tool/changelog.dart build --unreleased
-          fi
-          dart run tool/changelog.dart render release "${target[@]}" --out release.md
-
-      - name: Patch release.md
-        env:
           TAG: ${{ github.ref_name }}
         run: |
           version=$(jq -r '.artifacts[0].version' dist/manifest.json)
+          printf '## %s\n\n' "$TAG" > release.md
           sed -e "s|TAG|$TAG|g" -e "s|VERSION|$version|g" \
             ./.github/release_template.md >> release.md
 

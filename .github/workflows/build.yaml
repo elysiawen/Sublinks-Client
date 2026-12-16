@@ -550,7 +550,7 @@ jobs:
         env:
           ANDROID_NDK_HOME: ${{ steps.build-ndk.outputs.ndk-path }}
           SUBLINKS_API_URL: ${{ vars.SUBLINKS_API_URL }}
-          GITHUB_REPO: ${{ github.repository }}
+          GITHUB_REPO: ${{ vars.RELEASE_REPO || 'elysiawen/Sublinks-Client-Releases' }}
           UPDATE_GITHUB_TOKEN: ${{ secrets.UPDATE_GITHUB_TOKEN }}
         # `dart run` first runs every build hook for this runner, Linux GTK and the Go core included; the packager builds them for the target itself.
         run: dart tool/package.dart ${{ matrix.platform }} ${{ matrix.platform == 'macos' && format('--arch {0}', matrix.arch) || '' }} ${{ env.IS_STABLE == 'true' && '--env stable' || '' }} -v
@@ -563,8 +563,6 @@ jobs:
           overwrite: true
 
   upload:
-    permissions:
-      contents: write
     needs: [ version, build, dart, plugins, android, rust, rust-core, windows-helper-test ]
     runs-on: ubuntu-latest
     steps:
@@ -631,6 +629,8 @@ jobs:
       - name: Release
         uses: softprops/action-gh-release@v2
         with:
+          repository: ${{ vars.RELEASE_REPO || 'elysiawen/Sublinks-Client-Releases' }}
+          token: ${{ secrets.RELEASE_TOKEN }}
           files: ./dist/*
           body_path: './release.md'
           prerelease: ${{ env.IS_STABLE != 'true' }}
@@ -640,7 +640,8 @@ jobs:
       - name: Delete superseded prereleases
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+          GITHUB_REPOSITORY: ${{ vars.RELEASE_REPO || 'elysiawen/Sublinks-Client-Releases' }}
           TAG: ${{ github.ref_name }}
         run: |
           gh api --paginate "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq -s add > releases.json

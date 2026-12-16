@@ -11,9 +11,14 @@ import 'package:flutter/widgets.dart';
 import 'layout.dart';
 import 'system.dart';
 
-/// Subscription servers match it in the User-Agent and the Helper accepts a
-/// Core socket only under a directory of this name.
-const appName = 'FlClash';
+/// The name the window, the tray and the notifications show.
+const appName = 'SubLinks Client';
+
+/// The on-disk name of the executable, which the installers and packages use.
+const appBinaryName = 'SubLinksClient';
+
+/// The Helper accepts a Core socket only under a directory of this name.
+const appSocketDirectoryName = 'FlClash';
 
 /// The status card's glow while su is granted stays off until the card shows
 /// something that needs root again.
@@ -23,7 +28,7 @@ const appHelperService = 'FlClashHelperService';
 const coreManifestName = 'manifest.json';
 const browserUa =
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
-const packageName = 'com.follow.clash';
+const packageName = 'com.sublinks.flclash';
 final unixSocketPath = _privateSocketPath();
 final windowsPipeName = '\\\\.\\pipe\\FlClashCore_${_randomId()}';
 const helperPort = 47890;
@@ -34,7 +39,7 @@ const helperPortValue = 'Port';
 const helperSocketPath = '/run/flclash/helper.sock';
 const helperUnitName = 'flclash-helper.service';
 const helperUnitPath = '/etc/systemd/system/$helperUnitName';
-const linuxUrlHandlerDesktopId = 'flclash-url-handler.desktop';
+const linuxUrlHandlerDesktopId = 'sublinks-url-handler.desktop';
 const helperProtocolVersionHeader = 'x-flclash-helper-protocol';
 final helperProtocolVersion = Platform.isWindows ? '10' : '7';
 const maxTextScale = 1.4;
@@ -56,7 +61,7 @@ String _privateSocketPath() {
         ? Directory.systemTemp.path
         : runtime;
   }
-  return '$base/$appName/${_randomId()}.sock';
+  return '$base/$appSocketDirectoryName/${_randomId()}.sock';
 }
 
 String _randomId() {
@@ -141,7 +146,16 @@ const systemDnsRecordKey = 'system_dns_record';
 const bootRecordKey = 'boot_record';
 const appliedConfigMd5Key = 'applied_config_md5';
 const hostCredentialKey = 'host_credential';
-const repository = 'concord-net/FlClash';
+const subLinksTokenKey = 'sublinks_token';
+const subLinksRefreshTokenKey = 'sublinks_refresh_token';
+const subLinksUserKey = 'sublinks_user';
+const subLinksClientIdKey = 'sublinks_client_id';
+const githubRepository = String.fromEnvironment('GITHUB_REPO');
+const githubToken = String.fromEnvironment('GITHUB_TOKEN');
+const updateEnabled = githubRepository != '' && githubToken != '';
+const repository = githubRepository == ''
+    ? 'concord-net/FlClash'
+    : githubRepository;
 const maxMobileWidth = 600;
 const maxLaptopWidth = 840;
 const defaultTestUrl = 'https://www.gstatic.com/generate_204';
@@ -184,7 +198,7 @@ const proxiesListStoreKey = PageStorageKey<String>('proxies_list');
 const toolsStoreKey = PageStorageKey<String>('tools');
 const profilesStoreKey = PageStorageKey<String>('profiles');
 
-const defaultPrimaryColor = 0xFFF04D13;
+const defaultPrimaryColor = 0xFF2563EB;
 
 const maxLogsLength = 1024;
 const maxRequestsLength = 2000;
@@ -194,7 +208,7 @@ const pausedMaxDnsQueriesLength = maxDnsQueriesLength * 2;
 
 const trafficSampleLength = 30;
 
-// The app's own orange-red, then iOS 27's system colors but the deeper blue of
+// The app's own blue, then iOS 27's system colors but the deeper blue of
 // earlier iOS, in the order of the macOS accent colors.
 const defaultPrimaryColors = [
   defaultPrimaryColor,

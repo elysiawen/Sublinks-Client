@@ -34,7 +34,9 @@ const _previewRevealAwaitingFirstFrame = Interval(
 );
 
 class ScanPage extends ConsumerStatefulWidget {
-  const ScanPage({super.key});
+  const ScanPage({super.key, this.login = false});
+
+  final bool login;
 
   @override
   ConsumerState<ScanPage> createState() => _ScanPageState();
@@ -157,14 +159,15 @@ class _ScanPageState extends ConsumerState<ScanPage>
     if (_leaving || !mounted || capture.barcodes.isEmpty) {
       return;
     }
-    final url = profileUrlFromQrCodes(
-      capture.barcodes.map((barcode) => barcode.rawValue),
-    );
-    if (url == null) {
+    final values = capture.barcodes.map((barcode) => barcode.rawValue);
+    final result = widget.login
+        ? subLinksLoginTokenFromQrCodes(values)
+        : profileUrlFromQrCodes(values);
+    if (result == null) {
       _showInvalidHint();
       return;
     }
-    unawaited(_leave(url));
+    unawaited(_leave(result));
   }
 
   void _handleDetectError(Object error) {
@@ -201,7 +204,9 @@ class _ScanPageState extends ConsumerState<ScanPage>
     _picking = true;
     final String? url;
     try {
-      url = await globalState.safeRun<String?>(picker.pickerConfigQRCode);
+      url = await globalState.safeRun<String?>(
+        () => picker.pickerConfigQRCode(login: widget.login),
+      );
     } finally {
       _picking = false;
     }
@@ -416,7 +421,11 @@ class _ScanPageState extends ConsumerState<ScanPage>
               liveRegion: true,
               child: Text(
                 invalid
-                    ? appLocalizations.invalidProfileQrcode
+                    ? widget.login
+                          ? appLocalizations.subLinksQrInvalid
+                          : appLocalizations.invalidProfileQrcode
+                    : widget.login
+                    ? appLocalizations.subLinksScanLoginHint
                     : appLocalizations.qrcodeDesc,
                 textAlign: TextAlign.center,
                 maxLines: scanHintMaxLines,

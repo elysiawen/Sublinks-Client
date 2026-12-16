@@ -894,13 +894,13 @@ abstract class AppLocalizations {
   /// No description provided for @sendFromPhonePermissionDenied.
   ///
   /// In en, this message translates to:
-  /// **'Receiving a link from your phone needs the Nearby devices permission, which lets FlClash reach the local network. Turn it on in the app\'s settings.'**
+  /// **'Receiving a link from your phone needs the Nearby devices permission, which lets SubLinks Client reach the local network. Turn it on in the app\'s settings.'**
   String get sendFromPhonePermissionDenied;
 
   /// No description provided for @sendFromPhonePageTitle.
   ///
   /// In en, this message translates to:
-  /// **'Send a link to FlClash'**
+  /// **'Send a link to SubLinks Client'**
   String get sendFromPhonePageTitle;
 
   /// No description provided for @sendFromPhonePageHint.
@@ -930,7 +930,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareQrcodeTip.
   ///
   /// In en, this message translates to:
-  /// **'Scan with FlClash on another device to import this profile.'**
+  /// **'Scan with SubLinks Client on another device to import this profile.'**
   String get shareQrcodeTip;
 
   /// No description provided for @qrcodeTooLongTip.
@@ -1065,6 +1065,12 @@ abstract class AppLocalizations {
   /// **'Project'**
   String get project;
 
+  /// No description provided for @thisProject.
+  ///
+  /// In en, this message translates to:
+  /// **'This project'**
+  String get thisProject;
+
   /// No description provided for @core.
   ///
   /// In en, this message translates to:
@@ -1086,7 +1092,7 @@ abstract class AppLocalizations {
   /// No description provided for @desc.
   ///
   /// In en, this message translates to:
-  /// **'A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.'**
+  /// **'This project is a secondary development based on FlClash.'**
   String get desc;
 
   /// No description provided for @startVpn.
@@ -2067,18 +2073,6 @@ abstract class AppLocalizations {
   /// **'External link'**
   String get externalLink;
 
-  /// No description provided for @otherContributors.
-  ///
-  /// In en, this message translates to:
-  /// **'Other contributors'**
-  String get otherContributors;
-
-  /// No description provided for @appIconDesign.
-  ///
-  /// In en, this message translates to:
-  /// **'App icon design'**
-  String get appIconDesign;
-
   /// No description provided for @autoCloseConnections.
   ///
   /// In en, this message translates to:
@@ -2676,7 +2670,7 @@ abstract class AppLocalizations {
   /// No description provided for @disclaimerDesc.
   ///
   /// In en, this message translates to:
-  /// **'Before using FlClash (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".'**
+  /// **'Before using SubLinks Client (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".'**
   String get disclaimerDesc;
 
   /// No description provided for @disclaimerSoftwareTitle.
@@ -4662,7 +4656,7 @@ abstract class AppLocalizations {
   /// No description provided for @helperCorruptTip.
   ///
   /// In en, this message translates to:
-  /// **'Helper service unavailable; TUN mode cannot be enabled. Reinstall FlClash to restore it.'**
+  /// **'Helper service unavailable; TUN mode cannot be enabled. Reinstall SubLinks Client to restore it.'**
   String get helperCorruptTip;
 
   /// No description provided for @helperInsecureDirTip.
@@ -4686,13 +4680,13 @@ abstract class AppLocalizations {
   /// No description provided for @coreBlockedByPolicyTip.
   ///
   /// In en, this message translates to:
-  /// **'Windows refused to run FlClashCore.exe (error {code}). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow FlClash in that policy or turn it off, then try again.'**
+  /// **'Windows refused to run FlClashCore.exe (error {code}). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow SubLinks Client in that policy or turn it off, then try again.'**
   String coreBlockedByPolicyTip(Object code);
 
   /// No description provided for @coreBlockedBySmartAppControlTip.
   ///
   /// In en, this message translates to:
-  /// **'Windows Smart App Control blocked FlClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start FlClash again. Smart App Control cannot be turned back on without reinstalling Windows.'**
+  /// **'Windows Smart App Control blocked FlClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start SubLinks Client again. Smart App Control cannot be turned back on without reinstalling Windows.'**
   String get coreBlockedBySmartAppControlTip;
 
   /// No description provided for @hideFromList.
@@ -6150,7 +6144,7 @@ abstract class AppLocalizations {
   /// No description provided for @initFailedTip.
   ///
   /// In en, this message translates to:
-  /// **'FlClash ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.'**
+  /// **'SubLinks Client ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.'**
   String get initFailedTip;
 
   /// No description provided for @errorDetails.
@@ -7608,7 +7602,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmEnableTip.
   ///
   /// In en, this message translates to:
-  /// **'FlClash will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.'**
+  /// **'SubLinks Client will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.'**
   String get mitmEnableTip;
 
   /// No description provided for @generateCertificate.
@@ -7626,7 +7620,7 @@ abstract class AppLocalizations {
   /// No description provided for @regenerateCertificateTip.
   ///
   /// In en, this message translates to:
-  /// **'The new certificate replaces the current one, which FlClash takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.'**
+  /// **'The new certificate replaces the current one, which SubLinks Client takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.'**
   String get regenerateCertificateTip;
 
   /// No description provided for @exportCertificate.
@@ -7764,7 +7758,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmInstallSystemCaTip.
   ///
   /// In en, this message translates to:
-  /// **'Root was found, so the certificate goes into the system\'s trusted certificates as a FlClash MITM CA module for Magisk, KernelSU or APatch. Every app on this device will then trust it, and anyone holding its private key could decrypt this device\'s HTTPS traffic. To undo it, regenerate the certificate or remove the module in the root manager and restart. If root is denied, it is installed as a user certificate instead.'**
+  /// **'Root was found, so the certificate goes into the system\'s trusted certificates as a SubLinks Client MITM CA module for Magisk, KernelSU or APatch. Every app on this device will then trust it, and anyone holding its private key could decrypt this device\'s HTTPS traffic. To undo it, regenerate the certificate or remove the module in the root manager and restart. If root is denied, it is installed as a user certificate instead.'**
   String get mitmInstallSystemCaTip;
 
   /// No description provided for @mitmInstallUserCaTip.
@@ -7800,7 +7794,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmOldSystemCertificateLeftTip.
   ///
   /// In en, this message translates to:
-  /// **'The old certificate, {name}, is still among the system\'s trusted CAs. Allow FlClash root access in your root manager and regenerate, or remove the FlClash MITM CA module there and restart.'**
+  /// **'The old certificate, {name}, is still among the system\'s trusted CAs. Allow SubLinks Client root access in your root manager and regenerate, or remove the SubLinks Client MITM CA module there and restart.'**
   String mitmOldSystemCertificateLeftTip(Object name);
 
   /// No description provided for @removeCertificate.
@@ -7842,7 +7836,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmRemoveSystemCertificateTip.
   ///
   /// In en, this message translates to:
-  /// **'The FlClash MITM CA root module added the certificate to the system. Allow FlClash root access in your root manager and try again, or remove the module there and restart.'**
+  /// **'The SubLinks Client MITM CA root module added the certificate to the system. Allow SubLinks Client root access in your root manager and try again, or remove the module there and restart.'**
   String get mitmRemoveSystemCertificateTip;
 
   /// No description provided for @mitmDecryptHost.
@@ -7854,7 +7848,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmDecryptHostTip.
   ///
   /// In en, this message translates to:
-  /// **'Add {host} to the hostname list? FlClash can then read what is sent to it, cookies and passwords included.'**
+  /// **'Add {host} to the hostname list? SubLinks Client can then read what is sent to it, cookies and passwords included.'**
   String mitmDecryptHostTip(Object host);
 
   /// No description provided for @mitmClientRefusedCertificate.
@@ -8010,7 +8004,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmClientSourceRisk.
   ///
   /// In en, this message translates to:
-  /// **'It decrypts only for these clients: {addresses}. With TUN on, this device\'s apps reach FlClash from the TUN\'s address, so they may be left out.'**
+  /// **'It decrypts only for these clients: {addresses}. With TUN on, this device\'s apps reach SubLinks Client from the TUN\'s address, so they may be left out.'**
   String mitmClientSourceRisk(Object addresses);
 
   /// No description provided for @mitmClientSourceTunTip.
@@ -8088,7 +8082,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipDeviceRule.
   ///
   /// In en, this message translates to:
-  /// **'This rule needs device or network details FlClash cannot read'**
+  /// **'This rule needs device or network details SubLinks Client cannot read'**
   String get mitmSkipDeviceRule;
 
   /// No description provided for @mitmSkipRequirement.
@@ -8100,7 +8094,7 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipManagedCa.
   ///
   /// In en, this message translates to:
-  /// **'FlClash manages the CA certificate; a module cannot change it'**
+  /// **'SubLinks Client manages the CA certificate; a module cannot change it'**
   String get mitmSkipManagedCa;
 
   /// No description provided for @mitmSkipProxies.
@@ -8112,13 +8106,13 @@ abstract class AppLocalizations {
   /// No description provided for @mitmSkipAppOnly.
   ///
   /// In en, this message translates to:
-  /// **'A feature of the app this was written for that FlClash does not have'**
+  /// **'A feature of the app this was written for that SubLinks Client does not have'**
   String get mitmSkipAppOnly;
 
   /// No description provided for @mitmSkipReflect.
   ///
   /// In en, this message translates to:
-  /// **'FlClash cannot send packets back to their sender'**
+  /// **'SubLinks Client cannot send packets back to their sender'**
   String get mitmSkipReflect;
 
   /// No description provided for @mitmSkipSkipVerifyAll.
@@ -8484,7 +8478,7 @@ abstract class AppLocalizations {
   /// No description provided for @updateRestartTip.
   ///
   /// In en, this message translates to:
-  /// **'FlClash closes to install the update and opens again when it is done.'**
+  /// **'SubLinks Client closes to install the update and opens again when it is done.'**
   String get updateRestartTip;
 
   /// No description provided for @updateDownloadFailed.
@@ -8916,7 +8910,7 @@ abstract class AppLocalizations {
   /// No description provided for @tailnetStartHint.
   ///
   /// In en, this message translates to:
-  /// **'Tailscale will connect automatically when the FlClash service starts.'**
+  /// **'Tailscale will connect automatically when the SubLinks Client service starts.'**
   String get tailnetStartHint;
 
   /// No description provided for @tailnetRetryHint.
@@ -9156,7 +9150,7 @@ abstract class AppLocalizations {
   /// No description provided for @meshSubnetBypassNote.
   ///
   /// In en, this message translates to:
-  /// **'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through FlClash.'**
+  /// **'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through SubLinks Client.'**
   String get meshSubnetBypassNote;
 
   /// No description provided for @deviceName.
@@ -9356,6 +9350,486 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 inbound of this subscription was ignored. You can trust the subscription in its settings.} other{{count} inbounds of this subscription were ignored. You can trust the subscription in its settings.}}'**
   String ignoredInbounds(num count);
+
+  /// No description provided for @subLinksSignInDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your subscriptions come from your SubLinks account.'**
+  String get subLinksSignInDesc;
+
+  /// No description provided for @twoFactorCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-factor code'**
+  String get twoFactorCode;
+
+  /// No description provided for @subLinksTwoFactorRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code from your authenticator app.'**
+  String get subLinksTwoFactorRequired;
+
+  /// No description provided for @subLinksSignInWithBrowser.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with a browser'**
+  String get subLinksSignInWithBrowser;
+
+  /// No description provided for @subLinksDeviceCodeTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Open {uri} in a browser and confirm this device.'**
+  String subLinksDeviceCodeTip(Object uri);
+
+  /// No description provided for @subLinksDeviceWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the confirmation…'**
+  String get subLinksDeviceWaiting;
+
+  /// No description provided for @subLinksDeviceDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in was denied in the browser.'**
+  String get subLinksDeviceDenied;
+
+  /// No description provided for @subLinksDeviceExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The sign-in expired. Try again.'**
+  String get subLinksDeviceExpired;
+
+  /// No description provided for @subLinksSignOutTip.
+  ///
+  /// In en, this message translates to:
+  /// **'The subscriptions on this device will be removed.'**
+  String get subLinksSignOutTip;
+
+  /// No description provided for @subLinksAccountLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get subLinksAccountLevel;
+
+  /// No description provided for @subLinksTrafficLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Traffic left'**
+  String get subLinksTrafficLeft;
+
+  /// No description provided for @subLinksExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get subLinksExpired;
+
+  /// No description provided for @subLinksValidUntil.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid until {date}'**
+  String subLinksValidUntil(Object date);
+
+  /// No description provided for @updateBarTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version} downloaded, tap to install'**
+  String updateBarTip(Object version);
+
+  /// No description provided for @subLinksGreetingEarlyMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good early morning, {name}!'**
+  String subLinksGreetingEarlyMorning(Object name);
+
+  /// No description provided for @subLinksGreetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}!'**
+  String subLinksGreetingMorning(Object name);
+
+  /// No description provided for @subLinksGreetingForenoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning, {name}!'**
+  String subLinksGreetingForenoon(Object name);
+
+  /// No description provided for @subLinksGreetingNoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good noon, {name}!'**
+  String subLinksGreetingNoon(Object name);
+
+  /// No description provided for @subLinksGreetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon, {name}!'**
+  String subLinksGreetingAfternoon(Object name);
+
+  /// No description provided for @subLinksGreetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening, {name}!'**
+  String subLinksGreetingEvening(Object name);
+
+  /// No description provided for @subLinksGreetingNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Good night, {name}!'**
+  String subLinksGreetingNight(Object name);
+
+  /// No description provided for @subLinksGreetingLateNight.
+  ///
+  /// In en, this message translates to:
+  /// **'It\'s late, {name}!'**
+  String subLinksGreetingLateNight(Object name);
+
+  /// No description provided for @subLinksHitokotoLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading quote...'**
+  String get subLinksHitokotoLoading;
+
+  /// No description provided for @subLinksHitokotoFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load quote'**
+  String get subLinksHitokotoFailed;
+
+  /// No description provided for @subLinksRefreshBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh background'**
+  String get subLinksRefreshBackground;
+
+  /// No description provided for @subLinksGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest'**
+  String get subLinksGuest;
+
+  /// No description provided for @subLinksBannerSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Home card settings'**
+  String get subLinksBannerSettings;
+
+  /// No description provided for @subLinksBannerVisible.
+  ///
+  /// In en, this message translates to:
+  /// **'Show home info card'**
+  String get subLinksBannerVisible;
+
+  /// No description provided for @subLinksBannerImageUrl.
+  ///
+  /// In en, this message translates to:
+  /// **'Image URL'**
+  String get subLinksBannerImageUrl;
+
+  /// No description provided for @subLinksBannerImageUrlHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave empty for a random API'**
+  String get subLinksBannerImageUrlHint;
+
+  /// No description provided for @subLinksBannerBlurRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Card blur radius'**
+  String get subLinksBannerBlurRadius;
+
+  /// No description provided for @subLinksBannerShowAvatar.
+  ///
+  /// In en, this message translates to:
+  /// **'Show avatar'**
+  String get subLinksBannerShowAvatar;
+
+  /// No description provided for @subLinksBannerShowGreeting.
+  ///
+  /// In en, this message translates to:
+  /// **'Show greeting'**
+  String get subLinksBannerShowGreeting;
+
+  /// No description provided for @subLinksBannerShowHitokoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Show daily quote'**
+  String get subLinksBannerShowHitokoto;
+
+  /// No description provided for @subLinksBannerShowRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Show refresh button'**
+  String get subLinksBannerShowRefresh;
+
+  /// No description provided for @subLinksBannerBackground.
+  ///
+  /// In en, this message translates to:
+  /// **'Home card background'**
+  String get subLinksBannerBackground;
+
+  /// No description provided for @subLinksBannerBgNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Network image'**
+  String get subLinksBannerBgNetwork;
+
+  /// No description provided for @subLinksBannerBgColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Solid color'**
+  String get subLinksBannerBgColor;
+
+  /// No description provided for @subLinksBannerBrowseImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose image'**
+  String get subLinksBannerBrowseImage;
+
+  /// No description provided for @subLinksBannerBrowseImageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a local image from this device'**
+  String get subLinksBannerBrowseImageHint;
+
+  /// No description provided for @subLinksBannerBackgroundColor.
+  ///
+  /// In en, this message translates to:
+  /// **'Background color'**
+  String get subLinksBannerBackgroundColor;
+
+  /// No description provided for @subLinksBannerColorCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom hex color...'**
+  String get subLinksBannerColorCustom;
+
+  /// No description provided for @subLinksBannerColorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'#RRGGBB or gradient:#RRGGBB,#RRGGBB'**
+  String get subLinksBannerColorHint;
+
+  /// No description provided for @subLinksBannerColorInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid color value'**
+  String get subLinksBannerColorInvalid;
+
+  /// No description provided for @subLinksBannerPickImageFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to pick image'**
+  String get subLinksBannerPickImageFailed;
+
+  /// No description provided for @subLinksBrowserLoginTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Open browser login'**
+  String get subLinksBrowserLoginTab;
+
+  /// No description provided for @subLinksPasswordLoginTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Account login'**
+  String get subLinksPasswordLoginTab;
+
+  /// No description provided for @subLinksBrowserWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for browser login...'**
+  String get subLinksBrowserWaiting;
+
+  /// No description provided for @subLinksDownloadingProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading configurations'**
+  String get subLinksDownloadingProfiles;
+
+  /// No description provided for @subLinksBrowserManualCopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Or copy the link and open it in a browser:'**
+  String get subLinksBrowserManualCopy;
+
+  /// No description provided for @subLinksOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get subLinksOpen;
+
+  /// No description provided for @subLinksAutoSyncOnStartup.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto sync on startup'**
+  String get subLinksAutoSyncOnStartup;
+
+  /// No description provided for @subLinksAutoSyncOnStartupTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatically sync subscriptions when the app starts'**
+  String get subLinksAutoSyncOnStartupTip;
+
+  /// No description provided for @subLinksScanLogin.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan QR code'**
+  String get subLinksScanLogin;
+
+  /// No description provided for @subLinksScanLoginHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan the QR code shown on the web login page'**
+  String get subLinksScanLoginHint;
+
+  /// No description provided for @subLinksQrInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Valid QR code not found'**
+  String get subLinksQrInvalid;
+
+  /// No description provided for @subLinksScanLoginConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm web login'**
+  String get subLinksScanLoginConfirmTitle;
+
+  /// No description provided for @subLinksScanLoginDeviceInfo.
+  ///
+  /// In en, this message translates to:
+  /// **'Device info'**
+  String get subLinksScanLoginDeviceInfo;
+
+  /// No description provided for @subLinksScanLoginPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform'**
+  String get subLinksScanLoginPlatform;
+
+  /// No description provided for @subLinksScanLoginLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Location'**
+  String get subLinksScanLoginLocation;
+
+  /// No description provided for @subLinksScanLoginIp.
+  ///
+  /// In en, this message translates to:
+  /// **'IP address'**
+  String get subLinksScanLoginIp;
+
+  /// No description provided for @subLinksScanLoginConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm login'**
+  String get subLinksScanLoginConfirm;
+
+  /// No description provided for @subLinksScanLoginReject.
+  ///
+  /// In en, this message translates to:
+  /// **'Reject login'**
+  String get subLinksScanLoginReject;
+
+  /// No description provided for @subLinksScanLoginRejecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Rejecting…'**
+  String get subLinksScanLoginRejecting;
+
+  /// No description provided for @subLinksScanLoginConfirmHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Once confirmed, the browser will be signed in to your account immediately. If this wasn\'t you, reject the login.'**
+  String get subLinksScanLoginConfirmHint;
+
+  /// No description provided for @subLinksScanLoginRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Browser login rejected'**
+  String get subLinksScanLoginRejected;
+
+  /// No description provided for @subLinksScanLoginLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Logging in…'**
+  String get subLinksScanLoginLoading;
+
+  /// No description provided for @subLinksScanLoginSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Web login confirmed!'**
+  String get subLinksScanLoginSuccess;
+
+  /// No description provided for @subLinksScanLoginFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Login failed: {error}'**
+  String subLinksScanLoginFailed(Object error);
+
+  /// No description provided for @subLinksScanLoginLocalNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Local network'**
+  String get subLinksScanLoginLocalNetwork;
+
+  /// No description provided for @subLinksScanLoginUnknownLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown location'**
+  String get subLinksScanLoginUnknownLocation;
+
+  /// No description provided for @subLinksScanLoginUnknownDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown device'**
+  String get subLinksScanLoginUnknownDevice;
+
+  /// No description provided for @subLinksScanLoginLocationLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading location…'**
+  String get subLinksScanLoginLocationLoading;
+
+  /// No description provided for @subLinksScanLoginLocationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to load location'**
+  String get subLinksScanLoginLocationFailed;
+
+  /// No description provided for @subLinksSignInSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in'**
+  String get subLinksSignInSuccess;
+
+  /// No description provided for @subLinksSignedOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed out'**
+  String get subLinksSignedOut;
+
+  /// No description provided for @subLinksSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired, please sign in again'**
+  String get subLinksSessionExpired;
+
+  /// No description provided for @subLinksSyncSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscriptions synced'**
+  String get subLinksSyncSuccess;
+
+  /// No description provided for @subLinksSyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync failed: {error}'**
+  String subLinksSyncFailed(Object error);
+
+  /// No description provided for @subLinksBannerLocalImageUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Background image updated'**
+  String get subLinksBannerLocalImageUpdated;
 }
 
 class _AppLocalizationsDelegate

@@ -6,6 +6,7 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/common/launch.dart';
 import 'package:fl_clash/common/tray.dart';
 import 'package:fl_clash/common/window.dart';
+import 'package:fl_clash/core/error_message.dart';
 import 'package:fl_clash/database/database.dart';
 import 'package:fl_clash/database/migration.dart';
 import 'package:fl_clash/enum/enum.dart';
@@ -13,13 +14,13 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/plugins/app.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
-import 'package:fl_clash/views/disclaimer.dart';
 import 'package:fl_clash/views/navigation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter/services.dart';
 import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
+import 'package:prism_ui/banner.dart';
 
 class Bootstrap {
   static Bootstrap? _instance;
@@ -137,6 +138,8 @@ class Bootstrap {
         );
     final profiles = await database.profilesDao.query().get();
     container.read(profilesProvider.notifier).reorder(profiles);
+    // The gate shows the sign-in screen until this has read the saved session.
+    await container.read(subLinksAuthProvider.notifier).restore();
     loadAppLocalizations(
       getLocaleForString(config.appSettingProps.locale) ??
           WidgetsBinding.instance.platformDispatcher.locale,
@@ -171,9 +174,6 @@ class Bootstrap {
       unawaited(window?.hide());
     }
     await _handleFailedPreference();
-    if (!await _handlerDisclaimer()) {
-      return;
-    }
     await _showCrashRecoveryTip();
     if (_resetMixedPort case final value?) {
       dialogs.showMixedPortReset(
@@ -189,6 +189,26 @@ class Bootstrap {
     } finally {
       // The screens hold their loading state until this, failed start or not.
       _container.read(initProvider.notifier).value = true;
+    }
+    if (_container.read(subLinksAuthProvider).signedIn &&
+        _container.read(appSettingProvider).subLinksAutoSync) {
+      unawaited(
+        _container.read(subLinksActionProvider).sync().catchError((
+          Object error,
+          StackTrace stackTrace,
+        ) {
+          commonPrint.log(
+            'startup subscriptions sync failed: ${compactError(error)}',
+            logLevel: LogLevel.warning,
+          );
+          dialogs.showBanner(
+            currentAppLocalizations.subLinksSyncFailed(
+              userFacingErrorMessage(error, currentAppLocalizations),
+            ),
+            level: BannerLevel.error,
+          );
+        }),
+      );
     }
     if (!_bootDecision.isDegraded) {
       unawaited(_container.read(resourcesActionProvider.notifier).autoUpdate());
@@ -239,36 +259,6 @@ class Bootstrap {
     }
     // Saving here would rewrite the preferences file the user just chose to delete.
     await _container.read(systemActionProvider.notifier).handleExit(false);
-  }
-
-  /// Unattended desktop installs, such as a container nobody watches, accept
-  /// up front: the core only starts after the disclaimer is accepted.
-  bool get _isDisclaimerAcceptedByEnvironment =>
-      system.isDesktop &&
-      Platform.environment['FLCLASH_ACCEPT_DISCLAIMER'] == '1';
-
-  /// Android's exit only finishes the activity, so Dart keeps running after
-  /// [SystemAction.handleExit] returns and must not go on to start the app.
-  Future<bool> _handlerDisclaimer() async {
-    final acceptedVersion = _container.read(
-      appSettingProvider.select((state) => state.acceptedDisclaimerVersion),
-    );
-    if (acceptedVersion >= disclaimerVersion) {
-      return true;
-    }
-    final isDisclaimerAccepted =
-        _isDisclaimerAcceptedByEnvironment || await requestDisclaimerConsent();
-    if (!isDisclaimerAccepted) {
-      await _container.read(systemActionProvider.notifier).handleExit();
-      return false;
-    }
-    _container
-        .read(appSettingProvider.notifier)
-        .update(
-          (state) =>
-              state.copyWith(acceptedDisclaimerVersion: disclaimerVersion),
-        );
-    return true;
   }
 }
 

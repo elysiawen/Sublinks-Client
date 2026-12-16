@@ -73,7 +73,7 @@ void main() {
           'set(core_manifest_file \\"\\\${core_set_dir}/$manifest\\")',
         ],
         'windows/packaging/exe/inno_setup.iss': [
-          '-Name FlClash,$coreFileName,$appHelperService -ErrorAction',
+          '-Name $appBinaryName,$coreFileName,$appHelperService -ErrorAction',
           "ExpandConstant('{app}\\\\$exe')",
         ],
       }.entries) {

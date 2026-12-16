@@ -45,7 +45,7 @@ class Picker {
     return uri;
   }
 
-  Future<String?> pickerConfigQRCode() async {
+  Future<String?> pickerConfigQRCode({bool login = false}) async {
     final xFile = await ImagePicker().pickImage(source: ImageSource.gallery);
     if (xFile == null) {
       return null;
@@ -56,13 +56,19 @@ class Picker {
       xFile.path,
       formats: const [BarcodeFormat.qrCode],
     );
-    final url = profileUrlFromQrCodes(
-      capture?.barcodes.map((barcode) => barcode.rawValue) ?? const [],
-    );
-    if (url == null) {
-      throw MessageException(currentAppLocalizations.pleaseUploadValidQrcode);
+    final values =
+        capture?.barcodes.map((barcode) => barcode.rawValue) ?? const [];
+    final result = login
+        ? subLinksLoginTokenFromQrCodes(values)
+        : profileUrlFromQrCodes(values);
+    if (result == null) {
+      throw MessageException(
+        login
+            ? currentAppLocalizations.subLinksQrInvalid
+            : currentAppLocalizations.pleaseUploadValidQrcode,
+      );
     }
-    return url;
+    return result;
   }
 }
 

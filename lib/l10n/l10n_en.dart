@@ -418,10 +418,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      'Receiving a link from your phone needs the Nearby devices permission, which lets FlClash reach the local network. Turn it on in the app\'s settings.';
+      'Receiving a link from your phone needs the Nearby devices permission, which lets SubLinks Client reach the local network. Turn it on in the app\'s settings.';
 
   @override
-  String get sendFromPhonePageTitle => 'Send a link to FlClash';
+  String get sendFromPhonePageTitle => 'Send a link to SubLinks Client';
 
   @override
   String get sendFromPhonePageHint => 'Subscription link or proxy share link';
@@ -438,7 +438,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareQrcodeTip =>
-      'Scan with FlClash on another device to import this profile.';
+      'Scan with SubLinks Client on another device to import this profile.';
 
   @override
   String get qrcodeTooLongTip =>
@@ -520,6 +520,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get project => 'Project';
 
   @override
+  String get thisProject => 'This project';
+
+  @override
   String get core => 'Core';
 
   @override
@@ -530,7 +533,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get desc =>
-      'A multi-platform proxy client based on the Concord core, simple and easy to use, open-source and ad-free.';
+      'This project is a secondary development based on FlClash.';
 
   @override
   String get startVpn => 'Starting VPN…';
@@ -1058,12 +1061,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get externalLink => 'External link';
 
   @override
-  String get otherContributors => 'Other contributors';
-
-  @override
-  String get appIconDesign => 'App icon design';
-
-  @override
   String get autoCloseConnections => 'Auto close connections';
 
   @override
@@ -1368,7 +1365,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      'Before using FlClash (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".';
+      'Before using SubLinks Client (\"the Software\"), please read this statement carefully and make sure you understand it. Tapping \"Agree\" means you have read and understood what follows. If you do not want to continue, tap \"Exit\".';
 
   @override
   String get disclaimerSoftwareTitle => 'Nature of the software';
@@ -2528,7 +2525,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      'Helper service unavailable; TUN mode cannot be enabled. Reinstall FlClash to restore it.';
+      'Helper service unavailable; TUN mode cannot be enabled. Reinstall SubLinks Client to restore it.';
 
   @override
   String get helperInsecureDirTip =>
@@ -2543,12 +2540,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows refused to run FlClashCore.exe (error $code). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow FlClash in that policy or turn it off, then try again.';
+    return 'Windows refused to run FlClashCore.exe (error $code). An app control policy such as Smart App Control or AppLocker blocks unsigned programs; allow SubLinks Client in that policy or turn it off, then try again.';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      'Windows Smart App Control blocked FlClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start FlClash again. Smart App Control cannot be turned back on without reinstalling Windows.';
+      'Windows Smart App Control blocked FlClashCore.exe because it is not signed. Open Windows Security → App & browser control → Smart App Control settings, choose Off, then start SubLinks Client again. Smart App Control cannot be turned back on without reinstalling Windows.';
 
   @override
   String get hideFromList => 'Hide from list';
@@ -3399,7 +3396,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'FlClash ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.';
+      'SubLinks Client ran into an error while starting and can\'t continue. Copy the details to report the problem. If it keeps happening, clearing the data usually lets the app start again.';
 
   @override
   String get errorDetails => 'Error details';
@@ -4244,7 +4241,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      'FlClash will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.';
+      'SubLinks Client will be able to read everything sent to the decrypted hosts, cookies and passwords included. Turn this on only for hosts you mean to rewrite.';
 
   @override
   String get generateCertificate => 'Generate certificate';
@@ -4254,7 +4251,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      'The new certificate replaces the current one, which FlClash takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.';
+      'The new certificate replaces the current one, which SubLinks Client takes out of this device\'s trusted roots where it can. Every other device that trusts the current one has to install the new one.';
 
   @override
   String get exportCertificate => 'Export certificate';
@@ -4341,7 +4338,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmInstallSystemCaTip =>
-      'Root was found, so the certificate goes into the system\'s trusted certificates as a FlClash MITM CA module for Magisk, KernelSU or APatch. Every app on this device will then trust it, and anyone holding its private key could decrypt this device\'s HTTPS traffic. To undo it, regenerate the certificate or remove the module in the root manager and restart. If root is denied, it is installed as a user certificate instead.';
+      'Root was found, so the certificate goes into the system\'s trusted certificates as a SubLinks Client MITM CA module for Magisk, KernelSU or APatch. Every app on this device will then trust it, and anyone holding its private key could decrypt this device\'s HTTPS traffic. To undo it, regenerate the certificate or remove the module in the root manager and restart. If root is denied, it is installed as a user certificate instead.';
 
   @override
   String get mitmInstallUserCaTip =>
@@ -4367,7 +4364,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return 'The old certificate, $name, is still among the system\'s trusted CAs. Allow FlClash root access in your root manager and regenerate, or remove the FlClash MITM CA module there and restart.';
+    return 'The old certificate, $name, is still among the system\'s trusted CAs. Allow SubLinks Client root access in your root manager and regenerate, or remove the SubLinks Client MITM CA module there and restart.';
   }
 
   @override
@@ -4393,14 +4390,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      'The FlClash MITM CA root module added the certificate to the system. Allow FlClash root access in your root manager and try again, or remove the module there and restart.';
+      'The SubLinks Client MITM CA root module added the certificate to the system. Allow SubLinks Client root access in your root manager and try again, or remove the module there and restart.';
 
   @override
   String get mitmDecryptHost => 'Decrypt this host';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return 'Add $host to the hostname list? FlClash can then read what is sent to it, cookies and passwords included.';
+    return 'Add $host to the hostname list? SubLinks Client can then read what is sent to it, cookies and passwords included.';
   }
 
   @override
@@ -4496,7 +4493,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String mitmClientSourceRisk(Object addresses) {
-    return 'It decrypts only for these clients: $addresses. With TUN on, this device\'s apps reach FlClash from the TUN\'s address, so they may be left out.';
+    return 'It decrypts only for these clients: $addresses. With TUN on, this device\'s apps reach SubLinks Client from the TUN\'s address, so they may be left out.';
   }
 
   @override
@@ -4549,7 +4546,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmSkipDeviceRule =>
-      'This rule needs device or network details FlClash cannot read';
+      'This rule needs device or network details SubLinks Client cannot read';
 
   @override
   String get mitmSkipRequirement =>
@@ -4557,7 +4554,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmSkipManagedCa =>
-      'FlClash manages the CA certificate; a module cannot change it';
+      'SubLinks Client manages the CA certificate; a module cannot change it';
 
   @override
   String get mitmSkipProxies =>
@@ -4565,11 +4562,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mitmSkipAppOnly =>
-      'A feature of the app this was written for that FlClash does not have';
+      'A feature of the app this was written for that SubLinks Client does not have';
 
   @override
   String get mitmSkipReflect =>
-      'FlClash cannot send packets back to their sender';
+      'SubLinks Client cannot send packets back to their sender';
 
   @override
   String get mitmSkipSkipVerifyAll =>
@@ -4782,7 +4779,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateRestartTip =>
-      'FlClash closes to install the update and opens again when it is done.';
+      'SubLinks Client closes to install the update and opens again when it is done.';
 
   @override
   String get updateDownloadFailed => 'The update could not be downloaded.';
@@ -5063,7 +5060,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tailnetStartHint =>
-      'Tailscale will connect automatically when the FlClash service starts.';
+      'Tailscale will connect automatically when the SubLinks Client service starts.';
 
   @override
   String get tailnetRetryHint =>
@@ -5200,7 +5197,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through FlClash.';
+      'While private addresses are bypassed, subnet routes in 10.0.0.0/8 and 192.168.0.0/16 do not go through SubLinks Client.';
 
   @override
   String get deviceName => 'Device name';
@@ -5333,4 +5330,278 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get subLinksSignInDesc =>
+      'Your subscriptions come from your SubLinks account.';
+
+  @override
+  String get twoFactorCode => 'Two-factor code';
+
+  @override
+  String get subLinksTwoFactorRequired =>
+      'Enter the code from your authenticator app.';
+
+  @override
+  String get subLinksSignInWithBrowser => 'Sign in with a browser';
+
+  @override
+  String subLinksDeviceCodeTip(Object uri) {
+    return 'Open $uri in a browser and confirm this device.';
+  }
+
+  @override
+  String get subLinksDeviceWaiting => 'Waiting for the confirmation…';
+
+  @override
+  String get subLinksDeviceDenied => 'The sign-in was denied in the browser.';
+
+  @override
+  String get subLinksDeviceExpired => 'The sign-in expired. Try again.';
+
+  @override
+  String get subLinksSignOutTip =>
+      'The subscriptions on this device will be removed.';
+
+  @override
+  String get subLinksAccountLevel => 'Level';
+
+  @override
+  String get subLinksTrafficLeft => 'Traffic left';
+
+  @override
+  String get subLinksExpired => 'Expired';
+
+  @override
+  String subLinksValidUntil(Object date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String updateBarTip(Object version) {
+    return 'Version $version downloaded, tap to install';
+  }
+
+  @override
+  String subLinksGreetingEarlyMorning(Object name) {
+    return 'Good early morning, $name!';
+  }
+
+  @override
+  String subLinksGreetingMorning(Object name) {
+    return 'Good morning, $name!';
+  }
+
+  @override
+  String subLinksGreetingForenoon(Object name) {
+    return 'Good morning, $name!';
+  }
+
+  @override
+  String subLinksGreetingNoon(Object name) {
+    return 'Good noon, $name!';
+  }
+
+  @override
+  String subLinksGreetingAfternoon(Object name) {
+    return 'Good afternoon, $name!';
+  }
+
+  @override
+  String subLinksGreetingEvening(Object name) {
+    return 'Good evening, $name!';
+  }
+
+  @override
+  String subLinksGreetingNight(Object name) {
+    return 'Good night, $name!';
+  }
+
+  @override
+  String subLinksGreetingLateNight(Object name) {
+    return 'It\'s late, $name!';
+  }
+
+  @override
+  String get subLinksHitokotoLoading => 'Loading quote...';
+
+  @override
+  String get subLinksHitokotoFailed => 'Failed to load quote';
+
+  @override
+  String get subLinksRefreshBackground => 'Refresh background';
+
+  @override
+  String get subLinksGuest => 'Guest';
+
+  @override
+  String get subLinksBannerSettings => 'Home card settings';
+
+  @override
+  String get subLinksBannerVisible => 'Show home info card';
+
+  @override
+  String get subLinksBannerImageUrl => 'Image URL';
+
+  @override
+  String get subLinksBannerImageUrlHint => 'Leave empty for a random API';
+
+  @override
+  String get subLinksBannerBlurRadius => 'Card blur radius';
+
+  @override
+  String get subLinksBannerShowAvatar => 'Show avatar';
+
+  @override
+  String get subLinksBannerShowGreeting => 'Show greeting';
+
+  @override
+  String get subLinksBannerShowHitokoto => 'Show daily quote';
+
+  @override
+  String get subLinksBannerShowRefresh => 'Show refresh button';
+
+  @override
+  String get subLinksBannerBackground => 'Home card background';
+
+  @override
+  String get subLinksBannerBgNetwork => 'Network image';
+
+  @override
+  String get subLinksBannerBgColor => 'Solid color';
+
+  @override
+  String get subLinksBannerBrowseImage => 'Choose image';
+
+  @override
+  String get subLinksBannerBrowseImageHint =>
+      'Pick a local image from this device';
+
+  @override
+  String get subLinksBannerBackgroundColor => 'Background color';
+
+  @override
+  String get subLinksBannerColorCustom => 'Custom hex color...';
+
+  @override
+  String get subLinksBannerColorHint => '#RRGGBB or gradient:#RRGGBB,#RRGGBB';
+
+  @override
+  String get subLinksBannerColorInvalid => 'Enter a valid color value';
+
+  @override
+  String get subLinksBannerPickImageFailed => 'Failed to pick image';
+
+  @override
+  String get subLinksBrowserLoginTab => 'Open browser login';
+
+  @override
+  String get subLinksPasswordLoginTab => 'Account login';
+
+  @override
+  String get subLinksBrowserWaiting => 'Waiting for browser login...';
+
+  @override
+  String get subLinksDownloadingProfiles => 'Downloading configurations';
+
+  @override
+  String get subLinksBrowserManualCopy =>
+      'Or copy the link and open it in a browser:';
+
+  @override
+  String get subLinksOpen => 'Open';
+
+  @override
+  String get subLinksAutoSyncOnStartup => 'Auto sync on startup';
+
+  @override
+  String get subLinksAutoSyncOnStartupTip =>
+      'Automatically sync subscriptions when the app starts';
+
+  @override
+  String get subLinksScanLogin => 'Scan QR code';
+
+  @override
+  String get subLinksScanLoginHint =>
+      'Scan the QR code shown on the web login page';
+
+  @override
+  String get subLinksQrInvalid => 'Valid QR code not found';
+
+  @override
+  String get subLinksScanLoginConfirmTitle => 'Confirm web login';
+
+  @override
+  String get subLinksScanLoginDeviceInfo => 'Device info';
+
+  @override
+  String get subLinksScanLoginPlatform => 'Platform';
+
+  @override
+  String get subLinksScanLoginLocation => 'Location';
+
+  @override
+  String get subLinksScanLoginIp => 'IP address';
+
+  @override
+  String get subLinksScanLoginConfirm => 'Confirm login';
+
+  @override
+  String get subLinksScanLoginReject => 'Reject login';
+
+  @override
+  String get subLinksScanLoginRejecting => 'Rejecting…';
+
+  @override
+  String get subLinksScanLoginConfirmHint =>
+      'Once confirmed, the browser will be signed in to your account immediately. If this wasn\'t you, reject the login.';
+
+  @override
+  String get subLinksScanLoginRejected => 'Browser login rejected';
+
+  @override
+  String get subLinksScanLoginLoading => 'Logging in…';
+
+  @override
+  String get subLinksScanLoginSuccess => 'Web login confirmed!';
+
+  @override
+  String subLinksScanLoginFailed(Object error) {
+    return 'Login failed: $error';
+  }
+
+  @override
+  String get subLinksScanLoginLocalNetwork => 'Local network';
+
+  @override
+  String get subLinksScanLoginUnknownLocation => 'Unknown location';
+
+  @override
+  String get subLinksScanLoginUnknownDevice => 'Unknown device';
+
+  @override
+  String get subLinksScanLoginLocationLoading => 'Loading location…';
+
+  @override
+  String get subLinksScanLoginLocationFailed => 'Failed to load location';
+
+  @override
+  String get subLinksSignInSuccess => 'Signed in';
+
+  @override
+  String get subLinksSignedOut => 'Signed out';
+
+  @override
+  String get subLinksSessionExpired => 'Session expired, please sign in again';
+
+  @override
+  String get subLinksSyncSuccess => 'Subscriptions synced';
+
+  @override
+  String subLinksSyncFailed(Object error) {
+    return 'Sync failed: $error';
+  }
+
+  @override
+  String get subLinksBannerLocalImageUpdated => 'Background image updated';
 }

@@ -15,6 +15,9 @@ class UpdateAction extends _$UpdateAction {
   /// The only way in: whatever is already going on answers it, so there is
   /// never a second request, prompt or download.
   Future<UpdateCheckOutcome> checkUpdate({bool user = false}) {
+    if (!updateEnabled) {
+      return Future.value(UpdateCheckOutcome.settled);
+    }
     switch (_state) {
       case UpdateChecking(user: final asked):
         if (user && !asked) {
@@ -50,19 +53,14 @@ class UpdateAction extends _$UpdateAction {
         logLevel: LogLevel.warning,
       );
       if (_askedByUser) {
-        _report(currentAppLocalizations.checkUpdate, error);
+        _report(error);
       }
       _state = const UpdateIdle();
       return UpdateCheckOutcome.settled;
     }
     if (release == null) {
       if (_askedByUser) {
-        unawaited(
-          dialogs.showAlert(
-            title: currentAppLocalizations.checkUpdate,
-            message: TextSpan(text: currentAppLocalizations.checkUpdateError),
-          ),
-        );
+        dialogs.showBanner(currentAppLocalizations.checkUpdateError);
       }
       _state = const UpdateIdle();
       return UpdateCheckOutcome.settled;
@@ -111,21 +109,17 @@ class UpdateAction extends _$UpdateAction {
     return UpdateCheckOutcome.settled;
   }
 
-  void _report(String title, Object error) {
-    unawaited(
-      dialogs.showAlert(
-        title: title,
-        message: TextSpan(
-          text: userFacingErrorMessage(error, currentAppLocalizations),
-        ),
-      ),
+  void _report(Object error) {
+    dialogs.showBanner(
+      userFacingErrorMessage(error, currentAppLocalizations),
+      level: BannerLevel.error,
     );
   }
 
   /// Downloads the latest release for this build even when it is not newer.
   Future<void> testDownload() async {
     final asset = selfUpdateAsset;
-    if (asset == null || _state is! UpdateIdle) return;
+    if (!updateEnabled || asset == null || _state is! UpdateIdle) return;
     _state = const UpdateChecking(user: true);
     final String tag;
     try {
@@ -138,7 +132,7 @@ class UpdateAction extends _$UpdateAction {
         'update download test failed: ${compactError(error)}',
         logLevel: LogLevel.warning,
       );
-      _report(currentAppLocalizations.updateDownloadTest, error);
+      _report(error);
       _state = const UpdateIdle();
       return;
     }

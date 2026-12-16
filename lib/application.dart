@@ -19,6 +19,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:rust_api/rust_api.dart' show NetworkState;
 
 import 'pages/pages.dart';
+import 'views/login.dart';
 
 Widget buildManagerStack({
   required bool isDesktop,
@@ -76,43 +77,9 @@ class ApplicationState extends ConsumerState<Application> {
         exit(0);
       }
       _autoUpdateProfilesTask();
-      _initLink();
       if (!safeModeBuild) {
         unawaited(app?.initShortcuts());
       }
-    });
-  }
-
-  void _initLink() {
-    linkManager.initAppLinksListen((url) async {
-      unawaited(window?.show());
-      final parsed = Uri.tryParse(url);
-      final shownUrl = parsed != null && parsed.userInfo.isNotEmpty
-          ? parsed.replace(userInfo: '***').toString()
-          : url;
-      final message = currentAppLocalizations.createProfileFromUrlTip(shownUrl);
-      final parts = message.split(shownUrl);
-      final res = await dialogs.showMessage(
-        title: currentAppLocalizations.addProfile,
-        message: TextSpan(
-          children: [
-            TextSpan(text: parts.first),
-            TextSpan(
-              text: shownUrl,
-              style: TextStyle(
-                color: context.colorScheme.primary,
-                decoration: TextDecoration.underline,
-                decorationColor: context.colorScheme.primary,
-              ),
-            ),
-            if (parts.length > 1) TextSpan(text: parts.last),
-          ],
-        ),
-      );
-      if (res != true) return;
-      unawaited(
-        ref.read(profilesActionProvider.notifier).addProfileFromLink(url),
-      );
     });
   }
 
@@ -204,7 +171,7 @@ class ApplicationState extends ConsumerState<Application> {
                 child: prismApp,
               );
       },
-      child: const HomePage(),
+      child: const _AppGate(),
     );
   }
 
@@ -213,5 +180,30 @@ class ApplicationState extends ConsumerState<Application> {
     linkManager.destroy();
     _autoUpdateProfilesTaskTimer?.cancel();
     super.dispose();
+  }
+}
+
+/// No session, no app: subscriptions come from the account alone.
+class _AppGate extends ConsumerWidget {
+  const _AppGate();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final restored = ref.watch(
+      subLinksAuthProvider.select((state) => state.restored),
+    );
+    if (!restored) {
+      return Surface(
+        color: SurfaceLevel.page.colorOf(context.colorScheme),
+        child: const SizedBox.expand(),
+      );
+    }
+    final signedIn = ref.watch(
+      subLinksAuthProvider.select((state) => state.signedIn),
+    );
+    final provisioning = ref.watch(
+      subLinksProvisionProvider.select((state) => state.active),
+    );
+    return signedIn && !provisioning ? const HomePage() : const LoginView();
   }
 }

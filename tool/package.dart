@@ -161,6 +161,35 @@ Map<String, String> buildDefines({required String env, String? tag}) {
   return {'APP_ENV': env, 'RELEASE_TAG': ?tag};
 }
 
+Map<String, String> _readExistingDefines(PackageContext context) {
+  final file = File(context.path('env.json'));
+  if (!file.existsSync()) return const {};
+  try {
+    final decoded = jsonDecode(file.readAsStringSync());
+    if (decoded is! Map) return const {};
+    return {
+      for (final entry in decoded.entries)
+        if (entry.value is String) entry.key.toString(): entry.value as String,
+    };
+  } on FormatException {
+    return const {};
+  }
+}
+
+Map<String, String> _environmentDefines() {
+  final environment = Platform.environment;
+  String? value(String key) {
+    final result = environment[key]?.trim();
+    return result == null || result.isEmpty ? null : result;
+  }
+
+  return {
+    'SUBLINKS_API_URL': ?value('SUBLINKS_API_URL'),
+    'GITHUB_REPO': ?value('GITHUB_REPO'),
+    'GITHUB_TOKEN': ?value('UPDATE_GITHUB_TOKEN'),
+  };
+}
+
 List<Step> planBuild(
   PackageContext context, {
   required String env,
@@ -168,7 +197,11 @@ List<Step> planBuild(
   required List<ReleaseArch> androidArches,
   required bool verbose,
 }) {
-  final defines = buildDefines(env: env, tag: tag);
+  final defines = {
+    ..._readExistingDefines(context),
+    ..._environmentDefines(),
+    ...buildDefines(env: env, tag: tag),
+  };
   final steps = <Step>[
     Task('write env.json with ${jsonEncode(defines)}', () async {
       File(context.path('env.json')).writeAsStringSync(jsonEncode(defines));

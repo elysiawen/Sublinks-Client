@@ -170,8 +170,27 @@ class ProfilesAction extends _$ProfilesAction {
     }
   }
 
+  final _refreshes = <int, Future<Profile?>>{};
+
   /// Null, nothing written, once [profile] is gone or reads from another URL.
-  Future<Profile?> _refresh(Profile profile, {bool ifMissing = false}) async {
+  Future<Profile?> _refresh(Profile profile, {bool ifMissing = false}) {
+    // One download at a time per profile: two copies onto the same file fail
+    // on Windows, and the second caller only needs the first download's result.
+    if (_refreshes[profile.id] case final running?) return running;
+    late final Future<Profile?> tracked;
+    tracked = _refreshProfile(profile, ifMissing: ifMissing).whenComplete(() {
+      if (identical(_refreshes[profile.id], tracked)) {
+        _refreshes.remove(profile.id);
+      }
+    });
+    _refreshes[profile.id] = tracked;
+    return tracked;
+  }
+
+  Future<Profile?> _refreshProfile(
+    Profile profile, {
+    bool ifMissing = false,
+  }) async {
     final keys = ref.read(updatingKeysProvider.notifier);
     final operation = keys.start(profile.updatingKey);
     bool isCurrent() =>

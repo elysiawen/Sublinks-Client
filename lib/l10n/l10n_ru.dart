@@ -420,10 +420,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      'Чтобы получить ссылку с телефона, FlClash нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.';
+      'Чтобы получить ссылку с телефона, SubLinks Client нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.';
 
   @override
-  String get sendFromPhonePageTitle => 'Отправить ссылку в FlClash';
+  String get sendFromPhonePageTitle => 'Отправить ссылку в SubLinks Client';
 
   @override
   String get sendFromPhonePageHint => 'Ссылка на подписку или ссылка на прокси';
@@ -440,7 +440,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareQrcodeTip =>
-      'Отсканируйте в FlClash на другом устройстве, чтобы импортировать этот профиль.';
+      'Отсканируйте в SubLinks Client на другом устройстве, чтобы импортировать этот профиль.';
 
   @override
   String get qrcodeTooLongTip =>
@@ -519,6 +519,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get project => 'Проект';
 
   @override
+  String get thisProject => 'Этот проект';
+
+  @override
   String get core => 'Ядро';
 
   @override
@@ -529,7 +532,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get desc =>
-      'Многоплатформенный прокси-клиент на основе ядра Concord: простой и удобный, с открытым исходным кодом и без рекламы.';
+      'Этот проект является вторичной разработкой на основе FlClash.';
 
   @override
   String get startVpn => 'Запуск VPN…';
@@ -1058,12 +1061,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get externalLink => 'Внешняя ссылка';
 
   @override
-  String get otherContributors => 'Другие участники';
-
-  @override
-  String get appIconDesign => 'Дизайн значка приложения';
-
-  @override
   String get autoCloseConnections => 'Автозакрытие соединений';
 
   @override
@@ -1369,7 +1366,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      'Перед использованием FlClash («Программа») внимательно прочитайте это заявление и убедитесь, что понимаете его. Нажимая «Согласен», вы подтверждаете, что прочитали и поняли изложенное ниже. Если не хотите продолжать, нажмите «Выход».';
+      'Перед использованием SubLinks Client («Программа») внимательно прочитайте это заявление и убедитесь, что понимаете его. Нажимая «Согласен», вы подтверждаете, что прочитали и поняли изложенное ниже. Если не хотите продолжать, нажмите «Выход».';
 
   @override
   String get disclaimerSoftwareTitle => 'Характер программы';
@@ -2529,7 +2526,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      'Служба Helper недоступна, поэтому TUN-режим включить нельзя. Переустановите FlClash.';
+      'Служба Helper недоступна, поэтому TUN-режим включить нельзя. Переустановите SubLinks Client.';
 
   @override
   String get helperInsecureDirTip =>
@@ -2544,12 +2541,12 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows отказалась запускать FlClashCore.exe (ошибка $code). Политики контроля приложений, такие как Smart App Control или AppLocker, блокируют неподписанные программы; разрешите FlClash в этой политике или отключите её и повторите попытку.';
+    return 'Windows отказалась запускать FlClashCore.exe (ошибка $code). Политики контроля приложений, такие как Smart App Control или AppLocker, блокируют неподписанные программы; разрешите SubLinks Client в этой политике или отключите её и повторите попытку.';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      'Smart App Control в Windows заблокировал неподписанный FlClashCore.exe. Откройте Безопасность Windows → Управление приложениями и браузером → Параметры Smart App Control, выберите «Выкл.» и снова запустите FlClash. Повторно включить Smart App Control без переустановки Windows нельзя.';
+      'Smart App Control в Windows заблокировал неподписанный FlClashCore.exe. Откройте Безопасность Windows → Управление приложениями и браузером → Параметры Smart App Control, выберите «Выкл.» и снова запустите SubLinks Client. Повторно включить Smart App Control без переустановки Windows нельзя.';
 
   @override
   String get hideFromList => 'Скрыть из списка';
@@ -3415,7 +3412,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'При запуске FlClash произошла ошибка, и работа не может быть продолжена. Скопируйте подробности, чтобы сообщить о проблеме. Если ошибка повторяется, очистка данных обычно позволяет снова запустить приложение.';
+      'При запуске SubLinks Client произошла ошибка, и работа не может быть продолжена. Скопируйте подробности, чтобы сообщить о проблеме. Если ошибка повторяется, очистка данных обычно позволяет снова запустить приложение.';
 
   @override
   String get errorDetails => 'Подробности ошибки';
@@ -4244,7 +4241,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      'FlClash сможет читать всё, что отправляется на расшифровываемые узлы, включая cookie и пароли. Включайте только для узлов, которые нужно перезаписывать.';
+      'SubLinks Client сможет читать всё, что отправляется на расшифровываемые узлы, включая cookie и пароли. Включайте только для узлов, которые нужно перезаписывать.';
 
   @override
   String get generateCertificate => 'Создать сертификат';
@@ -4254,7 +4251,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      'Новый сертификат заменит текущий; FlClash по возможности удалит текущий из доверенных корневых сертификатов этого устройства. На каждое другое устройство, доверяющее текущему, нужно установить новый.';
+      'Новый сертификат заменит текущий; SubLinks Client по возможности удалит текущий из доверенных корневых сертификатов этого устройства. На каждое другое устройство, доверяющее текущему, нужно установить новый.';
 
   @override
   String get exportCertificate => 'Экспортировать сертификат';
@@ -4341,7 +4338,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmInstallSystemCaTip =>
-      'Обнаружен root: сертификат будет добавлен в доверенные сертификаты системы как модуль Magisk, KernelSU или APatch «FlClash MITM CA». После этого ему будут доверять все приложения устройства, а любой, у кого есть его закрытый ключ, сможет расшифровать HTTPS-трафик устройства. Чтобы отменить это, создайте сертификат заново или удалите модуль в root-менеджере и перезагрузите устройство. Если в root отказано, сертификат будет установлен как пользовательский.';
+      'Обнаружен root: сертификат будет добавлен в доверенные сертификаты системы как модуль Magisk, KernelSU или APatch «SubLinks Client MITM CA». После этого ему будут доверять все приложения устройства, а любой, у кого есть его закрытый ключ, сможет расшифровать HTTPS-трафик устройства. Чтобы отменить это, создайте сертификат заново или удалите модуль в root-менеджере и перезагрузите устройство. Если в root отказано, сертификат будет установлен как пользовательский.';
 
   @override
   String get mitmInstallUserCaTip =>
@@ -4367,7 +4364,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return 'Старый сертификат $name всё ещё среди доверенных системных сертификатов. Разрешите FlClash доступ root в менеджере root и создайте сертификат заново или удалите там модуль «FlClash MITM CA» и перезагрузите устройство.';
+    return 'Старый сертификат $name всё ещё среди доверенных системных сертификатов. Разрешите SubLinks Client доступ root в менеджере root и создайте сертификат заново или удалите там модуль «SubLinks Client MITM CA» и перезагрузите устройство.';
   }
 
   @override
@@ -4393,14 +4390,14 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      'Сертификат добавлен в систему root-модулем «FlClash MITM CA». Разрешите FlClash доступ root в менеджере root и повторите попытку или удалите там модуль и перезагрузите устройство.';
+      'Сертификат добавлен в систему root-модулем «SubLinks Client MITM CA». Разрешите SubLinks Client доступ root в менеджере root и повторите попытку или удалите там модуль и перезагрузите устройство.';
 
   @override
   String get mitmDecryptHost => 'Расшифровывать этот хост';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return 'Добавить $host в список имён хостов? FlClash сможет читать всё, что на него отправляется, включая cookie и пароли.';
+    return 'Добавить $host в список имён хостов? SubLinks Client сможет читать всё, что на него отправляется, включая cookie и пароли.';
   }
 
   @override
@@ -4549,7 +4546,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmSkipDeviceRule =>
-      'Этому правилу нужны сведения об устройстве или сети, которые FlClash не может получить';
+      'Этому правилу нужны сведения об устройстве или сети, которые SubLinks Client не может получить';
 
   @override
   String get mitmSkipRequirement =>
@@ -4557,7 +4554,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmSkipManagedCa =>
-      'Сертификатом ЦС управляет FlClash; модуль не может его изменить';
+      'Сертификатом ЦС управляет SubLinks Client; модуль не может его изменить';
 
   @override
   String get mitmSkipProxies =>
@@ -4565,11 +4562,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mitmSkipAppOnly =>
-      'Это функция исходного приложения, которой нет в FlClash';
+      'Это функция исходного приложения, которой нет в SubLinks Client';
 
   @override
   String get mitmSkipReflect =>
-      'FlClash не может отправить пакеты обратно отправителю';
+      'SubLinks Client не может отправить пакеты обратно отправителю';
 
   @override
   String get mitmSkipSkipVerifyAll =>
@@ -4783,7 +4780,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get updateRestartTip =>
-      'FlClash закроется для установки обновления и снова откроется после завершения.';
+      'SubLinks Client закроется для установки обновления и снова откроется после завершения.';
 
   @override
   String get updateDownloadFailed => 'Не удалось загрузить обновление.';
@@ -5065,7 +5062,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tailnetStartHint =>
-      'Tailscale подключится автоматически после запуска службы FlClash.';
+      'Tailscale подключится автоматически после запуска службы SubLinks Client.';
 
   @override
   String get tailnetRetryHint =>
@@ -5203,7 +5200,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      'Пока частные адреса идут в обход, маршруты в 10.0.0.0/8 и 192.168.0.0/16 не проходят через FlClash.';
+      'Пока частные адреса идут в обход, маршруты в 10.0.0.0/8 и 192.168.0.0/16 не проходят через SubLinks Client.';
 
   @override
   String get deviceName => 'Имя устройства';
@@ -5337,4 +5334,278 @@ class AppLocalizationsRu extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get subLinksSignInDesc =>
+      'Подписки берутся из вашей учётной записи SubLinks.';
+
+  @override
+  String get twoFactorCode => 'Код двухфакторной аутентификации';
+
+  @override
+  String get subLinksTwoFactorRequired =>
+      'Введите код из приложения-аутентификатора.';
+
+  @override
+  String get subLinksSignInWithBrowser => 'Войти через браузер';
+
+  @override
+  String subLinksDeviceCodeTip(Object uri) {
+    return 'Откройте $uri в браузере и подтвердите это устройство.';
+  }
+
+  @override
+  String get subLinksDeviceWaiting => 'Ожидание подтверждения в браузере…';
+
+  @override
+  String get subLinksDeviceDenied => 'Вход отклонён в браузере.';
+
+  @override
+  String get subLinksDeviceExpired => 'Срок входа истёк. Попробуйте снова.';
+
+  @override
+  String get subLinksSignOutTip => 'Подписки на этом устройстве будут удалены.';
+
+  @override
+  String get subLinksAccountLevel => 'Уровень';
+
+  @override
+  String get subLinksTrafficLeft => 'Остаток трафика';
+
+  @override
+  String get subLinksExpired => 'Истёк';
+
+  @override
+  String subLinksValidUntil(Object date) {
+    return 'Действует до $date';
+  }
+
+  @override
+  String updateBarTip(Object version) {
+    return 'Версия $version загружена, нажмите для установки';
+  }
+
+  @override
+  String subLinksGreetingEarlyMorning(Object name) {
+    return 'Доброе раннее утро, $name!';
+  }
+
+  @override
+  String subLinksGreetingMorning(Object name) {
+    return 'Доброе утро, $name!';
+  }
+
+  @override
+  String subLinksGreetingForenoon(Object name) {
+    return 'Добрый день, $name!';
+  }
+
+  @override
+  String subLinksGreetingNoon(Object name) {
+    return 'Добрый день, $name!';
+  }
+
+  @override
+  String subLinksGreetingAfternoon(Object name) {
+    return 'Добрый день, $name!';
+  }
+
+  @override
+  String subLinksGreetingEvening(Object name) {
+    return 'Добрый вечер, $name!';
+  }
+
+  @override
+  String subLinksGreetingNight(Object name) {
+    return 'Доброй ночи, $name!';
+  }
+
+  @override
+  String subLinksGreetingLateNight(Object name) {
+    return 'Уже поздно, $name!';
+  }
+
+  @override
+  String get subLinksHitokotoLoading => 'Загрузка...';
+
+  @override
+  String get subLinksHitokotoFailed => 'Не удалось загрузить';
+
+  @override
+  String get subLinksRefreshBackground => 'Обновить фон';
+
+  @override
+  String get subLinksGuest => 'Гость';
+
+  @override
+  String get subLinksBannerSettings => 'Настройки карточки главной';
+
+  @override
+  String get subLinksBannerVisible => 'Показывать информационную карточку';
+
+  @override
+  String get subLinksBannerImageUrl => 'Ссылка на изображение';
+
+  @override
+  String get subLinksBannerImageUrlHint => 'Оставьте пустым для случайного API';
+
+  @override
+  String get subLinksBannerBlurRadius => 'Радиус размытия карточки';
+
+  @override
+  String get subLinksBannerShowAvatar => 'Показывать аватар';
+
+  @override
+  String get subLinksBannerShowGreeting => 'Показывать приветствие';
+
+  @override
+  String get subLinksBannerShowHitokoto => 'Показывать фразу дня';
+
+  @override
+  String get subLinksBannerShowRefresh => 'Показывать кнопку обновления';
+
+  @override
+  String get subLinksBannerBackground => 'Фон карточки главной';
+
+  @override
+  String get subLinksBannerBgNetwork => 'Сетевое изображение';
+
+  @override
+  String get subLinksBannerBgColor => 'Сплошной цвет';
+
+  @override
+  String get subLinksBannerBrowseImage => 'Выбрать изображение';
+
+  @override
+  String get subLinksBannerBrowseImageHint =>
+      'Выберите локальное изображение на устройстве';
+
+  @override
+  String get subLinksBannerBackgroundColor => 'Цвет фона';
+
+  @override
+  String get subLinksBannerColorCustom => 'Свой цвет Hex...';
+
+  @override
+  String get subLinksBannerColorHint => '#RRGGBB или gradient:#RRGGBB,#RRGGBB';
+
+  @override
+  String get subLinksBannerColorInvalid => 'Введите корректное значение цвета';
+
+  @override
+  String get subLinksBannerPickImageFailed => 'Не удалось выбрать изображение';
+
+  @override
+  String get subLinksBrowserLoginTab => 'Вход через браузер';
+
+  @override
+  String get subLinksPasswordLoginTab => 'Вход по паролю';
+
+  @override
+  String get subLinksBrowserWaiting => 'Ожидание входа через браузер...';
+
+  @override
+  String get subLinksDownloadingProfiles => 'Загрузка конфигураций';
+
+  @override
+  String get subLinksBrowserManualCopy =>
+      'Или скопируйте ссылку и откройте её в браузере:';
+
+  @override
+  String get subLinksOpen => 'Открыть';
+
+  @override
+  String get subLinksAutoSyncOnStartup => 'Автосинхронизация при запуске';
+
+  @override
+  String get subLinksAutoSyncOnStartupTip =>
+      'Автоматически синхронизировать подписки при запуске приложения';
+
+  @override
+  String get subLinksScanLogin => 'Сканировать QR-код';
+
+  @override
+  String get subLinksScanLoginHint =>
+      'Отсканируйте QR-код на странице веб-входа';
+
+  @override
+  String get subLinksQrInvalid => 'Действительный QR-код не найден';
+
+  @override
+  String get subLinksScanLoginConfirmTitle => 'Подтверждение веб-входа';
+
+  @override
+  String get subLinksScanLoginDeviceInfo => 'Информация об устройстве';
+
+  @override
+  String get subLinksScanLoginPlatform => 'Платформа';
+
+  @override
+  String get subLinksScanLoginLocation => 'Местоположение';
+
+  @override
+  String get subLinksScanLoginIp => 'IP-адрес';
+
+  @override
+  String get subLinksScanLoginConfirm => 'Подтвердить вход';
+
+  @override
+  String get subLinksScanLoginReject => 'Отклонить вход';
+
+  @override
+  String get subLinksScanLoginRejecting => 'Отклонение…';
+
+  @override
+  String get subLinksScanLoginConfirmHint =>
+      'После подтверждения вход в аккаунт в браузере будет выполнен сразу. Если это не вы, отклоните вход.';
+
+  @override
+  String get subLinksScanLoginRejected => 'Вход в браузере отклонён';
+
+  @override
+  String get subLinksScanLoginLoading => 'Вход…';
+
+  @override
+  String get subLinksScanLoginSuccess => 'Веб-вход подтверждён!';
+
+  @override
+  String subLinksScanLoginFailed(Object error) {
+    return 'Ошибка входа: $error';
+  }
+
+  @override
+  String get subLinksScanLoginLocalNetwork => 'Локальная сеть';
+
+  @override
+  String get subLinksScanLoginUnknownLocation => 'Неизвестное местоположение';
+
+  @override
+  String get subLinksScanLoginUnknownDevice => 'Неизвестное устройство';
+
+  @override
+  String get subLinksScanLoginLocationLoading => 'Получение местоположения…';
+
+  @override
+  String get subLinksScanLoginLocationFailed =>
+      'Не удалось получить местоположение';
+
+  @override
+  String get subLinksSignInSuccess => 'Вход выполнен';
+
+  @override
+  String get subLinksSignedOut => 'Вы вышли из системы';
+
+  @override
+  String get subLinksSessionExpired => 'Сеанс истёк, войдите снова';
+
+  @override
+  String get subLinksSyncSuccess => 'Подписки синхронизированы';
+
+  @override
+  String subLinksSyncFailed(Object error) {
+    return 'Ошибка синхронизации: $error';
+  }
+
+  @override
+  String get subLinksBannerLocalImageUpdated => 'Фоновое изображение обновлено';
 }

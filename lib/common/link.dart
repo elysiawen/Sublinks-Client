@@ -9,6 +9,25 @@ import 'constant.dart';
 import 'protocol.dart';
 import 'string.dart';
 
+const subLinksLoginUriPrefix = 'sublinks://login/';
+
+String? subLinksLoginTokenFromQrCodes(Iterable<String?> values) {
+  for (final value in values) {
+    final text = value?.trim();
+    if (text == null || text.isEmpty) {
+      continue;
+    }
+    if (!text.startsWith(subLinksLoginUriPrefix)) {
+      continue;
+    }
+    final token = text.substring(subLinksLoginUriPrefix.length).trim();
+    if (token.isNotEmpty) {
+      return token;
+    }
+  }
+  return null;
+}
+
 String? profileUrlFromQrCodes(Iterable<String?> values) {
   for (final value in values) {
     final text = value?.trim();

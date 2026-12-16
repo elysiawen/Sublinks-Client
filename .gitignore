@@ -81,3 +81,9 @@ devtools_options.yaml
 .fvmrc
 /coverage/lcov.info
 
+# Local working files and caches
+/.venv*/
+/*_tmp.log
+*.tmp
+*.apk
+

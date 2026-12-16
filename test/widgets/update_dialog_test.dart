@@ -74,8 +74,43 @@ class _FeedAdapter implements HttpClientAdapter {
     Stream<Uint8List>? requestStream,
     Future<void>? cancelFuture,
   ) async {
-    requests++;
     await gate;
+    final segments = options.uri.pathSegments;
+    if (segments.length >= 2 &&
+        segments[segments.length - 2] == 'tags' &&
+        segments.contains('releases')) {
+      final tag = Uri.decodeComponent(segments.last);
+      final assetName =
+          '$releaseFilePrefix-${releaseVersionOfTag(tag)}-android-arm64.apk';
+      return ResponseBody.fromString(
+        jsonEncode({
+          'tag_name': tag,
+          'assets': [
+            {'name': updateChecksumsName(tag), 'id': 1},
+            {'name': assetName, 'id': 2},
+          ],
+        }),
+        200,
+        headers: {
+          Headers.contentTypeHeader: [Headers.jsonContentType],
+        },
+      );
+    }
+    if (segments.contains('assets')) {
+      final id = segments.last;
+      const tag = 'v0.8.96';
+      final name = id == '1'
+          ? updateChecksumsName(tag)
+          : '$releaseFilePrefix-${releaseVersionOfTag(tag)}-android-arm64.apk';
+      return ResponseBody.fromString(
+        '',
+        302,
+        headers: {
+          HttpHeaders.locationHeader: ['https://objects.example.com/$name'],
+        },
+      );
+    }
+    requests++;
     return ResponseBody.fromString(
       jsonEncode(release),
       200,
@@ -369,7 +404,7 @@ void main() {
   });
 
   group('a build that updates itself', () {
-    const asset = 'FlClash-0.8.96-android-arm64.apk';
+    const asset = 'SubLinksClient-0.8.96-android-arm64.apk';
     final package = utf8.encode('package');
     final digest = sha256.convert(package).toString();
     late Directory home;
@@ -453,7 +488,7 @@ void main() {
       tester,
     ) async {
       request.releaseDio.httpClientAdapter = _ReleaseAdapter(
-        sums: '$digest  FlClash-0.8.96-android-armv7.apk\n',
+        sums: '$digest  SubLinksClient-0.8.96-android-armv7.apk\n',
         asset: () => ResponseBody.fromBytes(package, 200),
       );
 

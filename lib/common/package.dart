@@ -3,11 +3,18 @@ import 'dart:io';
 import 'package:package_info_plus/package_info_plus.dart';
 
 extension PackageInfoExtension on PackageInfo {
-  String get ua => [
-    '$appName/v$version',
-    'clash-verge',
-    'Platform/${Platform.operatingSystem}',
-  ].join(' ');
+  String get ua =>
+      ['SubLinks Client/v$version', 'Platform/$_platformName'].join(' ');
+
+  /// The server reads the OS out of the User-Agent by these names.
+  String get _platformName => switch (Platform.operatingSystem) {
+    'windows' => 'Windows',
+    'android' => 'Android',
+    'macos' => 'Mac OS X',
+    'linux' => 'Linux',
+    'ios' => 'iPhone',
+    _ => Platform.operatingSystem,
+  };
 }
 
 const releaseNotesBeginMarker = '<!-- flclash:changelog:begin -->';

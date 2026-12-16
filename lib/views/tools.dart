@@ -15,7 +15,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'config/advanced.dart';
 import 'developer.dart';
-import 'disclaimer.dart';
 import 'theme.dart';
 
 class ToolsView extends ConsumerStatefulWidget {
@@ -53,9 +52,33 @@ class _ToolViewState extends ConsumerState<ToolsView> {
     return generateSection(
       title: context.appLocalizations.other,
       items: [
-        const _DisclaimerItem(),
         if (enableDeveloperMode) const _DeveloperItem(),
         const _InfoItem(),
+      ],
+    );
+  }
+
+  Widget _getSubLinksList() {
+    return generateSection(
+      title: 'SubLinks',
+      items: [
+        Consumer(
+          builder: (context, ref, _) {
+            final l10n = context.appLocalizations;
+            final autoSync = ref.watch(
+              appSettingProvider.select((state) => state.subLinksAutoSync),
+            );
+            return ListItem.toggle(
+              leading: const GlyphIcon(AppGlyphs.sync),
+              title: Text(l10n.subLinksAutoSyncOnStartup),
+              subtitle: Text(l10n.subLinksAutoSyncOnStartupTip),
+              value: autoSync,
+              onChanged: (value) => ref
+                  .read(appSettingProvider.notifier)
+                  .update((state) => state.copyWith(subLinksAutoSync: value)),
+            );
+          },
+        ),
       ],
     );
   }
@@ -92,6 +115,7 @@ class _ToolViewState extends ConsumerState<ToolsView> {
           );
         },
       ),
+      _getSubLinksList(),
       _getSettingList(),
       _getOtherList(developerMode),
     ];
@@ -220,19 +244,6 @@ class _AdvancedConfigItem extends StatelessWidget {
       leading: const GlyphIcon(AppGlyphs.wrench),
       title: Text(context.appLocalizations.advancedConfig),
       widget: const AdvancedConfigView(),
-    );
-  }
-}
-
-class _DisclaimerItem extends StatelessWidget {
-  const _DisclaimerItem();
-
-  @override
-  Widget build(BuildContext context) {
-    return ListItem.open(
-      leading: const GlyphIcon(AppGlyphs.gavel),
-      title: Text(context.appLocalizations.disclaimer),
-      widget: const DisclaimerView(),
     );
   }
 }

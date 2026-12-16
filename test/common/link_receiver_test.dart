@@ -126,12 +126,12 @@ void main() {
       );
     });
 
-    test('accepts a clash install-config link', () async {
+    test('accepts a sublinks install-config link', () async {
       const url = 'https://example.com/sub';
       final (status, _) = await _request(
         receiver.address,
         method: 'POST',
-        link: 'clash://install-config?url=${Uri.encodeQueryComponent(url)}',
+        link: 'sublinks://install-config?url=${Uri.encodeQueryComponent(url)}',
       );
       expect(status, HttpStatus.ok);
       expect(await receiver.link, url);

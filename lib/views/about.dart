@@ -11,21 +11,8 @@ import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-@immutable
-class Contributor {
-  final String avatar;
-  final String name;
-
-  const Contributor({required this.avatar, required this.name});
-}
-
 class AboutView extends ConsumerWidget {
   const AboutView({super.key});
-
-  static const _contributors = [
-    Contributor(avatar: 'assets/images/avatar/june2.jpg', name: 'June2'),
-    Contributor(avatar: 'assets/images/avatar/arue.jpg', name: 'Arue'),
-  ];
 
   Future<void> _checkUpdate(BuildContext context, WidgetRef ref) async {
     final outcome = await ref
@@ -58,32 +45,43 @@ class AboutView extends ConsumerWidget {
     Widget Function(Glyph) buildLeading,
   ) {
     final appLocalizations = context.appLocalizations;
-    return generateSection(
-      title: appLocalizations.more,
-      items: [
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.code),
-          title: appLocalizations.project,
-          url: 'https://github.com/$repository',
-          label: 'github.com/$repository',
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        generateSection(
+          title: appLocalizations.thisProject,
+          items: [
+            _buildLinkItem(
+              leading: buildLeading(AppGlyphs.code),
+              title: appLocalizations.project,
+              url: 'https://github.com/elysiawen/Sublinks-Client',
+              label: 'github.com/elysiawen/Sublinks-Client',
+            ),
+          ],
         ),
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.cpu),
-          title: appLocalizations.core,
-          url: 'https://github.com/concord-net/concord',
-          label: 'github.com/concord-net/concord',
-        ),
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.layers),
-          title: appLocalizations.ui,
-          url: 'https://github.com/chen08209/prism_ui',
-          label: 'github.com/chen08209/prism_ui',
-        ),
-        _buildLinkItem(
-          leading: buildLeading(AppGlyphs.send),
-          title: 'Telegram',
-          url: 'https://t.me/FlClash',
-          label: 't.me/FlClash',
+        const SizedBox(height: infoSectionSpacing),
+        generateSection(
+          title: 'FlClash',
+          items: [
+            _buildLinkItem(
+              leading: buildLeading(AppGlyphs.code),
+              title: appLocalizations.project,
+              url: 'https://github.com/concord-net/FlClash',
+              label: 'github.com/concord-net/FlClash',
+            ),
+            _buildLinkItem(
+              leading: buildLeading(AppGlyphs.cpu),
+              title: appLocalizations.core,
+              url: 'https://github.com/concord-net/concord',
+              label: 'github.com/concord-net/concord',
+            ),
+            _buildLinkItem(
+              leading: buildLeading(AppGlyphs.layers),
+              title: appLocalizations.ui,
+              url: 'https://github.com/chen08209/prism_ui',
+              label: 'github.com/chen08209/prism_ui',
+            ),
+          ],
         ),
       ],
     );
@@ -137,9 +135,11 @@ class AboutView extends ConsumerWidget {
         ),
         children: [
           _AboutHero(
-            onCheckUpdate: () {
-              _checkUpdate(context, ref);
-            },
+            onCheckUpdate: updateEnabled
+                ? () {
+                    _checkUpdate(context, ref);
+                  }
+                : null,
             onEnterDeveloperMode: () {
               ref
                   .read(appSettingProvider.notifier)
@@ -150,62 +150,41 @@ class AboutView extends ConsumerWidget {
               );
             },
           ),
-          const SizedBox(height: 8),
-          generateSection(
-            title: appLocalizations.update,
-            items: [
-              ConfigToggleItem(
-                leading: buildLeading(AppGlyphs.autoCheckUpdate),
-                minHeight: badgeRowHeight,
-                title: (l) => l.autoCheckUpdate,
-                selector: appSettingProvider.select(
-                  (state) => state.autoCheckUpdate,
-                ),
-                onChanged: (ref, value) => ref
-                    .read(appSettingProvider.notifier)
-                    .update((state) => state.copyWith(autoCheckUpdate: value)),
-              ),
-              ConfigOptionsItem<UpdateChannel>(
-                leading: buildLeading(AppGlyphs.updateChannel),
-                minHeight: badgeRowHeight,
-                title: (l) => l.updateChannel,
-                options: UpdateChannel.values,
-                textBuilder: (channel) => channel.label,
-                selector: appSettingProvider.select(
-                  (state) => state.updateChannel,
-                ),
-                onChanged: (ref, value) => ref
-                    .read(appSettingProvider.notifier)
-                    .update((state) => state.copyWith(updateChannel: value)),
-              ),
-            ],
-          ),
-          _buildMoreSection(context, buildLeading),
-          generateSection(
-            title: appLocalizations.otherContributors,
-            items: [
-              for (final contributor in _contributors)
-                ListItem(
-                  leading: Container(
-                    width: 40,
-                    height: 40,
-                    foregroundDecoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      image: DecorationImage(
-                        image: AssetImage(contributor.avatar),
-                        fit: BoxFit.cover,
-                      ),
-                    ),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: context.colorScheme.primaryContainer,
-                    ),
+          if (updateEnabled) ...[
+            const SizedBox(height: 8),
+            generateSection(
+              title: appLocalizations.update,
+              items: [
+                ConfigToggleItem(
+                  leading: buildLeading(AppGlyphs.autoCheckUpdate),
+                  minHeight: badgeRowHeight,
+                  title: (l) => l.autoCheckUpdate,
+                  selector: appSettingProvider.select(
+                    (state) => state.autoCheckUpdate,
                   ),
-                  title: Text(contributor.name),
-                  subtitle: Text(appLocalizations.appIconDesign),
+                  onChanged: (ref, value) => ref
+                      .read(appSettingProvider.notifier)
+                      .update(
+                        (state) => state.copyWith(autoCheckUpdate: value),
+                      ),
                 ),
-            ],
-          ),
+                ConfigOptionsItem<UpdateChannel>(
+                  leading: buildLeading(AppGlyphs.updateChannel),
+                  minHeight: badgeRowHeight,
+                  title: (l) => l.updateChannel,
+                  options: UpdateChannel.values,
+                  textBuilder: (channel) => channel.label,
+                  selector: appSettingProvider.select(
+                    (state) => state.updateChannel,
+                  ),
+                  onChanged: (ref, value) => ref
+                      .read(appSettingProvider.notifier)
+                      .update((state) => state.copyWith(updateChannel: value)),
+                ),
+              ],
+            ),
+          ],
+          _buildMoreSection(context, buildLeading),
         ],
       ),
     );
@@ -213,7 +192,7 @@ class AboutView extends ConsumerWidget {
 }
 
 class _AboutHero extends StatelessWidget {
-  final VoidCallback onCheckUpdate;
+  final VoidCallback? onCheckUpdate;
   final VoidCallback onEnterDeveloperMode;
 
   const _AboutHero({
@@ -283,13 +262,15 @@ class _AboutHero extends StatelessWidget {
                   .copyWith(color: colorScheme.onSurfaceVariant, height: 1.5),
             ),
           ),
-          const SizedBox(height: 20),
-          TonalButton(
-            size: TonalButtonSize.bar,
-            glyph: AppGlyphs.sync,
-            label: appLocalizations.checkUpdate,
-            onPressed: onCheckUpdate,
-          ),
+          if (onCheckUpdate case final onCheckUpdate?) ...[
+            const SizedBox(height: 20),
+            TonalButton(
+              size: TonalButtonSize.bar,
+              glyph: AppGlyphs.sync,
+              label: appLocalizations.checkUpdate,
+              onPressed: onCheckUpdate,
+            ),
+          ],
         ],
       ),
     );

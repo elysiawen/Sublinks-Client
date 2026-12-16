@@ -1,19 +1,17 @@
-display_name: FlClash
+display_name: SubLinks Client
 
 icon: ./assets/images/icon.png
 
 supported_mime_type:
-  - x-scheme-handler/clash
-  - x-scheme-handler/clashmeta
-  - x-scheme-handler/flclash
+  - x-scheme-handler/sublinks
 
 keywords:
-  - FlClash
+  - SubLinks
   - Clash
   - Concord
   - Proxy
 
-generic_name: FlClash
+generic_name: SubLinks Client
 
 categories:
   - Network

@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'dart:async';
+
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/providers/providers.dart';
@@ -17,6 +19,8 @@ import 'layout.dart';
 import 'slot_sheet.dart';
 import 'status_settings.dart';
 import 'style.dart';
+import 'sublinks_qr_login.dart';
+import 'welcome_banner.dart';
 import 'widget_registry.dart';
 import 'widgets/widgets.dart';
 
@@ -102,6 +106,12 @@ class _DashboardViewState extends ConsumerState<DashboardView> {
             )
           : null,
       iconActions: [
+        if (!editing && !system.isDesktop)
+          IconButtonData(
+            glyph: AppGlyphs.qrCode,
+            tooltip: appLocalizations.subLinksScanLogin,
+            onPressed: () => unawaited(startSubLinksQrLogin(context, ref)),
+          ),
         if (!editing)
           IconButtonData(
             glyph: AppGlyphs.edit,
@@ -175,28 +185,48 @@ class _FlowDashboard extends ConsumerWidget {
     final saved = ref.watch(
       dashboardStateProvider.select((state) => state.dashboardWidgets),
     );
+    final signedIn = ref.watch(
+      subLinksAuthProvider.select((account) => account.signedIn),
+    );
+    final bannerVisible = ref.watch(
+      appSettingProvider.select((state) => state.welcomeBannerVisible),
+    );
     final padding = _desktopPaddingOf(context);
+    final showBanner = signedIn && (bannerVisible || editing);
     return SingleChildScrollView(
       physics: const AlwaysScrollableScrollPhysics(),
       padding: padding.subtract(DashboardEditBadge.room),
-      child: DashboardFlow(
-        platform: platform,
-        widgets: [
-          for (final widget in saved)
-            if (widget.platforms.contains(platform)) widget,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (showBanner)
+            Padding(
+              padding: EdgeInsets.only(bottom: gap),
+              child: SubLinksWelcomeBanner(editing: editing),
+            ),
+          DashboardFlow(
+            platform: platform,
+            widgets: [
+              for (final widget in saved)
+                if (widget.platforms.contains(platform)) widget,
+            ],
+            twoColumns: true,
+            gap: gap,
+            editing: editing,
+            revealPadding: EdgeInsets.only(
+              top:
+                  padding.top +
+                  (showBanner ? subLinksWelcomeBannerHeight + gap : 0),
+              bottom: padding.bottom,
+            ),
+            cardBuilder: (widget, {required editing}) => RepaintBoundary(
+              key: cardKeyOf(widget),
+              child: widget.gridCard(gap: gap),
+            ),
+            onDone: onDone,
+          ),
         ],
-        twoColumns: true,
-        gap: gap,
-        editing: editing,
-        revealPadding: EdgeInsets.only(
-          top: padding.top,
-          bottom: padding.bottom,
-        ),
-        cardBuilder: (widget, {required editing}) => RepaintBoundary(
-          key: cardKeyOf(widget),
-          child: widget.gridCard(gap: gap),
-        ),
-        onDone: onDone,
       ),
     );
   }
@@ -294,6 +324,13 @@ class _DesktopDashboard extends ConsumerWidget {
     final slots = ref.watch(
       appSettingProvider.select((state) => state.dashboardSlots),
     );
+    final signedIn = ref.watch(
+      subLinksAuthProvider.select((account) => account.signedIn),
+    );
+    final bannerVisible = ref.watch(
+      appSettingProvider.select((state) => state.welcomeBannerVisible),
+    );
+    final showBanner = signedIn && (bannerVisible || editing);
     final base = _desktopPaddingOf(context);
     final tablesHeight = connectionsTableMinHeight(density, scale);
     return LayoutBuilder(
@@ -333,7 +370,15 @@ class _DesktopDashboard extends ConsumerWidget {
           (2, ConnectionStatsCard()),
           (2, ProxyGroupsSummaryCard()),
         ]);
-        final cellsTop = padding.top + heights.top + heights.control + gap * 2;
+        final bannerHeight = showBanner
+            ? subLinksWelcomeBannerHeight + gap
+            : 0.0;
+        final cellsTop =
+            padding.top +
+            bannerHeight +
+            heights.top +
+            heights.control +
+            gap * 2;
         final rowsHeight = cellsTop + heights.middle + gap + padding.bottom;
         final tablesFit = constraints.maxHeight >= rowsHeight + tablesHeight;
         final fills = constraints.maxHeight >= rowsHeight + heights.summary;
@@ -349,6 +394,11 @@ class _DesktopDashboard extends ConsumerWidget {
                   child: Column(
                     spacing: gap,
                     children: [
+                      if (bannerHeight > 0)
+                        SizedBox(
+                          height: subLinksWelcomeBannerHeight,
+                          child: SubLinksWelcomeBanner(editing: editing),
+                        ),
                       SizedBox(height: heights.top, child: _topRow(row)),
                       fixed(
                         heights.control,
@@ -401,7 +451,7 @@ class _DesktopDashboard extends ConsumerWidget {
                   ..._replaceBadges(
                     context,
                     slots: slots,
-                    statusTop: padding.top,
+                    statusTop: padding.top + bannerHeight,
                     top: cellsTop,
                     start: padding.start,
                     column: column,
@@ -467,6 +517,13 @@ class _MobileDashboard extends ConsumerWidget {
     final saved = ref.watch(
       dashboardStateProvider.select((state) => state.dashboardWidgets),
     );
+    final signedIn = ref.watch(
+      subLinksAuthProvider.select((account) => account.signedIn),
+    );
+    final bannerVisible = ref.watch(
+      appSettingProvider.select((state) => state.welcomeBannerVisible),
+    );
+    final showBanner = signedIn && (bannerVisible || editing);
     final top = context.contentTopPadding;
     final bottom = 16 + context.bottomInset;
     return CustomScrollView(
@@ -485,24 +542,42 @@ class _MobileDashboard extends ConsumerWidget {
               // A lazy list estimates the cards it has not laid out from the
               // ones it has; cards this uneven move the scroll end as it goes.
               sliver: SliverToBoxAdapter(
-                child: DashboardFlow(
-                  platform: platform,
-                  widgets: [
-                    for (final widget in saved)
-                      if (widget.platforms.contains(platform)) widget,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    if (showBanner)
+                      Padding(
+                        padding: EdgeInsets.only(bottom: gap),
+                        child: SubLinksWelcomeBanner(editing: editing),
+                      ),
+                    DashboardFlow(
+                      platform: platform,
+                      widgets: [
+                        for (final widget in saved)
+                          if (widget.platforms.contains(platform)) widget,
+                      ],
+                      twoColumns: false,
+                      gap: gap,
+                      editing: editing,
+                      revealPadding: EdgeInsets.only(
+                        top:
+                            top +
+                            (showBanner
+                                ? subLinksWelcomeBannerHeight + gap
+                                : 0),
+                        bottom: bottom,
+                      ),
+                      cardBuilder: (widget, {required editing}) {
+                        final card = RepaintBoundary(
+                          key: cardKeyOf(widget),
+                          child: widget.card,
+                        );
+                        return editing ? card : _OnScreen(child: card);
+                      },
+                      onDone: onDone,
+                    ),
                   ],
-                  twoColumns: false,
-                  gap: gap,
-                  editing: editing,
-                  revealPadding: EdgeInsets.only(top: top, bottom: bottom),
-                  cardBuilder: (widget, {required editing}) {
-                    final card = RepaintBoundary(
-                      key: cardKeyOf(widget),
-                      child: widget.card,
-                    );
-                    return editing ? card : _OnScreen(child: card);
-                  },
-                  onDone: onDone,
                 ),
               ),
             );

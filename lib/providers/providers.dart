@@ -6,4 +6,5 @@ export 'database.dart';
 export 'on_demand.dart';
 export 'route_state.dart';
 export 'state.dart';
+export 'sublinks.dart';
 export 'tailnet.dart';

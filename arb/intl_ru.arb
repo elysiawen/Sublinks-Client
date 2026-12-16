@@ -130,13 +130,13 @@
   "sendFromPhone": "Отправить с телефона",
   "sendFromPhoneTip": "Отсканируйте код камерой телефона и вставьте ссылку на открывшейся странице. Оба устройства должны быть в одной сети.",
   "sendFromPhoneNoNetwork": "Это устройство не подключено к локальной сети",
-  "sendFromPhonePermissionDenied": "Чтобы получить ссылку с телефона, FlClash нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.",
-  "sendFromPhonePageTitle": "Отправить ссылку в FlClash",
+  "sendFromPhonePermissionDenied": "Чтобы получить ссылку с телефона, SubLinks Client нужно разрешение «Устройства поблизости» для доступа к локальной сети. Включите его в настройках приложения.",
+  "sendFromPhonePageTitle": "Отправить ссылку в SubLinks Client",
   "sendFromPhonePageHint": "Ссылка на подписку или ссылка на прокси",
   "send": "Отправить",
   "sendFromPhonePageSent": "Отправлено. Подтвердите импорт на другом устройстве.",
   "sendFromPhoneConfirmTitle": "Импортировать ссылку с телефона?",
-  "shareQrcodeTip": "Отсканируйте в FlClash на другом устройстве, чтобы импортировать этот профиль.",
+  "shareQrcodeTip": "Отсканируйте в SubLinks Client на другом устройстве, чтобы импортировать этот профиль.",
   "qrcodeTooLongTip": "Ссылка слишком длинная для QR-кода. Используйте «Копировать ссылку».",
   "submit": "Отправить",
   "createProfileFromUrlTip": "Создать профиль по ссылке {url}?",
@@ -159,10 +159,11 @@
   "safeMode": "Безопасный режим",
   "safeModeAppTitle": "{appName} (Безопасный режим)",
   "project": "Проект",
+  "thisProject": "Этот проект",
   "core": "Ядро",
   "ui": "UI",
   "tabAnimation": "Анимация вкладок",
-  "desc": "Многоплатформенный прокси-клиент на основе ядра Concord: простой и удобный, с открытым исходным кодом и без рекламы.",
+  "desc": "Этот проект является вторичной разработкой на основе FlClash.",
   "startVpn": "Запуск VPN…",
   "stopVpn": "Остановка VPN…",
   "compatible": "Режим совместимости",
@@ -326,8 +327,6 @@
   "proxyGroup": "Группа прокси",
   "go": "Перейти",
   "externalLink": "Внешняя ссылка",
-  "otherContributors": "Другие участники",
-  "appIconDesign": "Дизайн значка приложения",
   "autoCloseConnections": "Автозакрытие соединений",
   "onlyStatisticsProxy": "Учитывать только трафик прокси",
   "showNotificationStopAction": "Кнопка остановки в уведомлении",
@@ -427,7 +426,7 @@
   "actionDelayTest": "Проверить все задержки",
   "actionUpdateProfiles": "Обновить профили",
   "disclaimer": "Отказ от ответственности",
-  "disclaimerDesc": "Перед использованием FlClash («Программа») внимательно прочитайте это заявление и убедитесь, что понимаете его. Нажимая «Согласен», вы подтверждаете, что прочитали и поняли изложенное ниже. Если не хотите продолжать, нажмите «Выход».",
+  "disclaimerDesc": "Перед использованием SubLinks Client («Программа») внимательно прочитайте это заявление и убедитесь, что понимаете его. Нажимая «Согласен», вы подтверждаете, что прочитали и поняли изложенное ниже. Если не хотите продолжать, нажмите «Выход».",
   "disclaimerSoftwareTitle": "Характер программы",
   "disclaimerSoftwareContent": "Программа — это клиент сетевого прокси с открытым исходным кодом на основе ядра Concord. Она предоставляет только локальные инструменты: управление конфигурациями, маршрутизацию по правилам и пересылку трафика.",
   "disclaimerNoServiceStatement": "Сама Программа не предоставляет прокси-серверы, узлы, подписки или услуги доступа к сети и не состоит в партнёрских, агентских или гарантийных отношениях с поставщиками таких услуг.",
@@ -758,12 +757,12 @@
   "strategy": "Стратегия",
   "tolerance": "Допуск",
   "inputProxyGroupName": "Введите название группы прокси",
-  "helperCorruptTip": "Служба Helper недоступна, поэтому TUN-режим включить нельзя. Переустановите FlClash.",
+  "helperCorruptTip": "Служба Helper недоступна, поэтому TUN-режим включить нельзя. Переустановите SubLinks Client.",
   "helperInsecureDirTip": "Каталог, в который копируется Helper (FlClashHelperService в Program Files), доступен для изменения другим учётным записям, поэтому службу Helper нельзя зарегистрировать. Проверьте права доступа к этому каталогу и повторите попытку.",
   "tunAuthorizationFailed": "Не удалось авторизовать TUN, в этом запуске он не используется.",
   "sudoPasswordTitle": "Введите пароль для sudo",
-  "coreBlockedByPolicyTip": "Windows отказалась запускать FlClashCore.exe (ошибка {code}). Политики контроля приложений, такие как Smart App Control или AppLocker, блокируют неподписанные программы; разрешите FlClash в этой политике или отключите её и повторите попытку.",
-  "coreBlockedBySmartAppControlTip": "Smart App Control в Windows заблокировал неподписанный FlClashCore.exe. Откройте Безопасность Windows → Управление приложениями и браузером → Параметры Smart App Control, выберите «Выкл.» и снова запустите FlClash. Повторно включить Smart App Control без переустановки Windows нельзя.",
+  "coreBlockedByPolicyTip": "Windows отказалась запускать FlClashCore.exe (ошибка {code}). Политики контроля приложений, такие как Smart App Control или AppLocker, блокируют неподписанные программы; разрешите SubLinks Client в этой политике или отключите её и повторите попытку.",
+  "coreBlockedBySmartAppControlTip": "Smart App Control в Windows заблокировал неподписанный FlClashCore.exe. Откройте Безопасность Windows → Управление приложениями и браузером → Параметры Smart App Control, выберите «Выкл.» и снова запустите SubLinks Client. Повторно включить Smart App Control без переустановки Windows нельзя.",
   "hideFromList": "Скрыть из списка",
   "testWhenUsed": "Тестировать при использовании",
   "disableUDP": "Отключить UDP",
@@ -1006,7 +1005,7 @@
   "routingMark": "Метка маршрутизации",
   "strictRouteDesc": "При выключенном IPv6 строгая маршрутизация блокирует IPv6-соединения этого устройства.",
   "initFailed": "Не удалось запустить",
-  "initFailedTip": "При запуске FlClash произошла ошибка, и работа не может быть продолжена. Скопируйте подробности, чтобы сообщить о проблеме. Если ошибка повторяется, очистка данных обычно позволяет снова запустить приложение.",
+  "initFailedTip": "При запуске SubLinks Client произошла ошибка, и работа не может быть продолжена. Скопируйте подробности, чтобы сообщить о проблеме. Если ошибка повторяется, очистка данных обычно позволяет снова запустить приложение.",
   "errorDetails": "Подробности ошибки",
   "stackTrace": "Трассировка стека",
   "clearDataAndExitTip": "Все профили, настройки и локальные данные будут удалены, после чего приложение закроется. Откройте его снова, чтобы начать заново.",
@@ -1249,10 +1248,10 @@
   "httpBodyNotKept": "Не записано: не хватало памяти.",
   "httpBodyTruncated": "Записано только начало тела.",
   "httpBodyUndecoded": "Не удалось декодировать {encoding}, показаны данные в том виде, в каком они были переданы.",
-  "mitmEnableTip": "FlClash сможет читать всё, что отправляется на расшифровываемые узлы, включая cookie и пароли. Включайте только для узлов, которые нужно перезаписывать.",
+  "mitmEnableTip": "SubLinks Client сможет читать всё, что отправляется на расшифровываемые узлы, включая cookie и пароли. Включайте только для узлов, которые нужно перезаписывать.",
   "generateCertificate": "Создать сертификат",
   "regenerateCertificate": "Пересоздать сертификат",
-  "regenerateCertificateTip": "Новый сертификат заменит текущий; FlClash по возможности удалит текущий из доверенных корневых сертификатов этого устройства. На каждое другое устройство, доверяющее текущему, нужно установить новый.",
+  "regenerateCertificateTip": "Новый сертификат заменит текущий; SubLinks Client по возможности удалит текущий из доверенных корневых сертификатов этого устройства. На каждое другое устройство, доверяющее текущему, нужно установить новый.",
   "exportCertificate": "Экспортировать сертификат",
   "installCertificate": "Установить в систему",
   "installCertificateSuccess": "Сертификат установлен",
@@ -1275,22 +1274,22 @@
   "mitmSystemStoreFailed": "Не удалось добавить сертификат в доверенные корневые сертификаты системы",
   "mitmRootUntilReboot": "Не найден Magisk, KernelSU или APatch, чтобы сохранить сертификат. После перезагрузки устройства установите его снова.",
   "mitmRootPendingReboot": "Сертификат начнёт действовать после перезагрузки устройства.",
-  "mitmInstallSystemCaTip": "Обнаружен root: сертификат будет добавлен в доверенные сертификаты системы как модуль Magisk, KernelSU или APatch «FlClash MITM CA». После этого ему будут доверять все приложения устройства, а любой, у кого есть его закрытый ключ, сможет расшифровать HTTPS-трафик устройства. Чтобы отменить это, создайте сертификат заново или удалите модуль в root-менеджере и перезагрузите устройство. Если в root отказано, сертификат будет установлен как пользовательский.",
+  "mitmInstallSystemCaTip": "Обнаружен root: сертификат будет добавлен в доверенные сертификаты системы как модуль Magisk, KernelSU или APatch «SubLinks Client MITM CA». После этого ему будут доверять все приложения устройства, а любой, у кого есть его закрытый ключ, сможет расшифровать HTTPS-трафик устройства. Чтобы отменить это, создайте сертификат заново или удалите модуль в root-менеджере и перезагрузите устройство. Если в root отказано, сертификат будет установлен как пользовательский.",
   "mitmInstallUserCaTip": "Root не обнаружен: сертификат можно установить только как пользовательский. Расшифровываются только приложения, доверяющие пользовательским сертификатам, в основном браузеры; остальные не смогут подключиться к указанным узлам, поэтому не указывайте их узлы. Начиная с Android 11 установку нужно завершить вручную в настройках системы.",
   "mitmCertificateSavedTip": "Файл {fileName} сохранён в «Загрузки». Установите его в настройках: Безопасность › Шифрование и учётные данные › Установка сертификата › Сертификат ЦС.",
   "openSettings": "Открыть настройки",
   "mitmRemoveOldCertificateTip": "Удалите старый сертификат {name} в настройках: Безопасность › Шифрование и учётные данные › Надёжные учётные данные › Пользователь, затем установите новый.",
   "mitmOldCertificateLeftTip": "Не удалось удалить старый сертификат {name}. Удалите его из доверенных корневых сертификатов вручную.",
-  "mitmOldSystemCertificateLeftTip": "Старый сертификат {name} всё ещё среди доверенных системных сертификатов. Разрешите FlClash доступ root в менеджере root и создайте сертификат заново или удалите там модуль «FlClash MITM CA» и перезагрузите устройство.",
+  "mitmOldSystemCertificateLeftTip": "Старый сертификат {name} всё ещё среди доверенных системных сертификатов. Разрешите SubLinks Client доступ root в менеджере root и создайте сертификат заново или удалите там модуль «SubLinks Client MITM CA» и перезагрузите устройство.",
   "removeCertificate": "Удалить сертификат",
   "removeCertificateSuccess": "Сертификат удалён",
   "mitmSystemStoreRemoveFailed": "Не удалось удалить сертификат из доверенных корневых сертификатов системы",
   "mitmRemoveInSettings": "Удалите в настройках",
   "mitmRemoveUserCertificateTip": "Android не позволяет приложениям удалять пользовательские сертификаты. Удалите {name} в настройках: Безопасность › Шифрование и учётные данные › Надёжные учётные данные › Пользователь.",
   "mitmCannotRemove": "Не удалось удалить",
-  "mitmRemoveSystemCertificateTip": "Сертификат добавлен в систему root-модулем «FlClash MITM CA». Разрешите FlClash доступ root в менеджере root и повторите попытку или удалите там модуль и перезагрузите устройство.",
+  "mitmRemoveSystemCertificateTip": "Сертификат добавлен в систему root-модулем «SubLinks Client MITM CA». Разрешите SubLinks Client доступ root в менеджере root и повторите попытку или удалите там модуль и перезагрузите устройство.",
   "mitmDecryptHost": "Расшифровывать этот хост",
-  "mitmDecryptHostTip": "Добавить {host} в список имён хостов? FlClash сможет читать всё, что на него отправляется, включая cookie и пароли.",
+  "mitmDecryptHostTip": "Добавить {host} в список имён хостов? SubLinks Client сможет читать всё, что на него отправляется, включая cookie и пароли.",
   "mitmClientRefusedCertificate": "Клиент отклонил сертификат. Установите сертификат или исключите этот хост, если приложение закрепляет свой сертификат.",
   "mitmExcludeHost": "Исключить из расшифровки",
   "mitmExcludeHostTip": "Добавить -{host} в начало списка имён хостов? После этого узел никогда не будет расшифровываться.",
@@ -1329,12 +1328,12 @@
   "mitmSkipScriptType": "Этот тип скриптов не поддерживается",
   "mitmSkipRule": "Этот тип правила не поддерживается",
   "mitmSkipFinalRule": "Правила модуля идут первыми, поэтому финальное правило скрыло бы все последующие",
-  "mitmSkipDeviceRule": "Этому правилу нужны сведения об устройстве или сети, которые FlClash не может получить",
+  "mitmSkipDeviceRule": "Этому правилу нужны сведения об устройстве или сети, которые SubLinks Client не может получить",
   "mitmSkipRequirement": "Устройство не удовлетворяет условию этой строки",
-  "mitmSkipManagedCa": "Сертификатом ЦС управляет FlClash; модуль не может его изменить",
+  "mitmSkipManagedCa": "Сертификатом ЦС управляет SubLinks Client; модуль не может его изменить",
   "mitmSkipProxies": "Модуль не может изменять прокси и группы прокси",
-  "mitmSkipAppOnly": "Это функция исходного приложения, которой нет в FlClash",
-  "mitmSkipReflect": "FlClash не может отправить пакеты обратно отправителю",
+  "mitmSkipAppOnly": "Это функция исходного приложения, которой нет в SubLinks Client",
+  "mitmSkipReflect": "SubLinks Client не может отправить пакеты обратно отправителю",
   "mitmSkipSkipVerifyAll": "Проверку сертификатов нельзя отключить для всех хостов",
   "mitmSkipRelativeData": "Файл из этой строки не прикреплён; укажите URL или прикрепите его",
   "mitmSkipUnreadable": "Эту строку не удалось прочитать",
@@ -1395,7 +1394,7 @@
   "stopDownload": "Стоп",
   "updateInstallFailed": "Не удалось установить обновление. Его можно скачать на странице релиза.",
   "updateNotVerified": "Не удалось проверить загруженное обновление.",
-  "updateRestartTip": "FlClash закроется для установки обновления и снова откроется после завершения.",
+  "updateRestartTip": "SubLinks Client закроется для установки обновления и снова откроется после завершения.",
   "updateDownloadFailed": "Не удалось загрузить обновление.",
   "updateFileMissing": "В релизе нет файла обновления. Скачайте его вручную со страницы релиза.",
   "defaultNameserverDesc": "Разрешает имена других DNS-серверов. Только IP-адреса.",
@@ -1467,7 +1466,7 @@
   "tailnetWaiting": "Ожидание запуска службы",
   "tailnetLoginFailed": "Не удалось войти",
   "tailnetNewLink": "Получить новую ссылку",
-  "tailnetStartHint": "Tailscale подключится автоматически после запуска службы FlClash.",
+  "tailnetStartHint": "Tailscale подключится автоматически после запуска службы SubLinks Client.",
   "tailnetRetryHint": "При повторной попытке приложение проверит состояние Tailscale без переподключения.",
   "tailnetFailureHint": "Проверьте подключение к сети и адрес сервера управления.",
   "tailnetWatchFailed": "Не удалось получить состояние сети",
@@ -1507,7 +1506,7 @@
   "meshDevices": "Устройства",
   "onlineOfTotal": "{online}/{total} в сети",
   "meshExitNodeNote": "Выходной узел используется только для трафика, который правила или группы направляют в TAILSCALE.",
-  "meshSubnetBypassNote": "Пока частные адреса идут в обход, маршруты в 10.0.0.0/8 и 192.168.0.0/16 не проходят через FlClash.",
+  "meshSubnetBypassNote": "Пока частные адреса идут в обход, маршруты в 10.0.0.0/8 и 192.168.0.0/16 не проходят через SubLinks Client.",
   "deviceName": "Имя устройства",
   "controlServer": "Сервер управления",
   "authKey": "Ключ авторизации",
@@ -1540,5 +1539,141 @@
   "exitNodeNamed": "Выходной узел: {name}",
   "trustSubscription": "Доверять этой подписке",
   "trustSubscriptionDesc": "У доверенной подписки сохраняются входящие подключения, которые могут быть открыты в локальной сети без аутентификации. Доверяйте только своей конфигурации или надёжному источнику.",
-  "ignoredInbounds": "{count, plural, one{Пропущено {count} входящее подключение из этой подписки. Её можно сделать доверенной в настройках подписки.} few{Пропущено {count} входящих подключения из этой подписки. Её можно сделать доверенной в настройках подписки.} other{Пропущено {count} входящих подключений из этой подписки. Её можно сделать доверенной в настройках подписки.}}"
+  "ignoredInbounds": "{count, plural, one{Пропущено {count} входящее подключение из этой подписки. Её можно сделать доверенной в настройках подписки.} few{Пропущено {count} входящих подключения из этой подписки. Её можно сделать доверенной в настройках подписки.} other{Пропущено {count} входящих подключений из этой подписки. Её можно сделать доверенной в настройках подписки.}}",
+  "subLinksSignInDesc": "Подписки берутся из вашей учётной записи SubLinks.",
+  "twoFactorCode": "Код двухфакторной аутентификации",
+  "subLinksTwoFactorRequired": "Введите код из приложения-аутентификатора.",
+  "subLinksSignInWithBrowser": "Войти через браузер",
+  "subLinksDeviceCodeTip": "Откройте {uri} в браузере и подтвердите это устройство.",
+  "@subLinksDeviceCodeTip": {
+    "placeholders": {
+      "uri": {}
+    }
+  },
+  "subLinksDeviceWaiting": "Ожидание подтверждения в браузере…",
+  "subLinksDeviceDenied": "Вход отклонён в браузере.",
+  "subLinksDeviceExpired": "Срок входа истёк. Попробуйте снова.",
+  "subLinksSignOutTip": "Подписки на этом устройстве будут удалены.",
+  "subLinksAccountLevel": "Уровень",
+  "subLinksTrafficLeft": "Остаток трафика",
+  "subLinksExpired": "Истёк",
+  "subLinksValidUntil": "Действует до {date}",
+  "@subLinksValidUntil": {
+    "placeholders": {
+      "date": {}
+    }
+  },
+  "updateBarTip": "Версия {version} загружена, нажмите для установки",
+  "@updateBarTip": {
+    "placeholders": {
+      "version": {}
+    }
+  }
+,
+  "subLinksGreetingEarlyMorning": "Доброе раннее утро, {name}!",
+  "@subLinksGreetingEarlyMorning": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "subLinksGreetingMorning": "Доброе утро, {name}!",
+  "@subLinksGreetingMorning": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "subLinksGreetingForenoon": "Добрый день, {name}!",
+  "@subLinksGreetingForenoon": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "subLinksGreetingNoon": "Добрый день, {name}!",
+  "@subLinksGreetingNoon": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "subLinksGreetingAfternoon": "Добрый день, {name}!",
+  "@subLinksGreetingAfternoon": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "subLinksGreetingEvening": "Добрый вечер, {name}!",
+  "@subLinksGreetingEvening": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "subLinksGreetingNight": "Доброй ночи, {name}!",
+  "@subLinksGreetingNight": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "subLinksGreetingLateNight": "Уже поздно, {name}!",
+  "@subLinksGreetingLateNight": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "subLinksHitokotoLoading": "Загрузка...",
+  "subLinksHitokotoFailed": "Не удалось загрузить",
+  "subLinksRefreshBackground": "Обновить фон",
+  "subLinksGuest": "Гость",
+  "subLinksBannerSettings": "Настройки карточки главной",
+  "subLinksBannerVisible": "Показывать информационную карточку",
+  "subLinksBannerImageUrl": "Ссылка на изображение",
+  "subLinksBannerImageUrlHint": "Оставьте пустым для случайного API",
+  "subLinksBannerBlurRadius": "Радиус размытия карточки",
+  "subLinksBannerShowAvatar": "Показывать аватар",
+  "subLinksBannerShowGreeting": "Показывать приветствие",
+  "subLinksBannerShowHitokoto": "Показывать фразу дня",
+  "subLinksBannerShowRefresh": "Показывать кнопку обновления",
+  "subLinksBannerBackground": "Фон карточки главной",
+  "subLinksBannerBgNetwork": "Сетевое изображение",
+  "subLinksBannerBgColor": "Сплошной цвет",
+  "subLinksBannerBrowseImage": "Выбрать изображение",
+  "subLinksBannerBrowseImageHint": "Выберите локальное изображение на устройстве",
+  "subLinksBannerBackgroundColor": "Цвет фона",
+  "subLinksBannerColorCustom": "Свой цвет Hex...",
+  "subLinksBannerColorHint": "#RRGGBB или gradient:#RRGGBB,#RRGGBB",
+  "subLinksBannerColorInvalid": "Введите корректное значение цвета",
+  "subLinksBannerPickImageFailed": "Не удалось выбрать изображение",
+  "subLinksBrowserLoginTab": "Вход через браузер",
+  "subLinksPasswordLoginTab": "Вход по паролю",
+  "subLinksBrowserWaiting": "Ожидание входа через браузер...",
+  "subLinksDownloadingProfiles": "Загрузка конфигураций",
+  "subLinksBrowserManualCopy": "Или скопируйте ссылку и откройте её в браузере:",
+  "subLinksOpen": "Открыть",
+  "subLinksAutoSyncOnStartup": "Автосинхронизация при запуске",
+  "subLinksAutoSyncOnStartupTip": "Автоматически синхронизировать подписки при запуске приложения",
+  "subLinksScanLogin": "Сканировать QR-код",
+  "subLinksScanLoginHint": "Отсканируйте QR-код на странице веб-входа",
+  "subLinksQrInvalid": "Действительный QR-код не найден",
+  "subLinksScanLoginConfirmTitle": "Подтверждение веб-входа",
+  "subLinksScanLoginDeviceInfo": "Информация об устройстве",
+  "subLinksScanLoginPlatform": "Платформа",
+  "subLinksScanLoginLocation": "Местоположение",
+  "subLinksScanLoginIp": "IP-адрес",
+  "subLinksScanLoginConfirm": "Подтвердить вход",
+  "subLinksScanLoginReject": "Отклонить вход",
+  "subLinksScanLoginRejecting": "Отклонение…",
+  "subLinksScanLoginConfirmHint": "После подтверждения вход в аккаунт в браузере будет выполнен сразу. Если это не вы, отклоните вход.",
+  "subLinksScanLoginRejected": "Вход в браузере отклонён",
+  "subLinksScanLoginLoading": "Вход…",
+  "subLinksScanLoginSuccess": "Веб-вход подтверждён!",
+  "subLinksScanLoginFailed": "Ошибка входа: {error}",
+  "subLinksScanLoginLocalNetwork": "Локальная сеть",
+  "subLinksScanLoginUnknownLocation": "Неизвестное местоположение",
+  "subLinksScanLoginUnknownDevice": "Неизвестное устройство",
+  "subLinksScanLoginLocationLoading": "Получение местоположения…",
+  "subLinksScanLoginLocationFailed": "Не удалось получить местоположение",
+  "subLinksSignInSuccess": "Вход выполнен",
+  "subLinksSignedOut": "Вы вышли из системы",
+  "subLinksSessionExpired": "Сеанс истёк, войдите снова",
+  "subLinksSyncSuccess": "Подписки синхронизированы",
+  "subLinksSyncFailed": "Ошибка синхронизации: {error}",
+  "subLinksBannerLocalImageUpdated": "Фоновое изображение обновлено"
 }

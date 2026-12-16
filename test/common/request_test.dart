@@ -62,6 +62,55 @@ class _PathAdapter implements HttpClientAdapter {
   void close({bool force = false}) {}
 }
 
+class _GithubAssetsAdapter implements HttpClientAdapter {
+  _GithubAssetsAdapter(this.available);
+
+  final List<String> available;
+
+  @override
+  Future<ResponseBody> fetch(
+    RequestOptions options,
+    Stream<Uint8List>? requestStream,
+    Future<void>? cancelFuture,
+  ) async {
+    final segments = options.uri.pathSegments;
+    if (segments.length >= 2 && segments[segments.length - 2] == 'tags') {
+      return ResponseBody.fromString(
+        jsonEncode({
+          'tag_name': Uri.decodeComponent(segments.last),
+          'assets': [
+            for (var i = 0; i < available.length; i++)
+              {'name': available[i], 'id': i + 1},
+          ],
+        }),
+        200,
+        headers: {
+          Headers.contentTypeHeader: [Headers.jsonContentType],
+        },
+      );
+    }
+    if (segments.contains('assets')) {
+      final id = int.tryParse(segments.last) ?? 0;
+      if (id < 1 || id > available.length) {
+        return ResponseBody.fromString('', 404);
+      }
+      return ResponseBody.fromString(
+        '',
+        302,
+        headers: {
+          HttpHeaders.locationHeader: [
+            'https://objects.example.com/v1.2.3/${available[id - 1]}',
+          ],
+        },
+      );
+    }
+    return ResponseBody.fromString('', 404);
+  }
+
+  @override
+  void close({bool force = false}) {}
+}
+
 class _UrlAdapter implements HttpClientAdapter {
   _UrlAdapter(this.byUrl);
 
@@ -489,17 +538,23 @@ void main() {
 
     tearDown(() => directory.delete(recursive: true));
 
-    const release = '/$repository/releases/download/v1.2.3';
-    final sumsPath = '$release/${updateChecksumsName('v1.2.3')}';
+    final sumsPath = '/v1.2.3/${updateChecksumsName('v1.2.3')}';
+    final assetPath = '/v1.2.3/$name';
 
     Request requestAt(Map<String, ResponseBody Function()> byPath) {
-      return Request()..releaseDio.httpClientAdapter = _PathAdapter(byPath);
+      final available = [
+        if (byPath.containsKey(sumsPath)) updateChecksumsName('v1.2.3'),
+        if (byPath.containsKey(assetPath)) name,
+      ];
+      return Request()
+        ..dio.httpClientAdapter = _GithubAssetsAdapter(available)
+        ..releaseDio.httpClientAdapter = _PathAdapter(byPath);
     }
 
     Request requestServing(String sums, List<int> asset) {
       return requestAt({
         sumsPath: () => ResponseBody.fromString(sums, 200),
-        '$release/$name': () => ResponseBody.fromBytes(asset, 200),
+        assetPath: () => ResponseBody.fromBytes(asset, 200),
       });
     }
 

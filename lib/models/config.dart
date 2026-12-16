@@ -344,6 +344,18 @@ abstract class AppSettingProps with _$AppSettingProps {
     @Default({}) Map<String, Map<String, double>> tableColumnWidths,
     @Default(UsagePeriod.day) UsagePeriod usagePeriod,
     @Default(RequestsViewProps()) RequestsViewProps requestsView,
+    @Default(false) bool subLinksAutoSync,
+    @Default(true) bool welcomeBannerVisible,
+    @Default('network') String welcomeBannerBackgroundType,
+    @Default('') String welcomeBannerImageUrl,
+    @Default('') String welcomeBannerLocalImage,
+    @Default('#42A5F5') String welcomeBannerColor,
+    @Default('') String welcomeBannerSeed,
+    @Default(0) int welcomeBannerBlurRadius,
+    @Default(true) bool welcomeBannerShowAvatar,
+    @Default(true) bool welcomeBannerShowGreeting,
+    @Default(true) bool welcomeBannerShowHitokoto,
+    @Default(true) bool welcomeBannerShowRefresh,
   }) = _AppSettingProps;
 
   factory AppSettingProps.fromJson(Map<String, Object?> json) =>

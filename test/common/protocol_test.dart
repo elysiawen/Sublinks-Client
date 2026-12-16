@@ -22,8 +22,7 @@ void main() {
         'Name=$appName\n'
         'NoDisplay=true\n'
         'Exec="/home/me/Apps/FlClash.AppImage" %u\n'
-        'MimeType=x-scheme-handler/clash;x-scheme-handler/clashmeta;'
-        'x-scheme-handler/flclash;\n',
+        'MimeType=x-scheme-handler/sublinks;\n',
       );
     });
 
@@ -31,9 +30,7 @@ void main() {
       expect(plan.xdgMimeArguments, [
         'default',
         linuxUrlHandlerDesktopId,
-        'x-scheme-handler/clash',
-        'x-scheme-handler/clashmeta',
-        'x-scheme-handler/flclash',
+        'x-scheme-handler/sublinks',
       ]);
     });
 

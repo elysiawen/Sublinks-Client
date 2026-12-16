@@ -3,17 +3,20 @@ package com.follow.clash.common
 import android.content.ComponentName
 
 object Components {
-    const val PACKAGE_NAME = "com.follow.clash"
+    // The components below keep the Kotlin package they are declared in.
+    const val PACKAGE_NAME = "com.sublinks.flclash"
+
+    private const val CLASS_PACKAGE = "com.follow.clash"
 
     val mainActivity =
-        ComponentName(GlobalState.packageName, "${PACKAGE_NAME}.MainActivity")
+        ComponentName(GlobalState.packageName, "${CLASS_PACKAGE}.MainActivity")
 
     val quickActionActivity =
-        ComponentName(GlobalState.packageName, "${PACKAGE_NAME}.QuickActionActivity")
+        ComponentName(GlobalState.packageName, "${CLASS_PACKAGE}.QuickActionActivity")
 
     val serviceBroadcastReceiver =
-        ComponentName(GlobalState.packageName, "${PACKAGE_NAME}.ServiceBroadcastReceiver")
+        ComponentName(GlobalState.packageName, "${CLASS_PACKAGE}.ServiceBroadcastReceiver")
 
     val bootRestoreReceiver =
-        ComponentName(GlobalState.packageName, "${PACKAGE_NAME}.BootRestoreReceiver")
+        ComponentName(GlobalState.packageName, "${CLASS_PACKAGE}.BootRestoreReceiver")
 }

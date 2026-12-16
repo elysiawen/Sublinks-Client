@@ -107,6 +107,12 @@ class Request {
     }
   }
 
+  Map<String, String> get _githubApiHeaders => {
+    HttpHeaders.acceptHeader: 'application/vnd.github+json',
+    if (githubToken.isNotEmpty)
+      HttpHeaders.authorizationHeader: 'Bearer $githubToken',
+  };
+
   /// Null when this build is current; throws when GitHub cannot be asked.
   Future<Map<String, dynamic>?> checkForUpdate(
     UpdateChannel channel, {
@@ -134,7 +140,10 @@ class Request {
         final response = await dio.get<List<dynamic>>(
           'https://api.github.com/repos/$repository/releases',
           queryParameters: {'per_page': _releasesPerPage, 'page': page},
-          options: Options(responseType: ResponseType.json),
+          options: Options(
+            responseType: ResponseType.json,
+            headers: _githubApiHeaders,
+          ),
         );
         final listed = response.data!;
         final releases = {
@@ -159,6 +168,7 @@ class Request {
         'release list API failed: ${compactError(error)}',
         logLevel: LogLevel.warning,
       );
+      if (githubToken.isNotEmpty) rethrow;
     }
     final response = await dio.get<String>(
       'https://github.com/$repository/releases.atom',
@@ -200,7 +210,10 @@ class Request {
     try {
       final response = await dio.get<Map<String, dynamic>>(
         'https://api.github.com/repos/$repository/releases/latest',
-        options: Options(responseType: ResponseType.json),
+        options: Options(
+          responseType: ResponseType.json,
+          headers: _githubApiHeaders,
+        ),
       );
       return response.data!;
     } on DioException catch (error) {
@@ -208,6 +221,7 @@ class Request {
         'latest release API failed: ${compactError(error)}',
         logLevel: LogLevel.warning,
       );
+      if (githubToken.isNotEmpty) rethrow;
     }
     final response = await dio.get<void>(
       'https://github.com/$repository/releases/latest',
@@ -225,6 +239,57 @@ class Request {
     return {'tag_name': segments[tagIndex]};
   }
 
+  /// Private repositories need the token to name the asset's signed URL;
+  /// the download itself then runs without credentials.
+  Future<Uri> _releaseDownloadUri(
+    String tag,
+    String name, {
+    CancelToken? cancelToken,
+  }) async {
+    final release = await dio.get<Map<String, dynamic>>(
+      'https://api.github.com/repos/$repository/releases/tags/'
+      '${Uri.encodeComponent(tag)}',
+      options: Options(
+        responseType: ResponseType.json,
+        headers: _githubApiHeaders,
+      ),
+      cancelToken: cancelToken,
+    );
+    int? assetId;
+    if (release.data?['assets'] case final List<dynamic> assets) {
+      for (final asset in assets) {
+        if (asset case {
+          'name': final String assetName,
+          'id': final Object id,
+        } when assetName == name) {
+          assetId = id is int ? id : int.tryParse('$id');
+          break;
+        }
+      }
+    }
+    if (assetId == null) {
+      throw ReleaseFileMissingException(name);
+    }
+    final response = await dio.get<String>(
+      'https://api.github.com/repos/$repository/releases/assets/$assetId',
+      options: Options(
+        responseType: ResponseType.plain,
+        followRedirects: false,
+        validateStatus: (status) => status != null && status < 400,
+        headers: {
+          ..._githubApiHeaders,
+          HttpHeaders.acceptHeader: 'application/octet-stream',
+        },
+      ),
+      cancelToken: cancelToken,
+    );
+    final location = response.headers.firstValue(HttpHeaders.locationHeader);
+    if (location == null || location.isEmpty) {
+      throw ReleaseFileMissingException(name);
+    }
+    return Uri.parse(location);
+  }
+
   Future<String> downloadVerifiedRelease({
     required String tag,
     required String name,
@@ -233,20 +298,27 @@ class Request {
     CancelToken? cancelToken,
   }) async {
     final checksums = updateChecksumsName(tag);
-    final sums = await _releaseFile(
-      checksums,
-      () => releaseDio.getUri<String>(
-        releaseAssetUri(tag, checksums),
+    final sums = await _releaseFile(checksums, () async {
+      final uri = await _releaseDownloadUri(
+        tag,
+        checksums,
+        cancelToken: cancelToken,
+      );
+      return releaseDio.getUri<String>(
+        uri,
         options: Options(responseType: ResponseType.plain),
         cancelToken: cancelToken,
-      ),
-    );
+      );
+    });
     final expected = releaseChecksum(sums.data ?? '', name);
     if (expected == null) {
       throw ReleaseFileMissingException(name);
     }
     final path = join(directory, name);
-    final uri = releaseAssetUri(tag, name);
+    final uri = await _releaseFile(
+      name,
+      () => _releaseDownloadUri(tag, name, cancelToken: cancelToken),
+    );
     await _releaseFile(name, () async {
       if (app case final android?) {
         await android.downloadFile(

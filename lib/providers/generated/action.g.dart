@@ -559,7 +559,7 @@ final class ProfilesActionProvider
   }
 }
 
-String _$profilesActionHash() => r'9f786fd7c5fbfe29a676fc05b12942500bd21a9b';
+String _$profilesActionHash() => r'481c2518ede81f85593a50fecfd7e483e96185c0';
 
 abstract class _$ProfilesAction extends $Notifier<void> {
   void build();
@@ -923,7 +923,7 @@ final class UpdateActionProvider extends $NotifierProvider<UpdateAction, void> {
   }
 }
 
-String _$updateActionHash() => r'bbcd2372008d2bd27ba7c32aa49512182edac777';
+String _$updateActionHash() => r'cfea665f8793c8d23d5cc59e840bf748328f2b99';
 
 abstract class _$UpdateAction extends $Notifier<void> {
   void build();

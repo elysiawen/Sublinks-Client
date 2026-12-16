@@ -48,10 +48,8 @@ class _ProfilesViewState extends ConsumerState<ProfilesView> {
         ? [
             IconButtonData(
               glyph: AppGlyphs.sync,
-              onPressed: () => unawaited(
-                ref.read(profilesActionProvider.notifier).updateProfiles(),
-              ),
-              tooltip: context.appLocalizations.update,
+              onPressed: () => unawaited(_syncSubscriptions()),
+              tooltip: context.appLocalizations.sync,
             ),
             IconButtonData(
               glyph: AppGlyphs.sort,
@@ -67,6 +65,15 @@ class _ProfilesViewState extends ConsumerState<ProfilesView> {
             ),
           ]
         : [];
+  }
+
+  /// The account's subscriptions are the only ones there are, so the page's
+  /// sync asks the server rather than every profile on its own.
+  Future<void> _syncSubscriptions() async {
+    await globalState.loadingRun(
+      () => ref.read(subLinksActionProvider).sync(refresh: true),
+      tag: LoadingTag.profiles,
+    );
   }
 
   @override

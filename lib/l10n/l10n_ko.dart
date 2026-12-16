@@ -412,10 +412,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get sendFromPhonePermissionDenied =>
-      '휴대폰에서 링크를 받으려면 FlClash가 로컬 네트워크에 접근할 수 있도록 \'근처 기기\' 권한이 필요합니다. 앱 설정에서 켜 주세요.';
+      '휴대폰에서 링크를 받으려면 SubLinks Client가 로컬 네트워크에 접근할 수 있도록 \'근처 기기\' 권한이 필요합니다. 앱 설정에서 켜 주세요.';
 
   @override
-  String get sendFromPhonePageTitle => 'FlClash로 링크 보내기';
+  String get sendFromPhonePageTitle => 'SubLinks Client로 링크 보내기';
 
   @override
   String get sendFromPhonePageHint => '구독 링크 또는 프록시 공유 링크';
@@ -430,7 +430,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get sendFromPhoneConfirmTitle => '휴대폰에서 받은 링크를 가져올까요?';
 
   @override
-  String get shareQrcodeTip => '다른 기기의 FlClash로 스캔하면 이 프로필을 가져올 수 있습니다.';
+  String get shareQrcodeTip =>
+      '다른 기기의 SubLinks Client로 스캔하면 이 프로필을 가져올 수 있습니다.';
 
   @override
   String get qrcodeTooLongTip => '이 링크는 너무 길어 QR 코드로 만들 수 없습니다. 링크 복사를 사용하세요.';
@@ -505,6 +506,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get project => '프로젝트';
 
   @override
+  String get thisProject => '이 프로젝트';
+
+  @override
   String get core => '코어';
 
   @override
@@ -514,8 +518,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tabAnimation => '탭 애니메이션';
 
   @override
-  String get desc =>
-      'Concord 코어 기반의 멀티 플랫폼 프록시 클라이언트로, 간편하게 사용할 수 있으며 오픈 소스이고 광고가 없습니다.';
+  String get desc => '이 프로젝트는 FlClash를 기반으로 2차 개발되었습니다.';
 
   @override
   String get startVpn => 'VPN 시작 중…';
@@ -1029,12 +1032,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get externalLink => '외부 링크';
 
   @override
-  String get otherContributors => '기타 기여자';
-
-  @override
-  String get appIconDesign => '앱 아이콘 디자인';
-
-  @override
   String get autoCloseConnections => '연결 자동 종료';
 
   @override
@@ -1333,7 +1330,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get disclaimerDesc =>
-      'FlClash(이하 \"본 소프트웨어\")를 사용하기 전에 본 고지를 주의 깊게 읽고 충분히 이해해 주세요. \"동의\"를 누르면 아래 내용을 읽고 이해했음을 뜻합니다. 계속하지 않으려면 \"종료\"를 누르세요.';
+      'SubLinks Client(이하 \"본 소프트웨어\")를 사용하기 전에 본 고지를 주의 깊게 읽고 충분히 이해해 주세요. \"동의\"를 누르면 아래 내용을 읽고 이해했음을 뜻합니다. 계속하지 않으려면 \"종료\"를 누르세요.';
 
   @override
   String get disclaimerSoftwareTitle => '소프트웨어의 성격';
@@ -2476,7 +2473,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get helperCorruptTip =>
-      '헬퍼 서비스를 사용할 수 없어 TUN 모드를 켤 수 없습니다. FlClash를 다시 설치하여 복구하세요.';
+      '헬퍼 서비스를 사용할 수 없어 TUN 모드를 켤 수 없습니다. SubLinks Client를 다시 설치하여 복구하세요.';
 
   @override
   String get helperInsecureDirTip =>
@@ -2490,12 +2487,12 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String coreBlockedByPolicyTip(Object code) {
-    return 'Windows에서 FlClashCore.exe 실행을 거부했습니다(오류 $code). Smart App Control이나 AppLocker와 같은 앱 제어 정책이 서명되지 않은 프로그램을 차단합니다. 해당 정책에서 FlClash를 허용하거나 정책을 끈 후 다시 시도하세요.';
+    return 'Windows에서 FlClashCore.exe 실행을 거부했습니다(오류 $code). Smart App Control이나 AppLocker와 같은 앱 제어 정책이 서명되지 않은 프로그램을 차단합니다. 해당 정책에서 SubLinks Client를 허용하거나 정책을 끈 후 다시 시도하세요.';
   }
 
   @override
   String get coreBlockedBySmartAppControlTip =>
-      '서명되지 않아 Windows Smart App Control이 FlClashCore.exe를 차단했습니다. Windows 보안 → 앱 및 브라우저 컨트롤 → Smart App Control 설정에서 끔을 선택한 후 FlClash를 다시 시작하세요. Smart App Control은 Windows를 다시 설치하지 않으면 다시 켤 수 없습니다.';
+      '서명되지 않아 Windows Smart App Control이 FlClashCore.exe를 차단했습니다. Windows 보안 → 앱 및 브라우저 컨트롤 → Smart App Control 설정에서 끔을 선택한 후 SubLinks Client를 다시 시작하세요. Smart App Control은 Windows를 다시 설치하지 않으면 다시 켤 수 없습니다.';
 
   @override
   String get hideFromList => '목록에서 숨기기';
@@ -3321,7 +3318,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get initFailedTip =>
-      'FlClash를 시작하는 중 오류가 발생하여 계속할 수 없습니다. 세부 정보를 복사하여 문제를 보고하세요. 문제가 계속되면 데이터를 지우면 대개 앱이 다시 시작됩니다.';
+      'SubLinks Client를 시작하는 중 오류가 발생하여 계속할 수 없습니다. 세부 정보를 복사하여 문제를 보고하세요. 문제가 계속되면 데이터를 지우면 대개 앱이 다시 시작됩니다.';
 
   @override
   String get errorDetails => '오류 세부 정보';
@@ -4140,7 +4137,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmEnableTip =>
-      '켜면 FlClash가 복호화되는 호스트로 보내는 모든 내용을 읽을 수 있습니다(쿠키와 비밀번호 포함). 재작성이 필요한 호스트에만 켜세요.';
+      '켜면 SubLinks Client가 복호화되는 호스트로 보내는 모든 내용을 읽을 수 있습니다(쿠키와 비밀번호 포함). 재작성이 필요한 호스트에만 켜세요.';
 
   @override
   String get generateCertificate => '인증서 생성';
@@ -4150,7 +4147,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get regenerateCertificateTip =>
-      '새 인증서가 현재 인증서를 대체하며, FlClash는 가능한 경우 현재 인증서를 이 기기의 신뢰할 수 있는 루트에서 제거합니다. 현재 인증서를 신뢰하는 다른 모든 기기에는 새 인증서를 설치해야 합니다.';
+      '새 인증서가 현재 인증서를 대체하며, SubLinks Client는 가능한 경우 현재 인증서를 이 기기의 신뢰할 수 있는 루트에서 제거합니다. 현재 인증서를 신뢰하는 다른 모든 기기에는 새 인증서를 설치해야 합니다.';
 
   @override
   String get exportCertificate => '인증서 내보내기';
@@ -4232,7 +4229,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmInstallSystemCaTip =>
-      'root가 감지되어 인증서가 Magisk, KernelSU 또는 APatch 모듈 \"FlClash MITM CA\"로 시스템 신뢰 인증서에 추가됩니다. 이후 이 기기의 모든 앱이 이를 신뢰하며, 개인 키를 가진 사람은 이 기기의 HTTPS 트래픽을 복호화할 수 있습니다. 되돌리려면 인증서를 다시 생성하거나 root 관리자에서 모듈을 제거한 뒤 다시 시작하세요. root가 거부되면 사용자 인증서로 설치합니다.';
+      'root가 감지되어 인증서가 Magisk, KernelSU 또는 APatch 모듈 \"SubLinks Client MITM CA\"로 시스템 신뢰 인증서에 추가됩니다. 이후 이 기기의 모든 앱이 이를 신뢰하며, 개인 키를 가진 사람은 이 기기의 HTTPS 트래픽을 복호화할 수 있습니다. 되돌리려면 인증서를 다시 생성하거나 root 관리자에서 모듈을 제거한 뒤 다시 시작하세요. root가 거부되면 사용자 인증서로 설치합니다.';
 
   @override
   String get mitmInstallUserCaTip =>
@@ -4258,7 +4255,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String mitmOldSystemCertificateLeftTip(Object name) {
-    return '이전 인증서 $name이(가) 시스템의 신뢰할 수 있는 인증서에 남아 있습니다. 루트 관리자에서 FlClash의 루트 권한을 허용한 뒤 다시 생성하거나, 그곳에서 \'FlClash MITM CA\' 모듈을 제거하고 다시 시작하세요.';
+    return '이전 인증서 $name이(가) 시스템의 신뢰할 수 있는 인증서에 남아 있습니다. 루트 관리자에서 SubLinks Client의 루트 권한을 허용한 뒤 다시 생성하거나, 그곳에서 \'SubLinks Client MITM CA\' 모듈을 제거하고 다시 시작하세요.';
   }
 
   @override
@@ -4284,14 +4281,14 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmRemoveSystemCertificateTip =>
-      '인증서는 루트 모듈 \'FlClash MITM CA\'가 시스템에 추가했습니다. 루트 관리자에서 FlClash의 루트 권한을 허용한 뒤 다시 시도하거나, 그곳에서 모듈을 제거하고 다시 시작하세요.';
+      '인증서는 루트 모듈 \'SubLinks Client MITM CA\'가 시스템에 추가했습니다. 루트 관리자에서 SubLinks Client의 루트 권한을 허용한 뒤 다시 시도하거나, 그곳에서 모듈을 제거하고 다시 시작하세요.';
 
   @override
   String get mitmDecryptHost => '이 호스트 복호화';
 
   @override
   String mitmDecryptHostTip(Object host) {
-    return '$host을(를) 호스트 이름 목록에 추가할까요? FlClash가 쿠키와 비밀번호를 포함해 이 호스트로 보내는 내용을 읽을 수 있습니다.';
+    return '$host을(를) 호스트 이름 목록에 추가할까요? SubLinks Client가 쿠키와 비밀번호를 포함해 이 호스트로 보내는 내용을 읽을 수 있습니다.';
   }
 
   @override
@@ -4438,22 +4435,24 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mitmSkipDeviceRule =>
-      '이 규칙에는 FlClash가 읽을 수 없는 기기 또는 네트워크 정보가 필요합니다';
+      '이 규칙에는 SubLinks Client가 읽을 수 없는 기기 또는 네트워크 정보가 필요합니다';
 
   @override
   String get mitmSkipRequirement => '이 기기는 이 줄의 사용 조건을 충족하지 않습니다';
 
   @override
-  String get mitmSkipManagedCa => 'CA 인증서는 FlClash가 관리하며 모듈이 변경할 수 없습니다';
+  String get mitmSkipManagedCa =>
+      'CA 인증서는 SubLinks Client가 관리하며 모듈이 변경할 수 없습니다';
 
   @override
   String get mitmSkipProxies => '모듈은 프록시와 프록시 그룹을 변경할 수 없습니다';
 
   @override
-  String get mitmSkipAppOnly => '원래 앱에만 있는 기능으로, FlClash에는 대응하는 항목이 없습니다';
+  String get mitmSkipAppOnly =>
+      '원래 앱에만 있는 기능으로, SubLinks Client에는 대응하는 항목이 없습니다';
 
   @override
-  String get mitmSkipReflect => 'FlClash는 패킷을 보낸 쪽으로 되돌려 보낼 수 없습니다';
+  String get mitmSkipReflect => 'SubLinks Client는 패킷을 보낸 쪽으로 되돌려 보낼 수 없습니다';
 
   @override
   String get mitmSkipSkipVerifyAll => '모든 호스트에 대해 인증서 검증을 끌 수는 없습니다';
@@ -4656,7 +4655,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get updateNotVerified => '다운로드한 업데이트를 확인할 수 없습니다.';
 
   @override
-  String get updateRestartTip => '업데이트를 설치하기 위해 FlClash가 종료되며, 완료되면 다시 열립니다.';
+  String get updateRestartTip =>
+      '업데이트를 설치하기 위해 SubLinks Client가 종료되며, 완료되면 다시 열립니다.';
 
   @override
   String get updateDownloadFailed => '업데이트를 다운로드할 수 없습니다.';
@@ -4921,7 +4921,8 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tailnetNewLink => '새 링크 받기';
 
   @override
-  String get tailnetStartHint => 'FlClash 서비스가 시작되면 Tailscale이 자동으로 연결됩니다.';
+  String get tailnetStartHint =>
+      'SubLinks Client 서비스가 시작되면 Tailscale이 자동으로 연결됩니다.';
 
   @override
   String get tailnetRetryHint => '다시 시도하면 재연결 없이 Tailscale 상태만 다시 확인합니다.';
@@ -5053,7 +5054,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get meshSubnetBypassNote =>
-      '사설 주소를 우회하는 동안에는 10.0.0.0/8 및 192.168.0.0/16의 서브넷 경로가 FlClash를 거치지 않습니다.';
+      '사설 주소를 우회하는 동안에는 10.0.0.0/8 및 192.168.0.0/16의 서브넷 경로가 SubLinks Client를 거치지 않습니다.';
 
   @override
   String get deviceName => '기기 이름';
@@ -5177,4 +5178,271 @@ class AppLocalizationsKo extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get subLinksSignInDesc => '구독은 SubLinks 계정에서 가져옵니다.';
+
+  @override
+  String get twoFactorCode => '2단계 인증 코드';
+
+  @override
+  String get subLinksTwoFactorRequired => '인증 앱의 코드를 입력하세요.';
+
+  @override
+  String get subLinksSignInWithBrowser => '브라우저로 로그인';
+
+  @override
+  String subLinksDeviceCodeTip(Object uri) {
+    return '브라우저에서 $uri 을(를) 열고 이 기기를 승인하세요.';
+  }
+
+  @override
+  String get subLinksDeviceWaiting => '브라우저의 승인을 기다리는 중…';
+
+  @override
+  String get subLinksDeviceDenied => '브라우저에서 로그인이 거부되었습니다.';
+
+  @override
+  String get subLinksDeviceExpired => '로그인이 만료되었습니다. 다시 시도하세요.';
+
+  @override
+  String get subLinksSignOutTip => '이 기기의 구독이 삭제됩니다.';
+
+  @override
+  String get subLinksAccountLevel => '등급';
+
+  @override
+  String get subLinksTrafficLeft => '남은 트래픽';
+
+  @override
+  String get subLinksExpired => '만료됨';
+
+  @override
+  String subLinksValidUntil(Object date) {
+    return '만료일 $date';
+  }
+
+  @override
+  String updateBarTip(Object version) {
+    return '버전 $version 다운로드 완료, 탭하여 설치';
+  }
+
+  @override
+  String subLinksGreetingEarlyMorning(Object name) {
+    return '좋은 새벽입니다, $name님!';
+  }
+
+  @override
+  String subLinksGreetingMorning(Object name) {
+    return '좋은 아침입니다, $name님!';
+  }
+
+  @override
+  String subLinksGreetingForenoon(Object name) {
+    return '좋은 오전입니다, $name님!';
+  }
+
+  @override
+  String subLinksGreetingNoon(Object name) {
+    return '점심 시간입니다, $name님!';
+  }
+
+  @override
+  String subLinksGreetingAfternoon(Object name) {
+    return '좋은 오후입니다, $name님!';
+  }
+
+  @override
+  String subLinksGreetingEvening(Object name) {
+    return '좋은 저녁입니다, $name님!';
+  }
+
+  @override
+  String subLinksGreetingNight(Object name) {
+    return '좋은 밤입니다, $name님!';
+  }
+
+  @override
+  String subLinksGreetingLateNight(Object name) {
+    return '늦은 밤입니다, $name님!';
+  }
+
+  @override
+  String get subLinksHitokotoLoading => '로딩 중...';
+
+  @override
+  String get subLinksHitokotoFailed => '로드 실패';
+
+  @override
+  String get subLinksRefreshBackground => '배경 새로고침';
+
+  @override
+  String get subLinksGuest => '게스트';
+
+  @override
+  String get subLinksBannerSettings => '홈 카드 설정';
+
+  @override
+  String get subLinksBannerVisible => '홈 정보 카드 표시';
+
+  @override
+  String get subLinksBannerImageUrl => '이미지 링크';
+
+  @override
+  String get subLinksBannerImageUrlHint => '비워 두면 랜덤 API';
+
+  @override
+  String get subLinksBannerBlurRadius => '카드 흐림 반경';
+
+  @override
+  String get subLinksBannerShowAvatar => '아바타 표시';
+
+  @override
+  String get subLinksBannerShowGreeting => '인사말 표시';
+
+  @override
+  String get subLinksBannerShowHitokoto => '오늘의 한마디 표시';
+
+  @override
+  String get subLinksBannerShowRefresh => '새로고침 버튼 표시';
+
+  @override
+  String get subLinksBannerBackground => '홈 카드 배경';
+
+  @override
+  String get subLinksBannerBgNetwork => '네트워크 이미지';
+
+  @override
+  String get subLinksBannerBgColor => '단색 채우기';
+
+  @override
+  String get subLinksBannerBrowseImage => '이미지 선택';
+
+  @override
+  String get subLinksBannerBrowseImageHint => '기기에서 로컬 이미지 선택';
+
+  @override
+  String get subLinksBannerBackgroundColor => '배경색';
+
+  @override
+  String get subLinksBannerColorCustom => '사용자 지정 Hex 색상...';
+
+  @override
+  String get subLinksBannerColorHint => '#RRGGBB 또는 gradient:#RRGGBB,#RRGGBB';
+
+  @override
+  String get subLinksBannerColorInvalid => '올바른 색상 값을 입력하세요';
+
+  @override
+  String get subLinksBannerPickImageFailed => '이미지 선택 실패';
+
+  @override
+  String get subLinksBrowserLoginTab => '브라우저 로그인';
+
+  @override
+  String get subLinksPasswordLoginTab => '계정 로그인';
+
+  @override
+  String get subLinksBrowserWaiting => '브라우저 로그인을 기다리는 중...';
+
+  @override
+  String get subLinksDownloadingProfiles => '구성 다운로드 중';
+
+  @override
+  String get subLinksBrowserManualCopy => '또는 링크를 복사해 브라우저에서 열기:';
+
+  @override
+  String get subLinksOpen => '열기';
+
+  @override
+  String get subLinksAutoSyncOnStartup => '시작 시 자동 동기화';
+
+  @override
+  String get subLinksAutoSyncOnStartupTip => '앱 시작 시 구독 자동 동기화';
+
+  @override
+  String get subLinksScanLogin => 'QR 스캔';
+
+  @override
+  String get subLinksScanLoginHint => '웹 로그인 QR 코드 스캔';
+
+  @override
+  String get subLinksQrInvalid => '유효한 QR 코드를 찾을 수 없습니다';
+
+  @override
+  String get subLinksScanLoginConfirmTitle => '웹 로그인 확인';
+
+  @override
+  String get subLinksScanLoginDeviceInfo => '기기 정보';
+
+  @override
+  String get subLinksScanLoginPlatform => '플랫폼';
+
+  @override
+  String get subLinksScanLoginLocation => '위치';
+
+  @override
+  String get subLinksScanLoginIp => 'IP 주소';
+
+  @override
+  String get subLinksScanLoginConfirm => '로그인 허용';
+
+  @override
+  String get subLinksScanLoginReject => '로그인 거부';
+
+  @override
+  String get subLinksScanLoginRejecting => '거부 중…';
+
+  @override
+  String get subLinksScanLoginConfirmHint =>
+      '확인하면 브라우저에서 즉시 계정에 로그인됩니다. 본인이 아니라면 로그인을 거부하세요.';
+
+  @override
+  String get subLinksScanLoginRejected => '브라우저 로그인을 거부했습니다';
+
+  @override
+  String get subLinksScanLoginLoading => '로그인 중…';
+
+  @override
+  String get subLinksScanLoginSuccess => '웹 로그인이 확인되었습니다!';
+
+  @override
+  String subLinksScanLoginFailed(Object error) {
+    return '로그인 실패: $error';
+  }
+
+  @override
+  String get subLinksScanLoginLocalNetwork => '로컬 네트워크';
+
+  @override
+  String get subLinksScanLoginUnknownLocation => '알 수 없는 위치';
+
+  @override
+  String get subLinksScanLoginUnknownDevice => '알 수 없는 기기';
+
+  @override
+  String get subLinksScanLoginLocationLoading => '위치를 가져오는 중…';
+
+  @override
+  String get subLinksScanLoginLocationFailed => '위치를 가져오지 못했습니다';
+
+  @override
+  String get subLinksSignInSuccess => '로그인되었습니다';
+
+  @override
+  String get subLinksSignedOut => '로그아웃되었습니다';
+
+  @override
+  String get subLinksSessionExpired => '로그인이 만료되었습니다. 다시 로그인하세요';
+
+  @override
+  String get subLinksSyncSuccess => '구독이 동기화되었습니다';
+
+  @override
+  String subLinksSyncFailed(Object error) {
+    return '동기화 실패: $error';
+  }
+
+  @override
+  String get subLinksBannerLocalImageUpdated => '배경 이미지가 업데이트되었습니다';
 }

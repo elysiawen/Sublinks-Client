@@ -55,8 +55,8 @@ begin
   end;
 end;
 
-// Another FlClash installation ships processes of the same names, so a name
-// alone would also end that installation's.
+// Another installation ships processes of the same names, so a name alone
+// would also end that installation's.
 procedure KillProcesses;
 var
   AppDir: String;
@@ -65,7 +65,7 @@ begin
   AppDir := AddBackslash(ExpandConstant('{app}'));
   StringChangeEx(AppDir, '''', '''''', True);
   Exec('powershell.exe',
-    '-NoProfile -NonInteractive -Command "Get-Process -Name FlClash,FlClashCore,FlClashHelperService -ErrorAction SilentlyContinue | ' +
+    '-NoProfile -NonInteractive -Command "Get-Process -Name SubLinksClient,FlClashCore,FlClashHelperService -ErrorAction SilentlyContinue | ' +
     'Where-Object { $_.Path -and $_.Path.StartsWith(''' + AppDir + ''', [StringComparison]::OrdinalIgnoreCase) } | Stop-Process -Force"',
     '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
 end;
@@ -106,7 +106,7 @@ end;
 // protocolSchemes, both in lib/common.
 function ProtocolSchemes: TArrayOfString;
 begin
-  Result := ['clash', 'clashmeta', 'flclash'];
+  Result := ['sublinks'];
 end;
 
 // Formats match run_value and url_command in plugins/rust_api; the app rewrites
@@ -185,10 +185,10 @@ end;
 // windows/runner/Runner.rc.
 procedure RemoveUserData;
 begin
-  DelTree(ExpandConstant('{userappdata}\com.follow\clash'), True, True, True);
-  DelTree(ExpandConstant('{localappdata}\com.follow\clash'), True, True, True);
-  RemoveDir(ExpandConstant('{userappdata}\com.follow'));
-  RemoveDir(ExpandConstant('{localappdata}\com.follow'));
+  DelTree(ExpandConstant('{userappdata}\com.sublinks\sublinks-client'), True, True, True);
+  DelTree(ExpandConstant('{localappdata}\com.sublinks\sublinks-client'), True, True, True);
+  RemoveDir(ExpandConstant('{userappdata}\com.sublinks'));
+  RemoveDir(ExpandConstant('{localappdata}\com.sublinks'));
 end;
 
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);

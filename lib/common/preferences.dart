@@ -235,6 +235,78 @@ class Preferences {
     await sharedPreferencesIns?.setString(bootRecordKey, json.encode(record));
   }
 
+  Future<String?> getSubLinksToken() async {
+    final sharedPreferencesIns = await _store.value;
+    return sharedPreferencesIns?.getString(subLinksTokenKey);
+  }
+
+  Future<void> saveSubLinksToken(String? token) async {
+    final sharedPreferencesIns = await _store.value;
+    if (token == null || token.isEmpty) {
+      await sharedPreferencesIns?.remove(subLinksTokenKey);
+      return;
+    }
+    await sharedPreferencesIns?.setString(subLinksTokenKey, token);
+  }
+
+  Future<String?> getSubLinksRefreshToken() async {
+    final sharedPreferencesIns = await _store.value;
+    return sharedPreferencesIns?.getString(subLinksRefreshTokenKey);
+  }
+
+  Future<void> saveSubLinksRefreshToken(String? token) async {
+    final sharedPreferencesIns = await _store.value;
+    if (token == null || token.isEmpty) {
+      await sharedPreferencesIns?.remove(subLinksRefreshTokenKey);
+      return;
+    }
+    await sharedPreferencesIns?.setString(subLinksRefreshTokenKey, token);
+  }
+
+  Future<Map<String, Object?>?> getSubLinksUser() async {
+    final sharedPreferencesIns = await _store.value;
+    final raw = sharedPreferencesIns?.getString(subLinksUserKey);
+    if (raw == null || raw.isEmpty) {
+      return null;
+    }
+    try {
+      final decoded = json.decode(raw);
+      return decoded is Map<String, Object?> ? decoded : null;
+    } catch (e) {
+      commonPrint.log(
+        'getSubLinksUser error ${e.toString()}',
+        logLevel: LogLevel.warning,
+      );
+      return null;
+    }
+  }
+
+  Future<void> saveSubLinksUser(Map<String, Object?>? user) async {
+    final sharedPreferencesIns = await _store.value;
+    if (user == null) {
+      await sharedPreferencesIns?.remove(subLinksUserKey);
+      return;
+    }
+    await sharedPreferencesIns?.setString(subLinksUserKey, json.encode(user));
+  }
+
+  Future<String?> getSubLinksClientId() async {
+    final sharedPreferencesIns = await _store.value;
+    return sharedPreferencesIns?.getString(subLinksClientIdKey);
+  }
+
+  Future<void> saveSubLinksClientId(String clientId) async {
+    final sharedPreferencesIns = await _store.value;
+    await sharedPreferencesIns?.setString(subLinksClientIdKey, clientId);
+  }
+
+  Future<void> clearSubLinksSession() async {
+    final sharedPreferencesIns = await _store.value;
+    await sharedPreferencesIns?.remove(subLinksTokenKey);
+    await sharedPreferencesIns?.remove(subLinksRefreshTokenKey);
+    await sharedPreferencesIns?.remove(subLinksUserKey);
+  }
+
   Future<void> clearPreferences() async {
     final sharedPreferencesIns = await _store.value;
     await sharedPreferencesIns?.clear();

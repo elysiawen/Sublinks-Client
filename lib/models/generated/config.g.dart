@@ -107,6 +107,20 @@ _AppSettingProps _$AppSettingPropsFromJson(
       : RequestsViewProps.fromJson(
           json['requestsView'] as Map<String, dynamic>,
         ),
+  subLinksAutoSync: json['subLinksAutoSync'] as bool? ?? false,
+  welcomeBannerVisible: json['welcomeBannerVisible'] as bool? ?? true,
+  welcomeBannerBackgroundType:
+      json['welcomeBannerBackgroundType'] as String? ?? 'network',
+  welcomeBannerImageUrl: json['welcomeBannerImageUrl'] as String? ?? '',
+  welcomeBannerLocalImage: json['welcomeBannerLocalImage'] as String? ?? '',
+  welcomeBannerColor: json['welcomeBannerColor'] as String? ?? '#42A5F5',
+  welcomeBannerSeed: json['welcomeBannerSeed'] as String? ?? '',
+  welcomeBannerBlurRadius:
+      (json['welcomeBannerBlurRadius'] as num?)?.toInt() ?? 0,
+  welcomeBannerShowAvatar: json['welcomeBannerShowAvatar'] as bool? ?? true,
+  welcomeBannerShowGreeting: json['welcomeBannerShowGreeting'] as bool? ?? true,
+  welcomeBannerShowHitokoto: json['welcomeBannerShowHitokoto'] as bool? ?? true,
+  welcomeBannerShowRefresh: json['welcomeBannerShowRefresh'] as bool? ?? true,
 );
 
 Map<String, dynamic> _$AppSettingPropsToJson(_AppSettingProps instance) =>
@@ -153,6 +167,18 @@ Map<String, dynamic> _$AppSettingPropsToJson(_AppSettingProps instance) =>
       'tableColumnWidths': instance.tableColumnWidths,
       'usagePeriod': _$UsagePeriodEnumMap[instance.usagePeriod]!,
       'requestsView': instance.requestsView,
+      'subLinksAutoSync': instance.subLinksAutoSync,
+      'welcomeBannerVisible': instance.welcomeBannerVisible,
+      'welcomeBannerBackgroundType': instance.welcomeBannerBackgroundType,
+      'welcomeBannerImageUrl': instance.welcomeBannerImageUrl,
+      'welcomeBannerLocalImage': instance.welcomeBannerLocalImage,
+      'welcomeBannerColor': instance.welcomeBannerColor,
+      'welcomeBannerSeed': instance.welcomeBannerSeed,
+      'welcomeBannerBlurRadius': instance.welcomeBannerBlurRadius,
+      'welcomeBannerShowAvatar': instance.welcomeBannerShowAvatar,
+      'welcomeBannerShowGreeting': instance.welcomeBannerShowGreeting,
+      'welcomeBannerShowHitokoto': instance.welcomeBannerShowHitokoto,
+      'welcomeBannerShowRefresh': instance.welcomeBannerShowRefresh,
     };
 
 const _$StatusCardStyleEnumMap = {

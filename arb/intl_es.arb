@@ -1672,6 +1672,8 @@
   "subLinksScanLoginLocationFailed": "No se pudo cargar la ubicación",
   "subLinksSignInSuccess": "Sesión iniciada",
   "subLinksSignedOut": "Sesión cerrada",
+  "subLinksSigningOut": "Cerrando sesión…",
+  "subLinksSyncing": "Sincronizando…",
   "subLinksSessionExpired": "La sesión ha caducado, inicia sesión de nuevo",
   "subLinksSyncSuccess": "Suscripciones sincronizadas",
   "subLinksSyncFailed": "Error de sincronización: {error}",

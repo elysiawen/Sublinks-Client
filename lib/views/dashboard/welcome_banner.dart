@@ -1,10 +1,13 @@
 import 'dart:async';
 import 'dart:io';
-import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' show ImageFilter;
 
 import 'package:dio/dio.dart';
+import 'package:fl_clash/common/avatar_cache.dart';
+import 'package:fl_clash/common/cache.dart';
 import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/common/welcome_banner_cache.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/l10n/l10n.dart';
 import 'package:fl_clash/models/models.dart';
@@ -12,7 +15,9 @@ import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/widgets.dart';
+import 'package:flutter_cache_manager/flutter_cache_manager.dart' as fm;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path/path.dart' as p;
@@ -23,6 +28,7 @@ import 'style.dart';
 const subLinksWelcomeBannerHeight = 160.0;
 
 const _backgroundImageApi = 'https://api.horosama.com/random.php';
+const _bannerRandomSource = 'random';
 const _hitokotoApi = 'https://v1.hitokoto.cn/';
 const _bannerOverlay = Color(0x66000000);
 const _bannerBackgroundNetwork = 'network';
@@ -107,33 +113,363 @@ class _SubLinksWelcomeBannerState extends ConsumerState<SubLinksWelcomeBanner> {
   String? _hitokoto;
   var _hitokotoFailed = false;
   var _reloadTick = 0;
+  String? _bannerSource;
+  Uint8List? _bannerBytes;
+  var _bannerInitStarted = false;
+  Future<Uint8List?>? _prefetchFuture;
+  var _prefetchGeneration = 0;
+  var _rotatingBanner = false;
 
   @override
   void initState() {
     super.initState();
     unawaited(_loadHitokoto());
-    WidgetsBinding.instance.addPostFrameCallback((_) => _ensureSeed());
+    unawaited(_ensureCachedBanner());
+    ref.listenManual(
+      appSettingProvider.select(
+        (state) => (
+          state.welcomeBannerBackgroundType,
+          state.welcomeBannerImageUrl.trim(),
+        ),
+      ),
+      (previous, next) {
+        if (previous == null || previous == next) {
+          return;
+        }
+        if (next.$1 != _bannerBackgroundNetwork) {
+          return;
+        }
+        unawaited(_resetBannerSource());
+      },
+    );
   }
 
-  void _ensureSeed() {
+  String _customBannerSource(String url) => 'custom:$url';
+
+  bool _isActiveSource(String source) {
     if (!mounted) {
+      return false;
+    }
+    final settings = ref.read(appSettingProvider);
+    if (settings.welcomeBannerBackgroundType != _bannerBackgroundNetwork) {
+      return false;
+    }
+    final customUrl = settings.welcomeBannerImageUrl.trim();
+    final currentSource = customUrl.isEmpty
+        ? _bannerRandomSource
+        : _customBannerSource(customUrl);
+    return currentSource == source && _bannerSource == source;
+  }
+
+  Future<void> _resetBannerSource() async {
+    _bannerInitStarted = false;
+    _prefetchFuture = null;
+    _prefetchGeneration++;
+    _bannerSource = null;
+    if (mounted) {
+      setState(() => _bannerBytes = null);
+    }
+    await _ensureCachedBanner();
+  }
+
+  Future<Uint8List?> _downloadBannerImage([String? url]) async {
+    try {
+      final response = await request.dio
+          .get<List<int>>(
+            url ?? _backgroundImageApi,
+            options: Options(responseType: ResponseType.bytes),
+          )
+          .timeout(const Duration(seconds: 15));
+      final bytes = response.data;
+      if (bytes == null || bytes.isEmpty) {
+        return null;
+      }
+      return Uint8List.fromList(bytes);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<Uint8List?> _startPrefetch(Future<Uint8List?> Function() task) {
+    final pending = _prefetchFuture;
+    if (pending != null) {
+      return pending;
+    }
+    final generation = ++_prefetchGeneration;
+    final future = () async {
+      try {
+        return await task();
+      } finally {
+        if (generation == _prefetchGeneration) {
+          _prefetchFuture = null;
+        }
+      }
+    }();
+    _prefetchFuture = future;
+    return future;
+  }
+
+  Future<Uint8List?> _prefetchNextBanner() {
+    return _startPrefetch(() async {
+      final bytes = await _downloadBannerImage();
+      if (bytes != null && _isActiveSource(_bannerRandomSource)) {
+        await writeWelcomeBannerSlot(welcomeBannerNextSlot, bytes);
+      }
+      return bytes;
+    });
+  }
+
+  Future<void> _promoteRandomAndPrefetch(Uint8List bytes) async {
+    if (!_isActiveSource(_bannerRandomSource)) {
+      return;
+    }
+    await writeWelcomeBannerSlot(welcomeBannerCurrentSlot, bytes);
+    await deleteWelcomeBannerSlot(welcomeBannerNextSlot);
+    if (_isActiveSource(_bannerRandomSource)) {
+      await _prefetchNextBanner();
+    }
+  }
+
+  Future<void> _ensureCachedBanner() async {
+    if (_bannerInitStarted || !mounted) {
       return;
     }
     final settings = ref.read(appSettingProvider);
-    if (settings.welcomeBannerSeed.isNotEmpty) {
+    if (settings.welcomeBannerBackgroundType != _bannerBackgroundNetwork) {
       return;
     }
-    ref
-        .read(appSettingProvider.notifier)
-        .update(
-          (state) => state.welcomeBannerSeed.isEmpty
-              ? state.copyWith(welcomeBannerSeed: _newSeed())
-              : state,
-        );
+    _bannerInitStarted = true;
+    final customUrl = settings.welcomeBannerImageUrl.trim();
+    if (customUrl.isEmpty) {
+      _bannerSource = _bannerRandomSource;
+      await _initRandomBanner();
+    } else {
+      _bannerSource = _customBannerSource(customUrl);
+      await _initCustomBanner(customUrl);
+    }
   }
 
-  String _newSeed() =>
-      '${DateTime.now().microsecondsSinceEpoch}-${math.Random().nextInt(1 << 20)}';
+  Future<void> _initRandomBanner() async {
+    const source = _bannerRandomSource;
+    final next = await readWelcomeBannerSlot(welcomeBannerNextSlot);
+    if (next != null) {
+      if (!mounted || _bannerSource != source) {
+        return;
+      }
+      setState(() => _bannerBytes = next);
+      unawaited(_promoteRandomAndPrefetch(next));
+      return;
+    }
+    final current = await readWelcomeBannerSlot(welcomeBannerCurrentSlot);
+    if (current != null) {
+      if (!mounted || _bannerSource != source) {
+        return;
+      }
+      setState(() => _bannerBytes = current);
+      unawaited(_prefetchNextBanner());
+      return;
+    }
+    final bytes = await _downloadBannerImage();
+    if (bytes != null) {
+      if (!mounted || _bannerSource != source) {
+        return;
+      }
+      setState(() => _bannerBytes = bytes);
+      unawaited(_promoteRandomAndPrefetch(bytes));
+      return;
+    }
+    if (_bannerSource == source) {
+      unawaited(_prefetchNextBanner());
+    }
+  }
+
+  Future<void> _initCustomBanner(String url) async {
+    final source = _customBannerSource(url);
+    final storedUrl = await readWelcomeBannerText(welcomeBannerCustomUrlSlot);
+    if (!mounted || _bannerSource != source) {
+      return;
+    }
+    if (storedUrl != url) {
+      await deleteWelcomeBannerSlot(welcomeBannerCustomCurrentSlot);
+      await deleteWelcomeBannerSlot(welcomeBannerCustomNextSlot);
+      await deleteWelcomeBannerSlot(welcomeBannerCustomStaticSlot);
+      if (!mounted || _bannerSource != source) {
+        return;
+      }
+      await writeWelcomeBannerText(welcomeBannerCustomUrlSlot, url);
+      if (!mounted || _bannerSource != source) {
+        return;
+      }
+    }
+    final next = await readWelcomeBannerSlot(welcomeBannerCustomNextSlot);
+    if (next != null) {
+      if (!mounted || _bannerSource != source) {
+        return;
+      }
+      setState(() => _bannerBytes = next);
+      unawaited(_promoteCustomAndPrefetch(url, next));
+      return;
+    }
+    final current = await readWelcomeBannerSlot(welcomeBannerCustomCurrentSlot);
+    if (current != null) {
+      if (!mounted || _bannerSource != source) {
+        return;
+      }
+      setState(() => _bannerBytes = current);
+      final isStatic = await _isCustomBannerStatic();
+      if (isStatic || !mounted || _bannerSource != source) {
+        return;
+      }
+      unawaited(_prefetchCustomNext(url, baseline: current));
+      return;
+    }
+    final bytes = await _downloadBannerImage(url);
+    if (bytes != null) {
+      if (!mounted || _bannerSource != source) {
+        return;
+      }
+      setState(() => _bannerBytes = bytes);
+      unawaited(_promoteCustomAndPrefetch(url, bytes));
+      return;
+    }
+    if (_bannerSource == source) {
+      unawaited(_prefetchCustomNext(url));
+    }
+  }
+
+  Future<bool> _isCustomBannerStatic() async {
+    return await readWelcomeBannerText(welcomeBannerCustomStaticSlot) == '1';
+  }
+
+  Future<void> _promoteCustomAndPrefetch(String url, Uint8List bytes) async {
+    final source = _customBannerSource(url);
+    if (!_isActiveSource(source)) {
+      return;
+    }
+    await writeWelcomeBannerSlot(welcomeBannerCustomCurrentSlot, bytes);
+    await deleteWelcomeBannerSlot(welcomeBannerCustomNextSlot);
+    if (_isActiveSource(source)) {
+      await _prefetchCustomNext(url, baseline: bytes);
+    }
+  }
+
+  Future<Uint8List?> _prefetchCustomNext(String url, {Uint8List? baseline}) {
+    final source = _customBannerSource(url);
+    return _startPrefetch(() async {
+      final bytes = await _downloadBannerImage(url);
+      if (bytes == null) {
+        return null;
+      }
+      if (!_isActiveSource(source)) {
+        return bytes;
+      }
+      final reference =
+          baseline ??
+          await readWelcomeBannerSlot(welcomeBannerCustomCurrentSlot);
+      if (!_isActiveSource(source)) {
+        return bytes;
+      }
+      if (reference != null && listEquals(reference, bytes)) {
+        await writeWelcomeBannerText(welcomeBannerCustomStaticSlot, '1');
+        await deleteWelcomeBannerSlot(welcomeBannerCustomNextSlot);
+      } else {
+        await writeWelcomeBannerSlot(welcomeBannerCustomNextSlot, bytes);
+        await deleteWelcomeBannerSlot(welcomeBannerCustomStaticSlot);
+      }
+      return bytes;
+    });
+  }
+
+  Future<void> _rotateCachedBanner() async {
+    if (_rotatingBanner) {
+      return;
+    }
+    _rotatingBanner = true;
+    try {
+      final pending = _prefetchFuture;
+      if (pending != null) {
+        await pending;
+      }
+      final source = _bannerSource;
+      if (source == null) {
+        return;
+      }
+      if (source == _bannerRandomSource) {
+        await _rotateRandomBanner();
+        return;
+      }
+      final settings = ref.read(appSettingProvider);
+      final customUrl = settings.welcomeBannerImageUrl.trim();
+      if (customUrl.isEmpty) {
+        return;
+      }
+      await _rotateCustomBanner(customUrl);
+    } finally {
+      _rotatingBanner = false;
+    }
+  }
+
+  Future<void> _rotateRandomBanner() async {
+    if (!_isActiveSource(_bannerRandomSource)) {
+      return;
+    }
+    var next = await readWelcomeBannerSlot(welcomeBannerNextSlot);
+    if (next != null) {
+      await writeWelcomeBannerSlot(welcomeBannerCurrentSlot, next);
+      await deleteWelcomeBannerSlot(welcomeBannerNextSlot);
+    } else {
+      final bytes = await _downloadBannerImage();
+      if (bytes == null) {
+        if (_isActiveSource(_bannerRandomSource)) {
+          unawaited(_prefetchNextBanner());
+        }
+        return;
+      }
+      next = bytes;
+      if (!_isActiveSource(_bannerRandomSource)) {
+        return;
+      }
+      await writeWelcomeBannerSlot(welcomeBannerCurrentSlot, bytes);
+    }
+    if (mounted && _isActiveSource(_bannerRandomSource)) {
+      setState(() => _bannerBytes = next);
+    }
+    if (_isActiveSource(_bannerRandomSource)) {
+      unawaited(_prefetchNextBanner());
+    }
+  }
+
+  Future<void> _rotateCustomBanner(String url) async {
+    final source = _customBannerSource(url);
+    if (!_isActiveSource(source)) {
+      return;
+    }
+    var next = await readWelcomeBannerSlot(welcomeBannerCustomNextSlot);
+    if (next != null) {
+      await writeWelcomeBannerSlot(welcomeBannerCustomCurrentSlot, next);
+      await deleteWelcomeBannerSlot(welcomeBannerCustomNextSlot);
+    } else {
+      final bytes = await _downloadBannerImage(url);
+      if (bytes == null) {
+        if (_isActiveSource(source)) {
+          unawaited(_prefetchCustomNext(url));
+        }
+        return;
+      }
+      next = bytes;
+      if (!_isActiveSource(source)) {
+        return;
+      }
+      await writeWelcomeBannerSlot(welcomeBannerCustomCurrentSlot, bytes);
+      await deleteWelcomeBannerSlot(welcomeBannerCustomStaticSlot);
+    }
+    if (mounted && _isActiveSource(source)) {
+      setState(() => _bannerBytes = next);
+    }
+    if (_isActiveSource(source)) {
+      unawaited(_prefetchCustomNext(url, baseline: next));
+    }
+  }
 
   Future<void> _loadHitokoto() async {
     try {
@@ -165,14 +501,7 @@ class _SubLinksWelcomeBannerState extends ConsumerState<SubLinksWelcomeBanner> {
   void _refreshBackground() {
     final settings = ref.read(appSettingProvider);
     if (settings.welcomeBannerBackgroundType == _bannerBackgroundNetwork) {
-      final customUrl = settings.welcomeBannerImageUrl.trim();
-      if (customUrl.isNotEmpty) {
-        unawaited(NetworkImage(customUrl).evict());
-      } else {
-        ref
-            .read(appSettingProvider.notifier)
-            .update((state) => state.copyWith(welcomeBannerSeed: _newSeed()));
-      }
+      unawaited(_rotateCachedBanner());
     }
     setState(() => _reloadTick++);
   }
@@ -193,26 +522,11 @@ class _SubLinksWelcomeBannerState extends ConsumerState<SubLinksWelcomeBanner> {
         ),
       ),
     );
-    final avatar = user?.avatar ?? '';
-    if (avatar.isEmpty) {
-      return placeholder;
-    }
-    return Container(
-      width: side,
-      height: side,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        border: Border.all(color: const Color(0x66FFFFFF), width: 2),
-      ),
-      child: ClipOval(
-        child: Image.network(
-          avatar,
-          width: side,
-          height: side,
-          fit: BoxFit.cover,
-          errorBuilder: (_, _, _) => placeholder,
-        ),
-      ),
+    return _CachedAvatar(
+      url: user?.avatar ?? '',
+      side: side,
+      placeholder: placeholder,
+      border: Border.all(color: const Color(0x66FFFFFF), width: 2),
     );
   }
 
@@ -229,15 +543,16 @@ class _SubLinksWelcomeBannerState extends ConsumerState<SubLinksWelcomeBanner> {
     );
   }
 
-  Widget _networkBackground(String? url, double blur, int reloadTick) {
-    if (url == null) {
+  Widget _cachedNetworkBackground(Uint8List? bytes, double blur) {
+    final data = bytes;
+    if (data == null) {
       return const SizedBox.shrink();
     }
     return _blurredImage(
-      Image.network(
-        url,
-        key: ValueKey('$url#$reloadTick'),
+      Image.memory(
+        data,
         fit: BoxFit.cover,
+        cacheHeight: welcomeBannerCacheHeight,
         gaplessPlayback: true,
         filterQuality: FilterQuality.medium,
         errorBuilder: (_, _, _) => const SizedBox.shrink(),
@@ -346,15 +661,17 @@ class _SubLinksWelcomeBannerState extends ConsumerState<SubLinksWelcomeBanner> {
       );
     } else {
       final customUrl = settings.welcomeBannerImageUrl.trim();
-      final seed = settings.welcomeBannerSeed;
-      final backgroundUrl = customUrl.isNotEmpty
-          ? customUrl
-          : (seed.isEmpty ? null : '$_backgroundImageApi?seed=$seed');
+      final source = customUrl.isEmpty
+          ? _bannerRandomSource
+          : _customBannerSource(customUrl);
       background = Stack(
         fit: StackFit.expand,
         children: [
           _defaultBackground(defaultGradient),
-          _networkBackground(backgroundUrl, blur, _reloadTick),
+          _cachedNetworkBackground(
+            _bannerSource == source ? _bannerBytes : null,
+            blur,
+          ),
         ],
       );
     }
@@ -795,42 +1112,49 @@ class _SubLinksBannerColorItem extends ConsumerWidget {
   }
 }
 
-class _SubLinksAccountSheet extends ConsumerWidget {
+class _SubLinksAccountSheet extends ConsumerStatefulWidget {
   const _SubLinksAccountSheet();
 
-  Future<void> _sync(WidgetRef ref) async {
-    if (ref.read(subLinksSyncProvider) ||
+  @override
+  ConsumerState<_SubLinksAccountSheet> createState() =>
+      _SubLinksAccountSheetState();
+}
+
+class _SubLinksAccountSheetState extends ConsumerState<_SubLinksAccountSheet> {
+  var _syncing = false;
+
+  Future<void> _sync() async {
+    if (_syncing ||
+        ref.read(subLinksSyncProvider) ||
         ref.read(loadingProvider(LoadingTag.profiles))) {
       return;
     }
-    await globalState.loadingRun(
-      () => ref.read(subLinksActionProvider).sync(refresh: true),
-      tag: LoadingTag.profiles,
-    );
+    setState(() => _syncing = true);
+    try {
+      await globalState.loadingRun(
+        () => ref.read(subLinksActionProvider).sync(refresh: true),
+        tag: LoadingTag.profiles,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _syncing = false);
+      }
+    }
   }
 
-  Future<void> _signOut(BuildContext context, WidgetRef ref) async {
+  Future<void> _signOut(BuildContext context) async {
     if (ref.read(subLinksSyncProvider) ||
         ref.read(loadingProvider(LoadingTag.profiles))) {
       return;
     }
-    final l10n = context.appLocalizations;
-    final res = await dialogs.showMessage(
-      title: l10n.signOut,
-      message: TextSpan(text: l10n.subLinksSignOutTip),
-      destructive: true,
-      confirmText: l10n.signOut,
+    final confirmed = await dialogs.showCommonDialog<bool>(
+      dismissible: false,
+      child: const _SignOutDialog(),
     );
-    if (res != true) {
+    if (confirmed != true || !context.mounted) {
       return;
     }
-    if (context.mounted) {
-      Navigator.of(context).maybePop();
-    }
-    await globalState.loadingRun(
-      () => ref.read(subLinksActionProvider).signOut(),
-      tag: LoadingTag.profiles,
-    );
+    Navigator.of(context).maybePop();
   }
 
   String _subtitle(AppLocalizations l10n, SubLinksUser? user) {
@@ -867,23 +1191,15 @@ class _SubLinksAccountSheet extends ConsumerWidget {
         ),
       ),
     );
-    final avatar = user?.avatar ?? '';
-    if (avatar.isEmpty) {
-      return placeholder;
-    }
-    return ClipOval(
-      child: Image.network(
-        avatar,
-        width: side,
-        height: side,
-        fit: BoxFit.cover,
-        errorBuilder: (_, _, _) => placeholder,
-      ),
+    return _CachedAvatar(
+      url: user?.avatar ?? '',
+      side: side,
+      placeholder: placeholder,
     );
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l10n = context.appLocalizations;
     final account = ref.watch(subLinksAuthProvider);
     final user = account.user;
@@ -941,18 +1257,168 @@ class _SubLinksAccountSheet extends ConsumerWidget {
             TonalButton(
               size: TonalButtonSize.bar,
               glyph: AppGlyphs.sync,
-              label: l10n.sync,
-              onPressed: () => unawaited(_sync(ref)),
+              label: _syncing ? l10n.subLinksSyncing : l10n.sync,
+              onPressed: _syncing ? null : () => unawaited(_sync()),
             ),
             TonalButton(
               size: TonalButtonSize.bar,
               glyph: AppGlyphs.power,
               label: l10n.signOut,
-              onPressed: () => unawaited(_signOut(context, ref)),
+              onPressed: () => unawaited(_signOut(context)),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+class _SignOutDialog extends ConsumerStatefulWidget {
+  const _SignOutDialog();
+
+  @override
+  ConsumerState<_SignOutDialog> createState() => _SignOutDialogState();
+}
+
+class _SignOutDialogState extends ConsumerState<_SignOutDialog> {
+  var _busy = false;
+
+  Future<void> _confirm() async {
+    if (_busy) {
+      return;
+    }
+    setState(() => _busy = true);
+    await globalState.loadingRun(
+      () => ref.read(subLinksActionProvider).signOut(),
+      tag: LoadingTag.profiles,
+    );
+    if (!mounted) {
+      return;
+    }
+    Navigator.of(context).pop(true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.appLocalizations;
+    return AlertDialog(
+      title: l10n.signOut,
+      destructive: true,
+      actions: [
+        TextButton(
+          onPressed: _busy ? null : () => Navigator.of(context).pop(false),
+          child: Text(l10n.cancel),
+        ),
+        TextButton(
+          onPressed: _busy ? null : _confirm,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 8,
+            children: [
+              if (_busy)
+                ActivityIndicator(size: 16, color: context.colorScheme.primary),
+              Text(_busy ? l10n.subLinksSigningOut : l10n.signOut),
+            ],
+          ),
+        ),
+      ],
+      child: SelectableText.rich(
+        TextSpan(text: l10n.subLinksSignOutTip),
+        style: const TextStyle(overflow: TextOverflow.visible),
+      ),
+    );
+  }
+}
+
+class _CachedAvatar extends StatefulWidget {
+  const _CachedAvatar({
+    required this.url,
+    required this.side,
+    required this.placeholder,
+    this.border,
+  });
+
+  final String url;
+  final double side;
+  final Widget placeholder;
+  final BoxBorder? border;
+
+  @override
+  State<_CachedAvatar> createState() => _CachedAvatarState();
+}
+
+class _CachedAvatarState extends State<_CachedAvatar> {
+  Uint8List? _bytes;
+  StreamSubscription<fm.FileInfo>? _subscription;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  @override
+  void didUpdateWidget(covariant _CachedAvatar oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.url != widget.url) {
+      _load();
+    }
+  }
+
+  @override
+  void dispose() {
+    _subscription?.cancel();
+    super.dispose();
+  }
+
+  void _load() {
+    _subscription?.cancel();
+    _bytes = null;
+    final url = widget.url;
+    if (url.isEmpty) {
+      return;
+    }
+    _subscription = avatarCacheManager.getFileStreamV2(url).listen((
+      info,
+    ) async {
+      try {
+        final bytes = await info.file.readAsBytes();
+        if (!mounted || widget.url != url) {
+          return;
+        }
+        setState(() => _bytes = bytes);
+      } catch (_) {}
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (widget.url.isEmpty) {
+      return widget.placeholder;
+    }
+    final bytes = _bytes;
+    final image = bytes == null
+        ? widget.placeholder
+        : Image.memory(
+            bytes,
+            width: widget.side,
+            height: widget.side,
+            fit: BoxFit.cover,
+            cacheWidth: (widget.side * MediaQuery.devicePixelRatioOf(context))
+                .round(),
+            gaplessPlayback: true,
+            errorBuilder: (_, _, _) => widget.placeholder,
+          );
+    final content = ClipOval(child: image);
+    final border = widget.border;
+    if (border == null) {
+      return content;
+    }
+    return Container(
+      width: widget.side,
+      height: widget.side,
+      decoration: BoxDecoration(shape: BoxShape.circle, border: border),
+      child: content,
     );
   }
 }

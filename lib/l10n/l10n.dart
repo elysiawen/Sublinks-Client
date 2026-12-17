@@ -9807,6 +9807,18 @@ abstract class AppLocalizations {
   /// **'Signed out'**
   String get subLinksSignedOut;
 
+  /// No description provided for @subLinksSigningOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Signing out'**
+  String get subLinksSigningOut;
+
+  /// No description provided for @subLinksSyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Syncing'**
+  String get subLinksSyncing;
+
   /// No description provided for @subLinksSessionExpired.
   ///
   /// In en, this message translates to:

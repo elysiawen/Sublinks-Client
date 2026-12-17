@@ -233,6 +233,7 @@ class SubLinksAction {
       await api.logout(account.refreshToken);
     }
     await _auth.forget();
+    await clearAvatarCache();
     final profiles = [
       for (final profile in ref.read(profilesProvider))
         if (profile.type == ProfileType.url) profile,

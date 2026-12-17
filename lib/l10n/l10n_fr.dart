@@ -5658,6 +5658,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get subLinksSignedOut => 'Déconnecté';
 
   @override
+  String get subLinksSigningOut => 'Déconnexion…';
+
+  @override
+  String get subLinksSyncing => 'Synchronisation…';
+
+  @override
   String get subLinksSessionExpired =>
       'Session expirée, veuillez vous reconnecter';
 

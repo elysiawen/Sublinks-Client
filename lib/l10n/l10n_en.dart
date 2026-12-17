@@ -5592,6 +5592,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get subLinksSignedOut => 'Signed out';
 
   @override
+  String get subLinksSigningOut => 'Signing out';
+
+  @override
+  String get subLinksSyncing => 'Syncing';
+
+  @override
   String get subLinksSessionExpired => 'Session expired, please sign in again';
 
   @override

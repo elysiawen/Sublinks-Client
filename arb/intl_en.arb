@@ -1877,6 +1877,8 @@
   "subLinksScanLoginLocationFailed": "Failed to load location",
   "subLinksSignInSuccess": "Signed in",
   "subLinksSignedOut": "Signed out",
+  "subLinksSigningOut": "Signing out",
+  "subLinksSyncing": "Syncing",
   "subLinksSessionExpired": "Session expired, please sign in again",
   "subLinksSyncSuccess": "Subscriptions synced",
   "subLinksSyncFailed": "Sync failed: {error}",

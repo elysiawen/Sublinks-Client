@@ -1672,6 +1672,8 @@
   "subLinksScanLoginLocationFailed": "Не удалось получить местоположение",
   "subLinksSignInSuccess": "Вход выполнен",
   "subLinksSignedOut": "Вы вышли из системы",
+  "subLinksSigningOut": "Выход…",
+  "subLinksSyncing": "Синхронизация…",
   "subLinksSessionExpired": "Сеанс истёк, войдите снова",
   "subLinksSyncSuccess": "Подписки синхронизированы",
   "subLinksSyncFailed": "Ошибка синхронизации: {error}",

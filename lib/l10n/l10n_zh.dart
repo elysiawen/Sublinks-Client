@@ -5297,6 +5297,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get subLinksSignedOut => '已退出登录';
 
   @override
+  String get subLinksSigningOut => '退出中';
+
+  @override
+  String get subLinksSyncing => '同步中';
+
+  @override
   String get subLinksSessionExpired => '登录已过期，请重新登录';
 
   @override

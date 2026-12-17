@@ -5654,6 +5654,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get subLinksSignedOut => 'Sesión cerrada';
 
   @override
+  String get subLinksSigningOut => 'Cerrando sesión…';
+
+  @override
+  String get subLinksSyncing => 'Sincronizando…';
+
+  @override
   String get subLinksSessionExpired =>
       'La sesión ha caducado, inicia sesión de nuevo';
 

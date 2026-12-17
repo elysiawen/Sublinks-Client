@@ -5347,6 +5347,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get subLinksSignedOut => 'ログアウトしました';
 
   @override
+  String get subLinksSigningOut => 'ログアウト中';
+
+  @override
+  String get subLinksSyncing => '同期中';
+
+  @override
   String get subLinksSessionExpired => 'ログインの有効期限が切れました。再度ログインしてください';
 
   @override

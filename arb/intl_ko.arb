@@ -1672,6 +1672,8 @@
   "subLinksScanLoginLocationFailed": "위치를 가져오지 못했습니다",
   "subLinksSignInSuccess": "로그인되었습니다",
   "subLinksSignedOut": "로그아웃되었습니다",
+  "subLinksSigningOut": "로그아웃 중",
+  "subLinksSyncing": "동기화 중",
   "subLinksSessionExpired": "로그인이 만료되었습니다. 다시 로그인하세요",
   "subLinksSyncSuccess": "구독이 동기화되었습니다",
   "subLinksSyncFailed": "동기화 실패: {error}",

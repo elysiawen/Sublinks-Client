@@ -1672,6 +1672,8 @@
   "subLinksScanLoginLocationFailed": "获取位置失败",
   "subLinksSignInSuccess": "登录成功",
   "subLinksSignedOut": "已退出登录",
+  "subLinksSigningOut": "退出中",
+  "subLinksSyncing": "同步中",
   "subLinksSessionExpired": "登录已过期，请重新登录",
   "subLinksSyncSuccess": "订阅已同步",
   "subLinksSyncFailed": "同步失败: {error}",

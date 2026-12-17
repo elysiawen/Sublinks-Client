@@ -1672,6 +1672,8 @@
   "subLinksScanLoginLocationFailed": "場所の取得に失敗しました",
   "subLinksSignInSuccess": "ログインしました",
   "subLinksSignedOut": "ログアウトしました",
+  "subLinksSigningOut": "ログアウト中",
+  "subLinksSyncing": "同期中",
   "subLinksSessionExpired": "ログインの有効期限が切れました。再度ログインしてください",
   "subLinksSyncSuccess": "サブスクリプションを同期しました",
   "subLinksSyncFailed": "同期に失敗しました: {error}",

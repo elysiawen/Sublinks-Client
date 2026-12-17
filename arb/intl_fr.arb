@@ -1672,6 +1672,8 @@
   "subLinksScanLoginLocationFailed": "Impossible de charger la localisation",
   "subLinksSignInSuccess": "Connecté",
   "subLinksSignedOut": "Déconnecté",
+  "subLinksSigningOut": "Déconnexion…",
+  "subLinksSyncing": "Synchronisation…",
   "subLinksSessionExpired": "Session expirée, veuillez vous reconnecter",
   "subLinksSyncSuccess": "Abonnements synchronisés",
   "subLinksSyncFailed": "Échec de la synchronisation : {error}",

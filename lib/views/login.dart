@@ -449,98 +449,107 @@ class _LoginViewState extends ConsumerState<LoginView> {
   @override
   Widget build(BuildContext context) {
     final provision = ref.watch(subLinksProvisionProvider);
+    final keyboardInset = MediaQuery.viewInsetsOf(context).bottom;
     return Surface(
       color: SurfaceLevel.page.colorOf(context.colorScheme),
-      child: SafeArea(
-        child: ScrollConfiguration(
-          behavior: ScrollConfiguration.of(context).copyWith(scrollbars: false),
-          child: CustomScrollView(
-            physics: const ClampingScrollPhysics(),
-            slivers: [
-              SliverFillRemaining(
-                hasScrollBody: false,
-                child: Padding(
-                  padding: EdgeInsets.only(
-                    left: 24,
-                    right: 24,
-                    top: context.contentTopPadding + 24,
-                    bottom: 32 + context.bottomInset,
-                  ),
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 360),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
-                          Center(
-                            child: Image.asset(
-                              'assets/images/icon.png',
-                              width: 72,
-                              height: 72,
+      child: AnimatedPadding(
+        duration: const Duration(milliseconds: 150),
+        curve: Curves.easeOut,
+        padding: EdgeInsets.only(bottom: keyboardInset),
+        child: SafeArea(
+          child: ScrollConfiguration(
+            behavior: ScrollConfiguration.of(
+              context,
+            ).copyWith(scrollbars: false),
+            child: CustomScrollView(
+              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+              physics: const ClampingScrollPhysics(),
+              slivers: [
+                SliverFillRemaining(
+                  hasScrollBody: false,
+                  child: Padding(
+                    padding: EdgeInsets.only(
+                      left: 24,
+                      right: 24,
+                      top: context.contentTopPadding + 24,
+                      bottom: 32 + context.bottomInset,
+                    ),
+                    child: Align(
+                      alignment: const Alignment(0, -0.12),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 360),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Center(
+                              child: Image.asset(
+                                'assets/images/icon.png',
+                                width: 72,
+                                height: 72,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 16),
-                          Text(
-                            appName,
-                            textAlign: TextAlign.center,
-                            style: AppTextStyle.title2.of(
-                              context,
-                              emphasized: true,
+                            const SizedBox(height: 16),
+                            Text(
+                              appName,
+                              textAlign: TextAlign.center,
+                              style: AppTextStyle.title2.of(
+                                context,
+                                emphasized: true,
+                              ),
                             ),
-                          ),
-                          if (provision.active) ...[
-                            const SizedBox(height: 24),
-                            _ProvisionProgress(state: provision),
-                          ] else ...[
-                            const SizedBox(height: 20),
-                            Container(
-                              padding: const EdgeInsets.all(4),
-                              decoration: ShapeDecoration(
-                                color: context.colorScheme.onSurface.withValues(
-                                  alpha: 0.06,
+                            if (provision.active) ...[
+                              const SizedBox(height: 24),
+                              _ProvisionProgress(state: provision),
+                            ] else ...[
+                              const SizedBox(height: 20),
+                              Container(
+                                padding: const EdgeInsets.all(4),
+                                decoration: ShapeDecoration(
+                                  color: context.colorScheme.onSurface
+                                      .withValues(alpha: 0.06),
+                                  shape: AppShape.md,
                                 ),
-                                shape: AppShape.md,
-                              ),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: _LoginModeTab(
-                                      selected: _mode == _LoginMode.browser,
-                                      glyph: AppGlyphs.openExternal,
-                                      label: context
-                                          .appLocalizations
-                                          .subLinksBrowserLoginTab,
-                                      onPressed: () =>
-                                          _selectMode(_LoginMode.browser),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: _LoginModeTab(
+                                        selected: _mode == _LoginMode.browser,
+                                        glyph: AppGlyphs.openExternal,
+                                        label: context
+                                            .appLocalizations
+                                            .subLinksBrowserLoginTab,
+                                        onPressed: () =>
+                                            _selectMode(_LoginMode.browser),
+                                      ),
                                     ),
-                                  ),
-                                  Expanded(
-                                    child: _LoginModeTab(
-                                      selected: _mode == _LoginMode.password,
-                                      glyph: AppGlyphs.key,
-                                      label: context
-                                          .appLocalizations
-                                          .subLinksPasswordLoginTab,
-                                      onPressed: () =>
-                                          _selectMode(_LoginMode.password),
+                                    Expanded(
+                                      child: _LoginModeTab(
+                                        selected: _mode == _LoginMode.password,
+                                        glyph: AppGlyphs.key,
+                                        label: context
+                                            .appLocalizations
+                                            .subLinksPasswordLoginTab,
+                                        onPressed: () =>
+                                            _selectMode(_LoginMode.password),
+                                      ),
                                     ),
-                                  ),
-                                ],
+                                  ],
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 24),
-                            _mode == _LoginMode.browser
-                                ? _buildDeviceForm(context)
-                                : _buildPasswordForm(context),
+                              const SizedBox(height: 24),
+                              _mode == _LoginMode.browser
+                                  ? _buildDeviceForm(context)
+                                  : _buildPasswordForm(context),
+                            ],
                           ],
-                        ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

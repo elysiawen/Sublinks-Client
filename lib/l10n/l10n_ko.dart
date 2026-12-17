@@ -5433,6 +5433,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get subLinksSignedOut => '로그아웃되었습니다';
 
   @override
+  String get subLinksSigningOut => '로그아웃 중';
+
+  @override
+  String get subLinksSyncing => '동기화 중';
+
+  @override
   String get subLinksSessionExpired => '로그인이 만료되었습니다. 다시 로그인하세요';
 
   @override

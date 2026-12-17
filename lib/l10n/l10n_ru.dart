@@ -5596,6 +5596,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get subLinksSignedOut => 'Вы вышли из системы';
 
   @override
+  String get subLinksSigningOut => 'Выход…';
+
+  @override
+  String get subLinksSyncing => 'Синхронизация…';
+
+  @override
   String get subLinksSessionExpired => 'Сеанс истёк, войдите снова';
 
   @override

@@ -157,48 +157,38 @@ dart run tool/generate_app_icons.dart     # app icons, the running gradient, the
 dart run tool/generate_status_icons.dart  # tray icons only, after editing status_1, status_3 or status_4
 ```
 
-`app.svg` is the app icon: `#base` is the plate, an Apple continuous-corner square whose 234 units map to the
-824 px plate of the macOS template; `#plate-fill` is its color over the whole square; `#art` is the glyph with its
-shadows, scaled by the `#mask` factor so it stands 596/824 of the plate; `#body` is the glyph's own colors, `#face`
-across the glyph and each shape's own light-to-dark gradient (`#relief1`–`#relief3`), the part of `#art` that needs
-no plate under it. `generate_app_icons.dart` renders every app icon from those layers.
+`app.svg` is the SubLinks app icon: `#art` embeds the 512 px transparent illustration from
+`assets/images/icon.png` on a 240 unit canvas, and `#plate-fill` is the white plate behind it on macOS and the site
+touch icon. `glyph.svg` and `status_1`–`status_4.svg` are the paper-plane logo on the same 240 unit canvas, with one
+solid fill per serve state. `generate_app_icons.dart` renders every app icon from those layers.
 
 | Output | Layout |
 | --- | --- |
-| `assets/images/icon.png`, `assets/images/icon.ico`, `windows/runner/resources/app_icon.ico` | `#body` alone on a clear canvas, 98.2% of its height: Windows and Linux icons carry no plate |
-| macOS `Runner/AppIcon.icon` | `#plate-fill` and `#art` as two full-bleed layers with glass, specular and shadow off; the dark icon style swaps the plate for `#plate-fill` recolored and dimmed by `_darkPlateColors` and the art for `#art` with the shadow and lights of `_darkArtLights` |
-| `site/icon.png`, the site's apple-touch icon | the same two layers flattened at 180 px: iOS rounds the corners and fills nothing in, so the image is opaque and square |
-| Android adaptive layers | `ic_launcher_plate` full bleed as a vector drawable of the `#plate-fill` gradients, `ic_launcher_art` inset to center a 45.69 dp tall glyph inside the 66 dp safe circle on a 108 dp canvas |
-| Android monochrome layer | the glyph paths at the same 45.69 dp height |
-| Android TV foreground and TV launcher rasters | full bleed, glyph 70.12 of 108 dp |
-| Play Store image | full bleed, glyph 336 of 512 px |
-| Pre-O `ic_launcher` and `ic_launcher_round` | Android Studio's legacy frames: square 152 of 192 px, round 176, both with a 2 px shadow, showing the adaptive icon's visible 72 dp |
-| TV `ic_banner` | glyph 96 px tall at (73.5, 89.5); the wordmark right of x = 140 is kept from the committed file |
+| `assets/images/icon.png`, `assets/images/icon.ico`, `windows/runner/resources/app_icon.ico` | `#art` alone on a clear canvas: Windows and Linux icons carry no plate |
+| macOS `Runner/AppIcon.icon` | `#art` and `#plate-fill` as two 1024 px layers with glass, specular and shadow off |
+| `site/icon.png`, the site's apple-touch icon | the two layers flattened at 180 px: iOS rounds the corners and fills nothing in, so the image is opaque and square |
+| Android adaptive layers | `ic_launcher_plate` is a transparent vector, `ic_launcher_art` centers the art at 50.5% of the 108 dp canvas, and `ic_launcher_art_tv` at 66.8% for full-bleed TV |
+| Android monochrome layer | the paper-plane paths of `glyph.svg` |
+| Play Store image | full bleed at 512 px |
+| Pre-O `ic_launcher` and `ic_launcher_round` | the full art at 48 dp per density, no frame |
+| TV launcher rasters | the full art at 80 dp per density |
 
-macOS shapes, lights and shadows the plate itself, differently on each release, so `AppIcon.icon` carries no frame
-either; `actool` renders the bitmaps for systems before macOS 26 from the same layers, which needs Xcode 26 or later.
-Launchers on Android 8 and later shape and shadow the adaptive layers themselves, so the layers carry no frame.
-The splash screen draws `ic_launcher_foreground` on `ic_launcher_background`, the middle stop of `#basecolor`, which
-the script writes to `values/ic_launcher_background.xml`.
+`ic_banner.png` is hand-set (artwork over the "SubLinks Client" wordmark) and is not touched by the generator.
+The splash screen draws `ic_launcher_foreground` on `ic_launcher_background` (`#FFFFFF`), which the script writes to
+`values/ic_launcher_background.xml`.
 
-The running state uses the app icon's colors: the script copies `#face` from `app.svg` as `fill`, with its geometry
-mapped from the scaled glyph back to the lattice, into `status_2.svg` and `glyph.svg`, so the running tray icon
-matches the Windows and Linux app icon beside it; the Android `ic_service.xml` takes `#face` too. Edit the running
-gradient in `app.svg` only. Every tray icon carries the same two hand-set lights, `#sheen` and `#pearl`, tinted to its
-hue; `status_1` (stopped) and `status_3` (TUN) keep their own hand-set fills, and TUN is violet so it never reads as
-the running coral.
+The running state uses the app icon's blue: `status_2.svg` (running) and the running tray icons keep `#3B7EE9`;
+`status_1` (stopped) is grey, `status_3` (TUN) cyan and `status_4` (error) orange.
 
 `generate_status_icons.dart` writes the tray PNGs with Flutter `2.0x/`–`4.0x/` resolution variants to
-`assets/images/tray/unix/` and multi-size tray `.ico` files to `assets/images/tray/windows/`. `status_1`–`status_3` are the logo glyph alone and tell stopped, running and TUN
-apart only by color, so they carry no rings or shadow. macOS draws its menu bar icon as a template by default,
-where color is lost: `status_1` renders the bare logo from `assets_source/images/icon/glyph.svg` and `status_4`
-reuses `status_4.svg`, both recolored to black into `assets/images/tray/macos/`, without the `lights` group, whose
-layers would thicken a black edge; the sources keep their colors.
-With the tray menu's monochrome icon turned off, macOS loads the color PNGs from `assets/images/tray/unix/`.
-`glyph.svg` is also the geometry of the Android notification drawables
-`android/service/src/main/res/drawable/ic.xml` and `ic_service.xml`; change them together. `pubspec.yaml` declares the three tray directories with `platforms:` so each
-build only bundles the formats its tray loads; a new status icon needs a source SVG and an entry in the
-script's `statusIconNames`, nothing in `pubspec.yaml`.
+`assets/images/tray/unix/` and multi-size tray `.ico` files to `assets/images/tray/windows/`. macOS draws its menu
+bar icon as a template by default, where color is lost: `status_1` renders the bare logo from
+`assets_source/images/icon/glyph.svg` and `status_4` reuses `status_4.svg`, both recolored to black into
+`assets/images/tray/macos/`; the sources keep their colors. With the tray menu's monochrome icon turned off, macOS
+loads the color PNGs from `assets/images/tray/unix/`. `glyph.svg` is also the geometry of
+`android/service/src/main/res/drawable/ic.xml`; change them together. `pubspec.yaml` declares the three tray
+directories with `platforms:` so each build only bundles the formats its tray loads; a new status icon needs a
+source SVG and an entry in the script's `statusIconNames`, nothing in `pubspec.yaml`.
 
 ## Testing
 

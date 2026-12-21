@@ -89,6 +89,11 @@ String _bannerColorLabel(String value) {
   return value;
 }
 
+String _bannerColorHex(Color color) {
+  final hex = color.toARGB32().toRadixString(16).padLeft(8, '0');
+  return '#${hex.substring(2).toUpperCase()}';
+}
+
 Future<void> showSubLinksAccountSheet(BuildContext context) {
   return showNestedSheet<void>(
     context,
@@ -1052,36 +1057,10 @@ class _SubLinksBannerColorItem extends ConsumerWidget {
   ) async {
     var next = option;
     if (option == _bannerColorCustom) {
-      final l10n = context.appLocalizations;
       final current = ref.read(appSettingProvider).welcomeBannerColor.trim();
-      final initial =
-          _parseBannerGradient(current) == null &&
-              _parseBannerColor(current) != null
-          ? current
-          : '#42A5F5';
       final custom = await showFloatingDialog<String>(
         context: Navigator.of(context, rootNavigator: true).context,
-        child: Builder(
-          builder: (dialogContext) => InputDialog(
-            title: dialogContext.appLocalizations.subLinksBannerBackgroundColor,
-            value: initial,
-            hintText: l10n.subLinksBannerColorHint,
-            validator: (value) {
-              final text = value?.trim() ?? '';
-              if (text.isEmpty) {
-                return dialogContext.appLocalizations.emptyTip(
-                  dialogContext.appLocalizations.subLinksBannerBackgroundColor,
-                );
-              }
-              final valid =
-                  _parseBannerGradient(text) != null ||
-                  _parseBannerColor(text) != null;
-              return valid
-                  ? null
-                  : dialogContext.appLocalizations.subLinksBannerColorInvalid;
-            },
-          ),
-        ),
+        child: _SubLinksBannerColorDialog(initialValue: current),
       );
       if (custom == null || !context.mounted) {
         return;
@@ -1110,9 +1089,136 @@ class _SubLinksBannerColorItem extends ConsumerWidget {
       options: [..._bannerColorPresets, _bannerColorCustom],
       value: selected,
       textBuilder: (option) => option == _bannerColorCustom
-          ? l10n.subLinksBannerColorCustom
+          ? l10n.customColor
           : _bannerColorLabel(option),
       onChanged: (option) => unawaited(_select(context, ref, option)),
+    );
+  }
+}
+
+class _SubLinksBannerColorDialog extends StatefulWidget {
+  const _SubLinksBannerColorDialog({required this.initialValue});
+
+  final String initialValue;
+
+  @override
+  State<_SubLinksBannerColorDialog> createState() =>
+      _SubLinksBannerColorDialogState();
+}
+
+class _SubLinksBannerColorDialogState
+    extends State<_SubLinksBannerColorDialog> {
+  late final TextEditingController _textController;
+  late final ValueNotifier<Color> _controller;
+  var _fromText = false;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    final value = widget.initialValue.trim();
+    final gradient = _parseBannerGradient(value);
+    final solid = _parseBannerColor(value);
+    final initialColor = gradient?.first ?? solid ?? const Color(0xFF42A5F5);
+    _controller = ValueNotifier(initialColor);
+    _textController = TextEditingController(
+      text: gradient != null || solid != null
+          ? value
+          : _bannerColorHex(initialColor),
+    );
+    _controller.addListener(_onColorChanged);
+  }
+
+  @override
+  void dispose() {
+    _controller.removeListener(_onColorChanged);
+    _controller.dispose();
+    _textController.dispose();
+    super.dispose();
+  }
+
+  void _onColorChanged() {
+    if (_fromText) {
+      return;
+    }
+    final hex = _bannerColorHex(_controller.value);
+    if (_textController.text.trim().toLowerCase() == hex.toLowerCase()) {
+      return;
+    }
+    _textController.value = TextEditingValue(
+      text: hex,
+      selection: TextSelection.collapsed(offset: hex.length),
+    );
+    if (_error != null) {
+      setState(() => _error = null);
+    }
+  }
+
+  void _onTextChanged(String text) {
+    final value = text.trim();
+    final valid =
+        value.isEmpty ||
+        _parseBannerGradient(value) != null ||
+        _parseBannerColor(value) != null;
+    if (_error != null && valid) {
+      setState(() => _error = null);
+    }
+    if (_parseBannerGradient(value) != null) {
+      return;
+    }
+    final color = _parseBannerColor(value);
+    if (color != null && color != _controller.value) {
+      _fromText = true;
+      _controller.value = color;
+      _fromText = false;
+    }
+  }
+
+  void _confirm() {
+    final text = _textController.text.trim();
+    if (text.isNotEmpty &&
+        _parseBannerGradient(text) == null &&
+        _parseBannerColor(text) == null) {
+      setState(
+        () => _error = context.appLocalizations.subLinksBannerColorInvalid,
+      );
+      return;
+    }
+    Navigator.of(
+      context,
+    ).pop(text.isEmpty ? _bannerColorHex(_controller.value) : text);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.appLocalizations;
+    return AlertDialog(
+      title: l10n.customColor,
+      hasFields: true,
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(context).pop(),
+          child: Text(l10n.cancel),
+        ),
+        TextButton(onPressed: _confirm, child: Text(l10n.confirm)),
+      ],
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Palette(controller: _controller),
+          const SizedBox(height: 16),
+          TextField(
+            controller: _textController,
+            onChanged: _onTextChanged,
+            onSubmitted: (_) => _confirm(),
+            decoration: InputDecoration(
+              hintText: l10n.subLinksBannerColorHint,
+              errorText: _error,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -240,7 +240,7 @@ class _SubLinksQrConfirmPageState
           },
           icon: confirming
               ? ActivityIndicator(size: 18, color: colorScheme.onPrimary)
-              : const GlyphIcon(AppGlyphs.check, size: 18),
+              : const GlyphIcon(AppGlyphs.check, size: 18, fill: 1),
           label: Text(
             confirming
                 ? l10n.subLinksScanLoginLoading

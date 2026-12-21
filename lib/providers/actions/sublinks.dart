@@ -186,6 +186,7 @@ class SubLinksAction {
         final created = Profile.normal(label: name, url: subscription.url);
         profilesAction.putProfile(created);
         added.add(created);
+        existing[subscription.url] = created;
         continue;
       }
       if (name.isNotEmpty && profile.label != name) {
@@ -220,6 +221,11 @@ class SubLinksAction {
             message: userFacingErrorMessage(error, currentAppLocalizations),
           ),
         );
+        if (added.contains(profile)) {
+          try {
+            await profilesAction.deleteProfile(profile.id);
+          } catch (_) {}
+        }
       }
     }
     dialogs.showFailures(failures);

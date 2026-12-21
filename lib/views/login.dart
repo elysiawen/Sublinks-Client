@@ -368,7 +368,7 @@ class _LoginViewState extends ConsumerState<LoginView> {
         children: [
           FilledButton.icon(
             onPressed: _signInWithBrowser,
-            icon: const GlyphIcon(AppGlyphs.openExternal, size: 18),
+            icon: const GlyphIcon(AppGlyphs.openExternal, size: 18, fill: 1),
             label: Text(appLocalizations.subLinksBrowserLoginTab),
           ),
         ],

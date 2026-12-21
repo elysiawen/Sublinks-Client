@@ -717,19 +717,22 @@ class _SubLinksWelcomeBannerState extends ConsumerState<SubLinksWelcomeBanner> {
                                   _greeting(l10n, name),
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    color: const Color(0xFFFFFFFF),
-                                    fontSize: compact ? 24 : 32,
-                                    fontWeight: FontWeight.w800,
-                                    height: 1.2,
-                                    shadows: const [
-                                      Shadow(
-                                        color: Color(0x80000000),
-                                        blurRadius: 4,
-                                        offset: Offset(0, 2),
+                                  style:
+                                      AppTextStyle.custom(
+                                        context,
+                                        size: compact ? 24 : 32,
+                                        leading: (compact ? 24 : 32) * 1.2,
+                                        weight: FontWeight.w800,
+                                      ).copyWith(
+                                        color: const Color(0xFFFFFFFF),
+                                        shadows: const [
+                                          Shadow(
+                                            color: Color(0x80000000),
+                                            blurRadius: 4,
+                                            offset: Offset(0, 2),
+                                          ),
+                                        ],
                                       ),
-                                    ],
-                                  ),
                                 ),
                               if (showGreeting && showHitokoto)
                                 const SizedBox(height: 8),
@@ -738,20 +741,23 @@ class _SubLinksWelcomeBannerState extends ConsumerState<SubLinksWelcomeBanner> {
                                   hitokoto,
                                   maxLines: 2,
                                   overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(
-                                    color: const Color(0xE6FFFFFF),
-                                    fontSize: compact ? 14 : 16,
-                                    fontWeight: FontWeight.w500,
-                                    fontStyle: FontStyle.italic,
-                                    height: 1.35,
-                                    shadows: const [
-                                      Shadow(
-                                        color: Color(0x80000000),
-                                        blurRadius: 2,
-                                        offset: Offset(0, 1),
+                                  style:
+                                      AppTextStyle.custom(
+                                        context,
+                                        size: compact ? 14 : 16,
+                                        leading: (compact ? 14 : 16) * 1.35,
+                                        weight: FontWeight.w500,
+                                      ).copyWith(
+                                        color: const Color(0xE6FFFFFF),
+                                        fontStyle: FontStyle.italic,
+                                        shadows: const [
+                                          Shadow(
+                                            color: Color(0x80000000),
+                                            blurRadius: 2,
+                                            offset: Offset(0, 1),
+                                          ),
+                                        ],
                                       ),
-                                    ],
-                                  ),
                                 ),
                             ],
                           ),
@@ -1387,7 +1393,7 @@ class _CachedAvatarState extends State<_CachedAvatar> {
         }
         setState(() => _bytes = bytes);
       } catch (_) {}
-    });
+    }, onError: (_) {});
   }
 
   @override

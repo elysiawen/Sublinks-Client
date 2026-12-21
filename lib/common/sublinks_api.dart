@@ -421,19 +421,26 @@ class SubLinksApi {
     );
   }
 
-  /// A null result means the refresh token is no longer good.
+  /// A null result means the refresh token is no longer good. Network or
+  /// server failures throw so a temporary outage keeps the saved session.
   Future<String?> refresh(String refreshToken) async {
-    try {
-      final result = await _send(
-        'POST',
-        '/api/client/auth/refresh',
-        body: {'refreshToken': refreshToken},
-      );
-      if (result.status < 200 || result.status >= 300) return null;
-      return _tokenOf(_asMap(result.data));
-    } on SubLinksException {
+    final result = await _send(
+      'POST',
+      '/api/client/auth/refresh',
+      body: {'refreshToken': refreshToken},
+    );
+    if (result.status == HttpStatus.badRequest ||
+        result.status == HttpStatus.unauthorized ||
+        result.status == HttpStatus.forbidden) {
       return null;
     }
+    if (result.status < 200 || result.status >= 300) {
+      throw SubLinksException(
+        _messageOf(_asMap(result.data), result.status),
+        statusCode: result.status,
+      );
+    }
+    return _tokenOf(_asMap(result.data));
   }
 
   Future<Map<String, Object?>?> fetchUser(String token) async {

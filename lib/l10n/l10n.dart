@@ -9447,12 +9447,6 @@ abstract class AppLocalizations {
   /// **'Valid until {date}'**
   String subLinksValidUntil(Object date);
 
-  /// No description provided for @updateBarTip.
-  ///
-  /// In en, this message translates to:
-  /// **'Version {version} downloaded, tap to install'**
-  String updateBarTip(Object version);
-
   /// No description provided for @subLinksGreetingEarlyMorning.
   ///
   /// In en, this message translates to:

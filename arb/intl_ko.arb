@@ -1566,13 +1566,6 @@
       "date": {}
     }
   },
-  "updateBarTip": "버전 {version} 다운로드 완료, 탭하여 설치",
-  "@updateBarTip": {
-    "placeholders": {
-      "version": {}
-    }
-  }
-,
   "subLinksGreetingEarlyMorning": "좋은 새벽입니다, {name}님!",
   "@subLinksGreetingEarlyMorning": {
     "placeholders": {

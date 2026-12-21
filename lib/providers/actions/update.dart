@@ -18,6 +18,9 @@ class UpdateAction extends _$UpdateAction {
     if (!updateEnabled) {
       return Future.value(UpdateCheckOutcome.settled);
     }
+    if (!user && !ref.read(subLinksAuthProvider).signedIn) {
+      return Future.value(UpdateCheckOutcome.settled);
+    }
     switch (_state) {
       case UpdateChecking(user: final asked):
         if (user && !asked) {

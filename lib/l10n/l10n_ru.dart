@@ -5391,11 +5391,6 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String updateBarTip(Object version) {
-    return 'Версия $version загружена, нажмите для установки';
-  }
-
-  @override
   String subLinksGreetingEarlyMorning(Object name) {
     return 'Доброе раннее утро, $name!';
   }

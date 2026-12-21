@@ -5098,11 +5098,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String updateBarTip(Object version) {
-    return '版本 $version 已下载，点击安装';
-  }
-
-  @override
   String subLinksGreetingEarlyMorning(Object name) {
     return '凌晨好，$name!';
   }

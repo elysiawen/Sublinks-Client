@@ -1566,13 +1566,6 @@
       "date": {}
     }
   },
-  "updateBarTip": "バージョン {version} をダウンロードしました。タップしてインストール",
-  "@updateBarTip": {
-    "placeholders": {
-      "version": {}
-    }
-  }
-,
   "subLinksGreetingEarlyMorning": "おはようございます、{name}！",
   "@subLinksGreetingEarlyMorning": {
     "placeholders": {

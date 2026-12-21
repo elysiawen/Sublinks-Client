@@ -5147,11 +5147,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String updateBarTip(Object version) {
-    return 'バージョン $version をダウンロードしました。タップしてインストール';
-  }
-
-  @override
   String subLinksGreetingEarlyMorning(Object name) {
     return 'おはようございます、$name！';
   }

@@ -1566,13 +1566,6 @@
       "date": {}
     }
   },
-  "updateBarTip": "Версия {version} загружена, нажмите для установки",
-  "@updateBarTip": {
-    "placeholders": {
-      "version": {}
-    }
-  }
-,
   "subLinksGreetingEarlyMorning": "Доброе раннее утро, {name}!",
   "@subLinksGreetingEarlyMorning": {
     "placeholders": {

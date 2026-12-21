@@ -5233,11 +5233,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String updateBarTip(Object version) {
-    return '버전 $version 다운로드 완료, 탭하여 설치';
-  }
-
-  @override
   String subLinksGreetingEarlyMorning(Object name) {
     return '좋은 새벽입니다, $name님!';
   }

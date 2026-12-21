@@ -5388,11 +5388,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String updateBarTip(Object version) {
-    return 'Version $version downloaded, tap to install';
-  }
-
-  @override
   String subLinksGreetingEarlyMorning(Object name) {
     return 'Good early morning, $name!';
   }

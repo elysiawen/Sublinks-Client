@@ -1566,13 +1566,6 @@
       "date": {}
     }
   },
-  "updateBarTip": "Versión {version} descargada, toca para instalar",
-  "@updateBarTip": {
-    "placeholders": {
-      "version": {}
-    }
-  }
-,
   "subLinksGreetingEarlyMorning": "Buenos días temprano, {name}!",
   "@subLinksGreetingEarlyMorning": {
     "placeholders": {

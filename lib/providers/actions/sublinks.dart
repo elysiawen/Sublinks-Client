@@ -115,6 +115,7 @@ class SubLinksAction {
     } finally {
       provision.finish();
     }
+    unawaited(ref.read(updateActionProvider.notifier).checkUpdate());
   }
 
   Future<void> refreshUser() async {

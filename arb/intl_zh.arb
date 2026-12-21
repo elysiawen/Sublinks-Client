@@ -1566,13 +1566,6 @@
       "date": {}
     }
   },
-  "updateBarTip": "版本 {version} 已下载，点击安装",
-  "@updateBarTip": {
-    "placeholders": {
-      "version": {}
-    }
-  }
-,
   "subLinksGreetingEarlyMorning": "凌晨好，{name}!",
   "@subLinksGreetingEarlyMorning": {
     "placeholders": {

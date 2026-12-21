@@ -1771,13 +1771,6 @@
       "date": {}
     }
   },
-  "updateBarTip": "Version {version} downloaded, tap to install",
-  "@updateBarTip": {
-    "placeholders": {
-      "version": {}
-    }
-  }
-,
   "subLinksGreetingEarlyMorning": "Good early morning, {name}!",
   "@subLinksGreetingEarlyMorning": {
     "placeholders": {

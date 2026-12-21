@@ -16,7 +16,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:rust_api/rust_api.dart' show NetworkState;
+import 'package:native/native.dart' show NetworkState;
 
 import 'views/login.dart';
 
@@ -76,7 +76,7 @@ class ApplicationState extends ConsumerState<Application> {
         exit(0);
       }
       _autoUpdateProfilesTask();
-      if (!safeModeBuild) {
+      if (!developerBuild) {
         unawaited(app?.initShortcuts());
       }
     });
@@ -97,19 +97,19 @@ class ApplicationState extends ConsumerState<Application> {
       'connectivityChanged wifi: ${state.wifi} vpn: ${state.vpn}',
     );
     unawaited(ref.read(systemActionProvider.notifier).updateLocalIp());
-    final hasVpn = state.vpn;
-    if (_preHasVpn == hasVpn) {
+    if (_preHasVpn == state.vpn) {
       ref.read(routeTrackerProvider.notifier).bumpHostEpoch();
-      // Android's NetworkObserver tells the Core about a new network itself.
-      if (system.isDesktop) {
-        debouncer.call(
-          FunctionTag.networkChange,
-          ref.read(coreActionProvider.notifier).reportNetworkChange,
-          duration: const Duration(milliseconds: 200),
-        );
-      }
     }
-    _preHasVpn = hasVpn;
+    _preHasVpn = state.vpn;
+    // Android's NetworkObserver tells the Core about a new network itself.
+    if (system.isDesktop) {
+      debouncer.call(
+        FunctionTag.networkChange,
+        ref.read(coreActionProvider.notifier).reportNetworkChange,
+        args: [state.uplink],
+        duration: const Duration(milliseconds: 200),
+      );
+    }
   }
 
   @override
@@ -138,7 +138,7 @@ class ApplicationState extends ConsumerState<Application> {
               child: child!,
             );
           },
-          title: appName,
+          title: appTitle(developerBuild: ref.watch(isDeveloperBuildProvider)),
           locale: getLocaleForString(locale),
           supportedLocales: AppLocalizations.supportedLocales,
           themeMode: themeProps.themeMode,

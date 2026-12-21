@@ -45,7 +45,7 @@ final helperProtocolVersion = Platform.isWindows ? '10' : '7';
 const maxTextScale = 1.4;
 const minTextScale = 0.8;
 
-const safeModeBuild = bool.fromEnvironment('SAFE_MODE');
+const developerBuild = bool.fromEnvironment('DEVELOPER');
 
 const disclaimerVersion = 1;
 
@@ -129,6 +129,11 @@ final double kHeaderHeight = getWindowHeaderHeight(
   isMacOS: system.isMacOS,
 );
 const profilesDirectoryName = 'profiles';
+
+/// Under [profilesDirectoryName]: the source FlClash writes for a profile that
+/// has no file of its own, named by the profile's id or [emptySourceName].
+const profileSourcesDirectoryName = 'sources';
+const emptySourceName = 'empty';
 const coreTempDirectoryName = 'temp';
 const providersDirectoryName = 'providers';
 const proxiesProviderDirectoryName = 'proxies';
@@ -144,7 +149,7 @@ const clashConfigKey = 'clash_config';
 const configKey = 'config';
 const systemDnsRecordKey = 'system_dns_record';
 const bootRecordKey = 'boot_record';
-const appliedConfigMd5Key = 'applied_config_md5';
+const sharedStateKey = 'sharedState';
 const hostCredentialKey = 'host_credential';
 const subLinksTokenKey = 'sublinks_token';
 const subLinksRefreshTokenKey = 'sublinks_refresh_token';

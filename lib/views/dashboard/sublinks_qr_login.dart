@@ -276,7 +276,7 @@ class _SubLinksQrConfirmPageState
         body: SafeArea(
           child: SingleChildScrollView(
             padding: context.listInsets.page().copyWith(
-              top: context.sectionsTopPadding,
+              top: context.contentTopPadding,
               bottom: 24 + context.bottomInset,
             ),
             child: Center(

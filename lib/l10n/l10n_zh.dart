@@ -493,18 +493,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get systemProxy => '系统代理';
 
   @override
-  String get safeMode => '安全模式';
-
-  @override
-  String safeModeAppTitle(Object appName) {
-    return '$appName（安全模式）';
-  }
-
-  @override
   String get project => '项目';
-
-  @override
-  String get thisProject => '本项目';
 
   @override
   String get core => '内核';
@@ -1798,9 +1787,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get none => '无';
 
   @override
-  String get advancedConfig => '进阶配置';
-
-  @override
   String get addRule => '添加规则';
 
   @override
@@ -2280,9 +2266,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get customProfile => '自定义';
-
-  @override
-  String get customResources => '自定义';
 
   @override
   String get unknownNetworkError => '未知网络错误';
@@ -4250,11 +4233,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String mitmExitModules(Object modules) {
-    return '来自模块：$modules';
-  }
-
-  @override
   String get mitmModuleRiskTitle => '启用此模块？';
 
   @override
@@ -4762,9 +4740,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get httpConditionTip => '同一字段的条件满足其一即可，不同字段的都要满足。';
 
   @override
-  String get meshNetworks => '组网';
-
-  @override
   String get enableTailscale => '启用 Tailscale';
 
   @override
@@ -5055,6 +5030,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get thisProject => '本项目';
+
+  @override
   String get subLinksSignInDesc => '你的订阅来自 SubLinks 账号。';
 
   @override
@@ -5320,4 +5298,100 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get subLinksBannerLocalImageUpdated => '背景图片已更新';
+
+  @override
+  String get updatingProfiles => '正在更新订阅';
+
+  @override
+  String systemProxyFailed(Object reason) {
+    return '系统代理设置失败：$reason';
+  }
+
+  @override
+  String get developerNoSystemChanges => '不修改系统设置';
+
+  @override
+  String developerAppTitle(Object appName) {
+    return '$appName Developer';
+  }
+
+  @override
+  String get existingExits => '已有出口';
+
+  @override
+  String get testingDelay => '正在测试延迟';
+
+  @override
+  String vpnAddress(Object family) {
+    return '$family 地址（CIDR）';
+  }
+
+  @override
+  String invalidVpnAddress(Object family) {
+    return '请输入有效的 $family 地址和前缀。';
+  }
+
+  @override
+  String get vpnAddressHint => '自定义地址需避开 fake-ip 范围。';
+
+  @override
+  String get vpnAddressSpace4 => '地址和 DNS（+1）须为可用主机地址';
+
+  @override
+  String get vpnAddressSpace6 => 'DNS（+1）超出网段';
+
+  @override
+  String mitmExitProfileNote(Object name) {
+    return '仅对当前配置「$name」生效，切换配置后按各自的设置';
+  }
+
+  @override
+  String mitmModuleReadFailed(Object error) {
+    return '读取失败：$error';
+  }
+
+  @override
+  String get mitmModuleFileMissing => '找不到模块文件';
+
+  @override
+  String get tailnetSuspendedDesc => 'FlClash 挂起结束后，Tailscale 会自动连接。';
+
+  @override
+  String get tailnetInboundPorts => '入站端口';
+
+  @override
+  String get tailnetInboundPortsNote => 'tailnet 设备可经本机 Tailscale 地址访问这些本机端口。';
+
+  @override
+  String get tailnetInboundPortInvalid => '请输入 1 到 65535 的端口，用逗号分隔。';
+
+  @override
+  String get tailnetInboundTcpReserved => 'TCP 端口 1 由 Tailscale 使用。';
+
+  @override
+  String get profileResources => '配置资源';
+
+  @override
+  String get resourcesBasic => '基础';
+
+  @override
+  String get resourcesAdvanced => '进阶';
+
+  @override
+  String get coreGroup => '核心';
+
+  @override
+  String get mitmTrustUnknown => '状态未知';
+
+  @override
+  String get certificate => '证书';
+
+  @override
+  String get mitmNoCertificateTip => '解密 HTTPS 需要 FlClash 在本机生成的根证书。';
+
+  @override
+  String get generate => '生成';
+
+  @override
+  String get mitmTrustNotGenerated => '未生成';
 }

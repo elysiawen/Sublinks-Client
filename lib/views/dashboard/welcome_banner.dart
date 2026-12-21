@@ -833,7 +833,6 @@ class _SubLinksBannerSettingsSheet extends ConsumerWidget {
           spacing: 16,
           children: [
             generateSection(
-              atTop: true,
               items: [
                 ConfigToggleItem(
                   selector: appSettingProvider.select(

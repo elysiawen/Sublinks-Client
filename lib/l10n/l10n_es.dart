@@ -516,18 +516,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get systemProxy => 'Proxy del sistema';
 
   @override
-  String get safeMode => 'Modo seguro';
-
-  @override
-  String safeModeAppTitle(Object appName) {
-    return '$appName (Modo seguro)';
-  }
-
-  @override
   String get project => 'Proyecto';
-
-  @override
-  String get thisProject => 'Este proyecto';
 
   @override
   String get core => 'Núcleo';
@@ -1866,9 +1855,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get none => 'Ninguno';
 
   @override
-  String get advancedConfig => 'Configuración avanzada';
-
-  @override
   String get addRule => 'Añadir regla';
 
   @override
@@ -2418,9 +2404,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get customProfile => 'Personalizado';
-
-  @override
-  String get customResources => 'Personalizado';
 
   @override
   String get unknownNetworkError => 'Error de red desconocido';
@@ -4524,11 +4507,6 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String mitmExitModules(Object modules) {
-    return 'De los módulos: $modules';
-  }
-
-  @override
   String get mitmModuleRiskTitle => '¿Activar este módulo?';
 
   @override
@@ -5082,9 +5060,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Las condiciones de un mismo campo se cumplen con una de ellas; las de campos distintos, todas.';
 
   @override
-  String get meshNetworks => 'Red en malla';
-
-  @override
   String get enableTailscale => 'Activar Tailscale';
 
   @override
@@ -5398,6 +5373,9 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get thisProject => 'Este proyecto';
+
+  @override
   String get subLinksSignInDesc =>
       'Tus suscripciones vienen de tu cuenta de SubLinks.';
 
@@ -5678,4 +5656,104 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get subLinksBannerLocalImageUpdated => 'Imagen de fondo actualizada';
+
+  @override
+  String get updatingProfiles => 'Actualizando perfiles';
+
+  @override
+  String systemProxyFailed(Object reason) {
+    return 'No se pudo configurar el proxy del sistema: $reason';
+  }
+
+  @override
+  String get developerNoSystemChanges => 'No modifica los ajustes del sistema';
+
+  @override
+  String developerAppTitle(Object appName) {
+    return '$appName Developer';
+  }
+
+  @override
+  String get existingExits => 'Salidas existentes';
+
+  @override
+  String get testingDelay => 'Comprobando la latencia';
+
+  @override
+  String vpnAddress(Object family) {
+    return 'CIDR de $family';
+  }
+
+  @override
+  String invalidVpnAddress(Object family) {
+    return 'Introduce una dirección y un prefijo $family válidos.';
+  }
+
+  @override
+  String get vpnAddressHint => 'Elige direcciones fuera del rango fake-ip.';
+
+  @override
+  String get vpnAddressSpace4 => 'IP y DNS (+1) necesitan dos hosts.';
+
+  @override
+  String get vpnAddressSpace6 => 'DNS (+1) fuera de la subred.';
+
+  @override
+  String mitmExitProfileNote(Object name) {
+    return 'Solo se aplica a «$name». Cada perfil tiene su propio ajuste.';
+  }
+
+  @override
+  String mitmModuleReadFailed(Object error) {
+    return 'No se pudo leer: $error';
+  }
+
+  @override
+  String get mitmModuleFileMissing => 'No se encontró el archivo del módulo';
+
+  @override
+  String get tailnetSuspendedDesc =>
+      'Tailscale se conectará automáticamente cuando FlClash deje de estar suspendido.';
+
+  @override
+  String get tailnetInboundPorts => 'Puertos de entrada';
+
+  @override
+  String get tailnetInboundPortsNote =>
+      'Los dispositivos de tu tailnet pueden acceder a estos puertos de este dispositivo a través de su dirección de Tailscale.';
+
+  @override
+  String get tailnetInboundPortInvalid =>
+      'Introduce puertos del 1 al 65535, separados por comas.';
+
+  @override
+  String get tailnetInboundTcpReserved => 'Tailscale usa el puerto TCP 1.';
+
+  @override
+  String get profileResources => 'Recursos de perfil';
+
+  @override
+  String get resourcesBasic => 'Básicos';
+
+  @override
+  String get resourcesAdvanced => 'Avanzados';
+
+  @override
+  String get coreGroup => 'Núcleo';
+
+  @override
+  String get mitmTrustUnknown => 'Estado desconocido';
+
+  @override
+  String get certificate => 'Certificado';
+
+  @override
+  String get mitmNoCertificateTip =>
+      'Descifrar HTTPS requiere un certificado raíz que FlClash genera en este dispositivo.';
+
+  @override
+  String get generate => 'Generar';
+
+  @override
+  String get mitmTrustNotGenerated => 'No generado';
 }

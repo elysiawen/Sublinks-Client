@@ -496,18 +496,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get systemProxy => 'システムプロキシ';
 
   @override
-  String get safeMode => 'セーフモード';
-
-  @override
-  String safeModeAppTitle(Object appName) {
-    return '$appName（セーフモード）';
-  }
-
-  @override
   String get project => 'プロジェクト';
-
-  @override
-  String get thisProject => 'このプロジェクト';
 
   @override
   String get core => 'コア';
@@ -1805,9 +1794,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get none => 'なし';
 
   @override
-  String get advancedConfig => '詳細設定';
-
-  @override
   String get addRule => 'ルールを追加';
 
   @override
@@ -2288,9 +2274,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get customProfile => 'カスタム';
-
-  @override
-  String get customResources => 'カスタム';
 
   @override
   String get unknownNetworkError => '不明なネットワークエラー';
@@ -4287,11 +4270,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String mitmExitModules(Object modules) {
-    return 'モジュール：$modules';
-  }
-
-  @override
   String get mitmModuleRiskTitle => 'このモジュールをオンにしますか？';
 
   @override
@@ -4809,9 +4787,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get httpConditionTip => '同じフィールドの条件はいずれか一つ、異なるフィールドの条件はすべてに一致します。';
 
   @override
-  String get meshNetworks => 'メッシュネットワーク';
-
-  @override
   String get enableTailscale => 'Tailscale を有効にする';
 
   @override
@@ -5104,6 +5079,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get thisProject => 'このプロジェクト';
+
+  @override
   String get subLinksSignInDesc => 'サブスクリプションは SubLinks アカウントから取得されます。';
 
   @override
@@ -5370,4 +5348,102 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get subLinksBannerLocalImageUpdated => '背景画像を更新しました';
+
+  @override
+  String get updatingProfiles => 'プロファイルを更新中';
+
+  @override
+  String systemProxyFailed(Object reason) {
+    return 'システムプロキシの設定に失敗しました：$reason';
+  }
+
+  @override
+  String get developerNoSystemChanges => 'システム設定を変更しません';
+
+  @override
+  String developerAppTitle(Object appName) {
+    return '$appName Developer';
+  }
+
+  @override
+  String get existingExits => '既存の出口';
+
+  @override
+  String get testingDelay => '遅延をテスト中';
+
+  @override
+  String vpnAddress(Object family) {
+    return '$family アドレス（CIDR）';
+  }
+
+  @override
+  String invalidVpnAddress(Object family) {
+    return '有効な $family アドレスとプレフィックスを入力してください。';
+  }
+
+  @override
+  String get vpnAddressHint => 'カスタムアドレスは fake-ip の範囲外にしてください。';
+
+  @override
+  String get vpnAddressSpace4 => 'IP と DNS（+1）に使えるホストが必要です';
+
+  @override
+  String get vpnAddressSpace6 => 'DNS（+1）がサブネット範囲外です';
+
+  @override
+  String mitmExitProfileNote(Object name) {
+    return '現在のプロファイル「$name」にのみ適用され、切り替えると各プロファイルの設定が使われます。';
+  }
+
+  @override
+  String mitmModuleReadFailed(Object error) {
+    return '読み込めません: $error';
+  }
+
+  @override
+  String get mitmModuleFileMissing => 'モジュールファイルが見つかりません';
+
+  @override
+  String get tailnetSuspendedDesc => 'FlClash の一時停止が終わると、Tailscale は自動的に接続します。';
+
+  @override
+  String get tailnetInboundPorts => '着信ポート';
+
+  @override
+  String get tailnetInboundPortsNote =>
+      'tailnet のデバイスは、このデバイスの Tailscale アドレス経由でこれらのポートに接続できます。';
+
+  @override
+  String get tailnetInboundPortInvalid => '1～65535 のポートをカンマ区切りで入力してください。';
+
+  @override
+  String get tailnetInboundTcpReserved => 'TCP ポート 1 は Tailscale が使用しています。';
+
+  @override
+  String get profileResources => 'プロファイルリソース';
+
+  @override
+  String get resourcesBasic => '基本';
+
+  @override
+  String get resourcesAdvanced => '詳細';
+
+  @override
+  String get coreGroup => 'コア';
+
+  @override
+  String get mitmTrustUnknown => '状態不明';
+
+  @override
+  String get certificate => '証明書';
+
+  @override
+  String get mitmNoCertificateTip =>
+      'HTTPS の復号には、FlClash がこの端末で生成するルート証明書が必要です。';
+
+  @override
+  String get generate => '生成';
+
+  @override
+  String get mitmTrustNotGenerated => '未生成';
 }
